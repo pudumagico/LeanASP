@@ -37,6 +37,18 @@ stdlib-only (no Mathlib dependency).
   | `stableModels_complete` | every stable model is enumerated, up to set-equality |
   | `stableModels_correct` | `(∃ J ∈ P.stableModels, I ≈ J) ↔ IsStableModel P I` |
 
+- `LeanASP/Completion.lean` — Clark completion / supported-model semantics
+  and Fages' theorem:
+
+  | Theorem | Meaning |
+  | --- | --- |
+  | `Supported`, `SupportedModel` | completion semantics, formula-free |
+  | `stable_implies_supportedModel` | every stable model is supported (no hypothesis on `P`) |
+  | `Tight` | a level mapping strictly decreasing along positive bodies |
+  | `stable_of_supportedModel_tight` | **Fages' theorem**: on tight programs, supported ⇒ stable |
+  | `stable_iff_supportedModel_of_tight` | the two semantics coincide on tight programs |
+  | `loop_supported_not_stable` | `p ← p.` — `{p}` is supported but not stable, so tightness is necessary |
+
 - `LeanASP/Examples.lean` — 12 worked examples covering facts, Horn,
   negation as failure (with overriding), even/odd loops, constraints,
   default reasoning (`ab/1`), reachability, 2-colouring, "pick-one"
@@ -59,8 +71,10 @@ must elaborate, and every theorem is fully proved.
 ## Roadmap
 
 See `TODO.md`. Highlights still missing for a full ICLP-style submission:
-HT / equilibrium-logic equivalence, Clark completion and loop formulas,
-disjunctive heads / choice / aggregates, and a small grounder. The
-enumerator is proved sound and complete (`stableModels_correct`), stable
-models are proved supported (`stable_supported_strong`) and ⊆-minimal
-(`stable_minimal_model`).
+HT / equilibrium-logic equivalence, loop formulas (Lin–Zhao) to lift the
+completion result off tight programs, disjunctive heads / choice /
+aggregates, and a small grounder. Already proved: the enumerator is sound
+and complete (`stableModels_correct`), stable models are supported
+(`stable_supported_strong`) and ⊆-minimal (`stable_minimal_model`), and
+the completion semantics agrees with stability on tight programs
+(`stable_iff_supportedModel_of_tight`).

@@ -1,4 +1,5 @@
--- Root: re-export the ASP core, theorems, and the examples.
+-- Root: re-export the ASP core, theorems, completion layer, and examples.
 import LeanASP.Core
 import LeanASP.Theorems
+import LeanASP.Completion
 import LeanASP.Examples

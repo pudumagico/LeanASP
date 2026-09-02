@@ -53,6 +53,17 @@
   - `stable_minimal` — rewritten to conclude `Interp.equiv I J`; the previously
     unused `_hSub` hypothesis is now load-bearing.
   - **`stable_minimal_model`** — stable models are ⊆-minimal models of `P`.
+- [x] Clark completion layer in `LeanASP/Completion.lean`:
+  - `Supported` / `SupportedModel` — completion semantics for normal programs,
+    stated without a formula syntax. Both `Decidable`.
+  - `stable_implies_supportedModel` — holds for every program.
+  - `Tight` — level mapping strictly decreasing along positive bodies.
+  - **`stable_of_supportedModel_tight`** — Fages' theorem, by induction on the
+    atom's level; `leastModel_is_model` closes each derivation step.
+  - `stable_iff_supportedModel_of_tight`.
+  - `loop_supported_not_stable` — `p ← p.` shows tightness cannot be dropped.
+  - `chainProgram` example derives stability *through* Fages rather than by
+    `decide` on `IsStableModel`.
 - [x] `lake build` is green and serves as the test suite.
 
 ## Pending
@@ -60,8 +71,10 @@
 ### Toward an ICLP submission
 - [ ] HT / equilibrium-logic layer; prove equivalence with
       `IsStableModel` for normal programs (Pearce / Ferraris).
-- [ ] Translation of completion (Clark) and loop formulas (Lin–Zhao);
-      soundness theorem connecting them to `IsStableModel`.
+- [ ] Loop formulas (Lin–Zhao): lift `stable_iff_supportedModel_of_tight`
+      off tight programs by adding loop-formula constraints.
+- [ ] Explicit propositional-formula syntax for the completion, plus a
+      bridge to `SupportedModel` (currently the semantics is formula-free).
 - [ ] A *certified checker* tactic `asp_check` that turns
       `IsStableModel P I` goals into kernel-checked certificates.
 - [ ] Comparison section: spell out the gap to Isabelle/HOL ASP work.
