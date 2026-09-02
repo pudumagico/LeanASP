@@ -64,6 +64,19 @@
   - `loop_supported_not_stable` — `p ← p.` shows tightness cannot be dropped.
   - `chainProgram` example derives stability *through* Fages rather than by
     `decide` on `IsStableModel`.
+- [x] Propositional syntax for the completion (`LeanASP/Formula.lean`):
+  - `Formula` (atom/⊥/¬/∧/∨/↔) with `eval`, `conjAll`, `disjAll` and their
+    membership lemmas; `Rule.bodyFormula`, `Program.rulesFor`.
+  - `Program.completion` — the real Clark completion as a list of formulas,
+    one `a ↔ ⋁_{head(r)=a} body(r)` per atom of `P`.
+  - `Sat I Γ` (decidable) and `sat_completion_iff_atoms`.
+  - **`supportedModel_sat_completion`** (no side condition) and
+    **`sat_completion_supportedModel`** (needs `I ⊆ atoms(P)`, since `comp(P)`
+    constrains only the atoms `P` mentions); `sat_completion_iff`.
+  - **`stable_sat_completion`**, **`stable_iff_sat_completion_of_tight`** —
+    Fages' theorem in syntactic form.
+  - `loop_sat_completion_not_stable` — `p ↔ p` holds of `{p}`, which is the
+    exact gap loop formulas close.
 - [x] `lake build` is green and serves as the test suite.
 
 ## Pending
@@ -72,9 +85,9 @@
 - [ ] HT / equilibrium-logic layer; prove equivalence with
       `IsStableModel` for normal programs (Pearce / Ferraris).
 - [ ] Loop formulas (Lin–Zhao): lift `stable_iff_supportedModel_of_tight`
-      off tight programs by adding loop-formula constraints.
-- [ ] Explicit propositional-formula syntax for the completion, plus a
-      bridge to `SupportedModel` (currently the semantics is formula-free).
+      off tight programs by adding loop-formula constraints. Syntax is now
+      available (`Program.completion`); needs positive-dependency loops and
+      external support `ES(L)`.
 - [ ] A *certified checker* tactic `asp_check` that turns
       `IsStableModel P I` goals into kernel-checked certificates.
 - [ ] Comparison section: spell out the gap to Isabelle/HOL ASP work.
