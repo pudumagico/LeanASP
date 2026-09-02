@@ -1,0 +1,6 @@
+name = "LeanASP"
+version = "0.1.0"
+defaultTargets = ["LeanASP"]
+
+[[lean_lib]]
+name = "LeanASP"

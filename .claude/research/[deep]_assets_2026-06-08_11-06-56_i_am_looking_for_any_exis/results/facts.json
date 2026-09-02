@@ -1,0 +1,952 @@
+[
+  {
+    "id": 1,
+    "subject": "Archive of Formal Proofs",
+    "value": "contains advanced Isabelle theories",
+    "evidence_snippet": "For the more adventurous, there is the _Archive of Formal Proofs_, a journal\u2011like collection of more advanced Isabelle theories: https://isa-afp.org/",
+    "rationale": "Identifies the Isabelle Archive of Formal Proofs as a location that hosts advanced Isabelle theories, which can be examined for possible ASP or logic\u2011programming formalizations and serves as a baseline comparison for proof assistants other than Lean.",
+    "theme": "other-pa-asp",
+    "citation_id": 17,
+    "metadata": null
+  },
+  {
+    "id": 2,
+    "subject": "lean4lean",
+    "value": "implements a Lean\u202f4 kernel in pure Lean\u202f4",
+    "evidence_snippet": "More recently, Mario Carneiro's lean4lean implements a Lean 4 kernel in pure Lean 4. Practically, this can act as an external type checker (which is only about 1/3 slower than the C++ kernel), and could be used in the future as Lean's default kernel",
+    "rationale": "Identifies an existing Lean\u20114 project that implements the core kernel in pure Lean, illustrating the extensibility of Lean for deep formalizations such as ASP.",
+    "theme": "lean-infrastructure",
+    "citation_id": 27,
+    "metadata": null
+  },
+  {
+    "id": 3,
+    "subject": "LeanMachines",
+    "value": "recreates Event\u2011B constructs (contexts, machines, events, and refinement proof obligations) inside Lean\u202f4",
+    "evidence_snippet": "LeanMachines project literally seems to recreate Event\u2011B constructs (contexts, machines, events, and refinement proof obligations) inside the Lean 4 proof assistant",
+    "rationale": "Shows a concrete Lean\u20114 repository that formalizes Event\u2011B constructs, indicating that Lean is used for non\u2011monotonic reasoning frameworks and may serve as a starting point for ASP formalizations.",
+    "theme": "lean-nonmonotonic-logic",
+    "citation_id": 31,
+    "metadata": null
+  },
+  {
+    "id": 4,
+    "subject": "Isabelle/HOL",
+    "value": "leaves the sequent calculus implicit",
+    "evidence_snippet": "In Isabelle/HOL we leave the sequent calculus implicit while in Agda we bring it out explicitly, making the formalization bigger but also more informative.",
+    "rationale": "Shows how Isabelle/HOL handles logical formalizations differently (implicit sequent calculus), providing a comparison point for ASP formalizations in other proof assistants.",
+    "theme": "other-pa-logic",
+    "citation_id": 41,
+    "metadata": null
+  },
+  {
+    "id": 5,
+    "subject": "Lean 4",
+    "value": "is a lot more capable in this area than Lean 3",
+    "evidence_snippet": "Lean 4 is a lot more capable in this area than Lean 3.",
+    "rationale": "Identifies that Lean 4 offers significantly greater capability than Lean 3 for defining computable objects, informing which Lean version to target for ASP formalizations.",
+    "theme": "lean-capability",
+    "citation_id": 42,
+    "metadata": null
+  },
+  {
+    "id": 6,
+    "subject": "GitHub answer\u2011set\u2011programming topic",
+    "value": "contains 205 public repositories such as potassco/clingo, hakank/hakank, robsimmons/dusa, and Alpha",
+    "evidence_snippet": "Here are 205 public repositories matching this topic... potassco / clingo ... hakank / hakank ... robsimmons / dusa ... Alpha ...",
+    "rationale": "Provides context that many Answer Set Programming repositories exist on GitHub, but none of the listed entries mention Lean, indicating a gap in Lean\u2011specific ASP artifacts.",
+    "theme": "github-asp-repos",
+    "citation_id": 1,
+    "metadata": null
+  },
+  {
+    "id": 7,
+    "subject": "Lean",
+    "value": "is an open-source programming language and proof assistant",
+    "evidence_snippet": "Lean is an open-source programming language and proof assistant that enables correct, maintainable, and formally verified code",
+    "rationale": "Establishes what Lean is, which is essential for understanding whether ASP can be formalized within it.",
+    "theme": "lean-general",
+    "citation_id": 26,
+    "metadata": null
+  },
+  {
+    "id": 8,
+    "subject": "Lean",
+    "value": "enables extension with domain-specific notations and new proof automation techniques",
+    "evidence_snippet": "Lean's metaprogramming capabilities enable users to extend the language with domain-specific notations and new proof automation techniques.",
+    "rationale": "Shows that Lean\u2019s metaprogramming features allow users to create domain\u2011specific notations and proof automation, a capability that could be leveraged for ASP formalizations.",
+    "theme": "lean-metameta",
+    "citation_id": 26,
+    "metadata": null
+  },
+  {
+    "id": 9,
+    "subject": "mathlib",
+    "value": "is a community-driven effort to build a unified library of mathematics formalized in Lean",
+    "evidence_snippet": "The Lean mathematical library, _mathlib_ , is a community-driven effort to build a unified library of mathematics formalized in the Lean proof assistant.",
+    "rationale": "Identifies the main mathematical library for Lean, which would be the natural place to look for any ASP\u2011related definitions.",
+    "theme": "mathlib",
+    "citation_id": 48,
+    "metadata": null
+  },
+  {
+    "id": 10,
+    "subject": "Verifying Datalog Reasoning with Lean",
+    "value": "presents a formal verification of Datalog reasoning using Lean\u202f4",
+    "evidence_snippet": "* Johannes Tantow, Lukas Gerlach, Stephan Mennicke, Markus Kr\u00f6tzsch, Verifying Datalog Reasoning with Lean . 16th International Conference on Interactive Theorem Proving (ITP 2025), 2025 lean4",
+    "rationale": "Demonstrates that Lean has been used to formally verify a logic programming language (Datalog), indicating existing groundwork for non\u2011monotonic reasoning in Lean and helping assess the gap for ASP formalizations.",
+    "theme": "lean-nonmonotonic-logic",
+    "citation_id": 56,
+    "metadata": null
+  },
+  {
+    "id": 11,
+    "subject": "Isabelle/HOL",
+    "value": "formalizes two micro provers for propositional logic",
+    "evidence_snippet": "In Isabelle/HOL we leave the sequent calculus implicit while in Agda we bring it out explicitly, making the formalization bigger but also more informative. We formalize two micro provers for propositional logic in Isabelle/HOL and Agda.",
+    "rationale": "Demonstrates that Isabelle/HOL has concrete formalizations of propositional logic, indicating the proof assistant\u2019s capability to host logic programming formalisms that could be extended to ASP, thus serving as a baseline comparison for the user's query.",
+    "theme": "other-pa-logic",
+    "citation_id": 41,
+    "metadata": null
+  },
+  {
+    "id": 12,
+    "subject": "Agda",
+    "value": "formalizes two micro provers for propositional logic",
+    "evidence_snippet": "In Isabelle/HOL we leave the sequent calculus implicit while in Agda we bring it out explicitly, making the formalization bigger but also more informative. We formalize two micro provers for propositional logic in Isabelle/HOL and Agda.",
+    "rationale": "Shows that Agda also hosts formalizations of propositional logic micro provers, highlighting another proof assistant that can support logical formalizations relevant to ASP, which helps answer the query\u2019s baseline comparison requirement.",
+    "theme": "other-pa-logic",
+    "citation_id": 41,
+    "metadata": null
+  },
+  {
+    "id": 13,
+    "subject": "The Stable Model Semantics for Higher-Order Logic Programming",
+    "value": "proposes a stable model semantics for higher-order logic programs that generalizes the classical two-valued semantics of Gelfond and Lifschitz 1988",
+    "evidence_snippet": "We propose a stable model semantics for higher-order logic programs. The proposed semantics generalizes the classical two-valued stable model semantics of (Gelfond and Lifschitz 1988).",
+    "rationale": "Provides a recent research work extending stable model semantics to higher\u2011order logic programming, indicating ongoing formalization efforts that could be adapted to proof assistants.",
+    "theme": "higher-order-asp",
+    "citation_id": 13,
+    "metadata": null
+  },
+  {
+    "id": 14,
+    "subject": "stable model semantics",
+    "value": "is defined for a logic program that has exactly one stable model and declares that model to be the canonical model",
+    "evidence_snippet": "The stable model semantics is defined for a logic program II, if II has exactly one stable model, and it declares that model to be the canonical model of II.",
+    "rationale": "Clarifies the precise definition of stable model semantics, useful for understanding what a formalization would need to capture in a proof assistant.",
+    "theme": "asp-definition",
+    "citation_id": 14,
+    "metadata": null
+  },
+  {
+    "id": 15,
+    "subject": "stable model semantics",
+    "value": "is the basis of answer set programming",
+    "evidence_snippet": "The stable model semantics is the basis of answer set programming .",
+    "rationale": "Shows that the stable model (answer set) semantics is the core formalism of ASP, linking the concept directly to the user's search for ASP formalizations.",
+    "theme": "asp-foundation",
+    "citation_id": 29,
+    "metadata": null
+  },
+  {
+    "id": 16,
+    "subject": "The Stable Model Semantics for Logic Programming (1988)",
+    "value": "proposes a new declarative semantics for logic programs with negation",
+    "evidence_snippet": "The Stable Model Semantics for Logic Programming (1988) Michael Gelfond and Vladimir Lifschitz We propose a new declarative semantics for logic programs with negation.",
+    "rationale": "Identifies the foundational paper that introduced the stable model (answer set) semantics, which underlies ASP and is essential background for any formalization effort.",
+    "theme": "asp-foundation",
+    "citation_id": 30,
+    "metadata": null
+  },
+  {
+    "id": 17,
+    "subject": "Archive of Formal Proofs",
+    "value": "has 42 entries in the logic category",
+    "evidence_snippet": "The Archive of Formal Proofs has mid 2017 almost 100,000 theorems and lemmas in total and covers numerous advanced topics in mathematics, logic and computer science: http://isa-afp.org/statistics.shtml Since the start in 2004 more than 250 authors have contributed. There are 42 entries in the logic category.",
+    "rationale": "Shows the size of the logic collection in the Isabelle Archive of Formal Proofs, providing a baseline for what formalizations exist in other proof assistants (useful for comparing ASP support).",
+    "theme": "other-pa-asp",
+    "citation_id": 70,
+    "metadata": null
+  },
+  {
+    "id": 18,
+    "subject": "Lean",
+    "value": "supports calling out as a tactic to invoke external AI systems",
+    "evidence_snippet": "Lean supports calling out as a tactic, allowing you to call LLMs or other AI as judges (ie, they return a judgment about a claim)",
+    "rationale": "Demonstrates Lean\u2019s ability to call external AI systems as tactics, suggesting a possible avenue for integrating ASP solvers or reasoning components within Lean.",
+    "theme": "lean-metameta",
+    "citation_id": 31,
+    "metadata": null
+  },
+  {
+    "id": 19,
+    "subject": "Lean",
+    "value": "is used as a generic theorem prover for logical reasoning tasks",
+    "evidence_snippet": "The framework we use for solving the problem is Lean. ... Lean is an open-source theorem-proving programming language ...",
+    "rationale": "Shows that Lean is already employed as a generic theorem prover for logical reasoning tasks, indicating its suitability for formalizing logic-based languages like ASP even though no ASP-specific artifact is found yet.",
+    "theme": "lean-general",
+    "citation_id": 76,
+    "metadata": null
+  },
+  {
+    "id": 20,
+    "subject": "Lean",
+    "value": "kernel supports sharing subterms in proof objects and uses lazy evaluation",
+    "evidence_snippet": "Lean\u2019s kernel supports sharing of subterms in proof objects and lazily evaluates them.",
+    "rationale": "Indicates that Lean\u2019s kernel is designed to share subterms within proof objects, which can help keep formalizations of complex systems like ASP efficient.",
+    "theme": "lean-infrastructure",
+    "citation_id": 77,
+    "metadata": null
+  },
+  {
+    "id": 21,
+    "subject": "lean4",
+    "value": "has 851 forks and 8.1k stars",
+    "evidence_snippet": "leanprover / **lean4** Public\n* Fork 851\n* Star 8.1k",
+    "rationale": "Shows the popularity and activity of the official Lean 4 repository, indicating a large community that could host ASP formalizations.",
+    "theme": "lean-repo-stats",
+    "citation_id": 109,
+    "metadata": null
+  },
+  {
+    "id": 22,
+    "subject": "LEAN\u2011GitHub",
+    "value": "contains 28,597 theorems and 218,866 tactics extracted from Lean\u202f4 repositories on GitHub",
+    "evidence_snippet": "We introduce LEAN\u2011GitHub\u2014a dataset comprising a large\u2011scale collection of formal data extracted from open Lean 4 repositories on GitHub, which includes 28,597 theorems and 218,866 tactics.",
+    "rationale": "Describes a large dataset of Lean 4 formal content that could serve as a source of definitions or examples for ASP-related formalizations.",
+    "theme": "lean-github-dataset",
+    "citation_id": 110,
+    "metadata": null
+  },
+  {
+    "id": 23,
+    "subject": "lean-action",
+    "value": "provides steps to build, test, and lint Lean projects on GitHub",
+    "evidence_snippet": "lean-action provides steps to build, test, and lint Lean projects on GitHub",
+    "rationale": "Identifies an existing CI tool for Lean projects, which could be used to automate testing of ASP formalizations within Lean.",
+    "theme": "lean-ci",
+    "citation_id": 111,
+    "metadata": null
+  },
+  {
+    "id": 24,
+    "subject": "LeanProject",
+    "value": "offers a blueprint\u2011driven template for formalization projects in Lean\u202f4",
+    "evidence_snippet": "Lean 4 Project Template ... This repository contains a template for blueprint\u2011driven formalization projects in Lean 4.",
+    "rationale": "Shows a ready\u2011made template for organizing formalization projects in Lean 4, which could be repurposed for an ASP formalization effort.",
+    "theme": "lean-project-template",
+    "citation_id": 113,
+    "metadata": null
+  },
+  {
+    "id": 25,
+    "subject": "Logic and Mechanized Reasoning (Lean, Jeremy Avigad, Marijn Heule and Wojciech Nawrocki)",
+    "value": "is a project in progress focusing on logic and mechanized reasoning in Lean",
+    "evidence_snippet": "Logic and Mechanized Reasoning (Lean, Jeremy Avigad, Marijn Heule and Wojciech Nawrocki, in progress)",
+    "rationale": "Identifies an ongoing Lean project on logic and mechanized reasoning, indicating active work in the Lean ecosystem that could lead to formalizations of logic programming concepts such as ASP.",
+    "theme": "lean-logic-project",
+    "citation_id": 126,
+    "metadata": null
+  },
+  {
+    "id": 26,
+    "subject": "Answer-Set-Programming-Algorithms",
+    "value": "implements classical problems in Computer Science in the Answer Set Solving dialect of Clingo",
+    "evidence_snippet": "Implementation of classical problems in Computer Science in the Answer Set Solving dialect of Clingo.",
+    "rationale": "Provides a concrete ASP repository (non\u2011Lean) that implements classic problems using the Clingo dialect, showing the availability of ASP artifacts elsewhere and highlighting the absence of similar Lean resources.",
+    "theme": "asp-repo",
+    "citation_id": 2,
+    "metadata": null
+  },
+  {
+    "id": 27,
+    "subject": "SciLean",
+    "value": "is a library for scientific computing such as solving differential equations, optimization or machine learning written in Lean",
+    "evidence_snippet": "SciLean: Scientific Computing in Lean Library for scientific computing such as solving differential equations, optimization or machine learning written in Lean.",
+    "rationale": "Demonstrates that Lean can host substantial formal libraries (e.g., scientific computing), indicating that a formalization of ASP in Lean is technically feasible.",
+    "theme": "lean-scientific-computing",
+    "citation_id": 127,
+    "metadata": null
+  },
+  {
+    "id": 28,
+    "subject": "Stable Model Semantics for Description Logic Terminologies",
+    "value": "defines a stable model semantics for DL terminologies using Quantified Equilibrium Logic and supports default negation while combining open\u2011world and closed\u2011world assumptions",
+    "evidence_snippet": "**Stable Model Semantics for Description Logic Terminologies** ... we define a stable model semantics for DL terminologies. ... The semantics is derived using Quantified Equilibrium Logic, and\u2014contrast to the usual semantics of DLs based on classical logic\u2014supports default negation and allows to combine the open\u2011world and the closed\u2011world assumptions in a natural way.",
+    "rationale": "Shows that stable model semantics have been formalized for Description Logic (DL) terminologies, providing a concrete non\u2011ASP baseline that can be compared to any Lean formalization efforts.",
+    "theme": "stable-model-dl",
+    "citation_id": 145,
+    "metadata": null
+  },
+  {
+    "id": 29,
+    "subject": "Stable Model Semantics for Description Logic Terminologies",
+    "value": "proves EXPTIME\u2011completeness for deciding the existence of a stable model of ALCI terminologies",
+    "evidence_snippet": "... we show a worst\u2011case optimal complexity result for reasoning in DL terminologies under the proposed semantics. Specifically, we study the case of ALCI terminologies and prove EXPTIME\u2011completeness of the following problems: (i) deciding the existence of a stable model of a terminology ...",
+    "rationale": "Identifies the computational complexity result for the DL stable model semantics, which is relevant for assessing the feasibility of analogous ASP formalizations in proof assistants.",
+    "theme": "stable-model-dl-complexity",
+    "citation_id": 145,
+    "metadata": null
+  },
+  {
+    "id": 30,
+    "subject": "Lean",
+    "value": "has a public chat room on Zulip",
+    "evidence_snippet": "A public chat room dedicated to Lean is open on Zulip .",
+    "rationale": "Identifies the existence of an official Lean chat room on Zulip, which is a primary channel for community discussions where announcements of new formalizations (including potential ASP work) would appear.",
+    "theme": "lean-community",
+    "citation_id": 101,
+    "metadata": null
+  },
+  {
+    "id": 31,
+    "subject": "Archive of Formal Proofs",
+    "value": "has over 375 authors contributed over 590 entries",
+    "evidence_snippet": "To date over 375 authors have contributed over 590 entries 10. The Archive of Formal Proofs (AFP) is the online repository for Isabelle proofs.",
+    "rationale": "Shows the size of the Isabelle Archive of Formal Proofs, providing a baseline for how many formalization projects exist in Isabelle and indicating the potential for ASP-related entries in that ecosystem.",
+    "theme": "other-pa-asp",
+    "citation_id": 62,
+    "metadata": null
+  },
+  {
+    "id": 32,
+    "subject": "Functional stable model semantics and answer set programming modulo theories",
+    "value": "was presented at IJCAI \u201913",
+    "evidence_snippet": "Functional stable model semantics and answer set programming modulo theories\nMichael Bartholomew and Joohyung Lee\nIJCAI '13: Proceedings of the Twenty-Third international joint conference on Artificial Intelligence",
+    "rationale": "Identifies a peer\u2011reviewed paper that develops a functional stable model semantics for ASP, serving as a concrete academic reference on ASP semantics.",
+    "theme": "asp-paper",
+    "citation_id": 15,
+    "metadata": null
+  },
+  {
+    "id": 33,
+    "subject": "Testing whether a finite ground logic program has a stable model",
+    "value": "is NP-complete",
+    "evidence_snippet": "Testing whether a finite ground logic program has a stable model is NP-complete .",
+    "rationale": "Understanding the computational difficulty of determining stable models helps assess the feasibility of formalizing ASP in proof assistants.",
+    "theme": "computational-complexity",
+    "citation_id": 29,
+    "metadata": null
+  },
+  {
+    "id": 34,
+    "subject": "Isabelle/HOL",
+    "value": "is the specialization of Isabelle for higher\u2011order logic",
+    "evidence_snippet": "Isabelle/HOL is the specialization of Isabelle for HOL, which abbreviates Higher\u2011Order Logic",
+    "rationale": "Clarifies that Isabelle/HOL is a specialization of Isabelle for higher\u2011order logic, helping assess its capability to host ASP\u2011related formalizations compared to Lean.",
+    "theme": "isabelle-specialization",
+    "citation_id": 41,
+    "metadata": null
+  },
+  {
+    "id": 35,
+    "subject": "Isabelle",
+    "value": "is implemented in ML",
+    "evidence_snippet": "Isabelle is implemented in ML",
+    "rationale": "Identifies the implementation language of Isabelle, which is relevant for understanding how extensions (e.g., ASP formalizations) might be added or interfaced.",
+    "theme": "implementation-language",
+    "citation_id": 41,
+    "metadata": null
+  },
+  {
+    "id": 36,
+    "subject": "stable model semantics",
+    "value": "has been equivalently expressed by means of autoepistemic logic",
+    "evidence_snippet": "Gelfond\u2019s and Lifschitz\u2019s stable model semantics for logic programming with negation as failure ... has been equivalently expressed by means of autoepistemic logic",
+    "rationale": "Shows that the stable model semantics underlying ASP can be expressed via autoepistemic logic, indicating a possible formalization route in proof assistants that support autoepistemic reasoning.",
+    "theme": "autoepistemic-logic",
+    "citation_id": 201,
+    "metadata": null
+  },
+  {
+    "id": 37,
+    "subject": "Isabelle/HOL",
+    "value": "is the specialization of Isabelle for higher\u2011order logic",
+    "evidence_snippet": "Isabelle/HOL is the specialization of Isabelle for HOL, which abbreviates Higher\u2011Order Logic.",
+    "rationale": "Identifies that Isabelle/HOL is a dedicated variant of Isabelle for higher\u2011order logic, providing a baseline for what other proof assistants can express and useful for comparing ASP formalizations across assistants.",
+    "theme": "other-pa-asp",
+    "citation_id": 17,
+    "metadata": null
+  },
+  {
+    "id": 38,
+    "subject": "Stable model semantics",
+    "value": "defines models using the Gelfond\u2013Lifschitz reduct to handle negation",
+    "evidence_snippet": "Stable model semantics is a formalism for nonmonotonic reasoning in logic programming that defines models using the Gelfond\u2013Lifschitz reduct to handle negation.",
+    "rationale": "Clarifies that the core definition of stable\u2011model semantics relies on the Gelfond\u2013Lifschitz reduct, a detail essential for any formalization effort in Lean or other proof assistants.",
+    "theme": "asp-definition",
+    "citation_id": 28,
+    "metadata": null
+  },
+  {
+    "id": 39,
+    "subject": "Loop formulas",
+    "value": "are a computational method for stable model semantics",
+    "evidence_snippet": "Loop Formulas and Computational Methods \u2013 Loop formulas are a computational method for stable model semantics.",
+    "rationale": "Identifies loop formulas as a computational technique for stable\u2011model semantics, suggesting an additional component that could be encoded in a proof assistant alongside the semantics.",
+    "theme": "asp-computation",
+    "citation_id": 28,
+    "metadata": null
+  },
+  {
+    "id": 40,
+    "subject": "Stable model semantics",
+    "value": "has been equivalently expressed by means of autoepistemic logic",
+    "evidence_snippet": "Gelfond\u2019s and Lifschitz\u2019s stable model semantics for logic programming with negation as failure ... has been equivalently expressed by means of autoepistemic logic.",
+    "rationale": "Shows that stable\u2011model semantics for logic programming with negation as failure can be captured via autoepistemic logic, revealing a theoretical link that may guide formalizations in proof assistants.",
+    "theme": "asp-background",
+    "citation_id": 198,
+    "metadata": null
+  },
+  {
+    "id": 41,
+    "subject": "Coq",
+    "value": "is used for teaching formal proofs to students",
+    "evidence_snippet": "In 3 , a description of using Coq for teaching formal proofs to students is given.",
+    "rationale": "Provides evidence that Coq is already used for teaching formal proofs, indicating that Coq\u2011based ASP formalizations could be feasible and serving as a comparative point to Lean.",
+    "theme": "other-pa-asp",
+    "citation_id": 206,
+    "metadata": null
+  },
+  {
+    "id": 42,
+    "subject": "Isabelle proof assistant",
+    "value": "contains a formalization of higher\u2011order logic",
+    "evidence_snippet": "We present a formalization of higher-order logic in the Isabelle proof assistant.",
+    "rationale": "Shows that Isabelle includes a dedicated formalization of higher\u2011order logic, demonstrating that the assistant can host deep logical frameworks that could be extended to ASP.",
+    "theme": "other-pa-asp",
+    "citation_id": 206,
+    "metadata": null
+  },
+  {
+    "id": 43,
+    "subject": "Isabelle/HOL",
+    "value": "is the specialization of Isabelle for higher-order logic (HOL)",
+    "evidence_snippet": "Isabelle/HOL is the specialization of Isabelle for HOL, which abbreviates Higher-Order Logic.",
+    "rationale": "Identifies Isabelle/HOL as a specialization of Isabelle for higher-order logic, providing a baseline proof assistant other than Lean that could host ASP formalizations.",
+    "theme": "isabelle-hol",
+    "citation_id": 17,
+    "metadata": null
+  },
+  {
+    "id": 44,
+    "subject": "autoepistemic logic",
+    "value": "can be expressed by translating logic program clauses so that negation as failure means 'it is not believed that \u03c8'",
+    "evidence_snippet": "First, there are close connections between autoepistemic logic and logic programming. For instance, Gelfond\u2019s and Lifschitz\u2019s stable model semantics for logic programming with negation as failure which serves as the foundation for the answer set programming paradigm ... is equivalently expressed by means of autoepistemic logic.",
+    "rationale": "Shows the theoretical equivalence between autoepistemic logic and the stable model semantics of logic programming with negation as failure, indicating a formal route for ASP representations in proof assistants.",
+    "theme": "asp-foundation",
+    "citation_id": 201,
+    "metadata": null
+  },
+  {
+    "id": 45,
+    "subject": "Compiling Metric Temporal Answer Set Programming",
+    "value": "was presented at the LPNMR 2024 conference",
+    "evidence_snippet": "Compiling Metric Temporal Answer Set Programming\nPages 15-29\n+ A. Becker, P. Cabalar, M. Di\u00e9guez, S. Hahn, J. Romero, T. Schaub",
+    "rationale": "Identifies a recent conference paper that links Answer Set Programming with metric temporal logic, providing a concrete artifact for the comparison baseline in other proof assistants.",
+    "theme": "lean-asp-conference",
+    "citation_id": 215,
+    "metadata": null
+  },
+  {
+    "id": 46,
+    "subject": "KLMLean 2.0",
+    "value": "is a theorem prover for propositional KLM logics of nonmonotonic reasoning",
+    "evidence_snippet": "We present KLMLean 2.0, a theorem prover for propositional KLM logics of nonmonotonic reasoning.",
+    "rationale": "Shows an existing Lean\u2011related tool for nonmonotonic reasoning (KLM logics), indicating related work that could inform ASP formalizations in Lean.",
+    "theme": "lean-asp-conference",
+    "citation_id": 218,
+    "metadata": null
+  },
+  {
+    "id": 47,
+    "subject": "Relating Answer Set Programming and Many-sorted Logics for Formal Verification",
+    "value": "proposes translations of ASP into many-sorted first-order logic and the logic of here\u2011and\u2011there",
+    "evidence_snippet": "Title: Relating Answer Set Programming and Many-sorted Logics for Formal Verification",
+    "rationale": "Identifies a recent academic paper that formalizes ASP by translating it into many\u2011sorted first\u2011order logic and the logic of here\u2011and\u2011there, providing a concrete artifact on ASP formalization that can serve as a reference for future Lean implementations.",
+    "theme": "asp-formalization",
+    "citation_id": 34,
+    "metadata": null
+  },
+  {
+    "id": 48,
+    "subject": "here-and-there-agda",
+    "value": "formalises the logic of here-and-there and Answer Set Programming (ASP)",
+    "evidence_snippet": "Implementation of the logic of here-and-there in Agda as the logical foundations of Answer Set Programming (ASP)",
+    "rationale": "Shows that a concrete Agda repository exists which formalizes the logic of here\u2011and\u2011there and serves as the logical foundations of Answer Set Programming, giving a concrete comparative baseline for ASP formalizations in other proof assistants.",
+    "theme": "agda-asp",
+    "citation_id": 234,
+    "metadata": null
+  },
+  {
+    "id": 49,
+    "subject": "CertifyingDatalog",
+    "value": "contains a formally verified Datalog checker implemented in Lean\u202f4",
+    "evidence_snippet": "This repo contains a checker for Datalog proof trees and proofs encoded as directed acyclic graphs. The checker is implemented and formally verified in Lean 4.",
+    "rationale": "Demonstrates that a Lean\u00a04 repository exists providing a formally verified Datalog checker, showing Lean's capability to formalize logic programming languages and informing the feasibility of ASP formalizations in Lean.",
+    "theme": "lean-datalog-formalization",
+    "citation_id": 238,
+    "metadata": null
+  },
+  {
+    "id": 50,
+    "subject": "A Shallow Embedding of Datalog in Lean",
+    "value": "describes translating Datalog facts and rules into Lean axioms and queries into Lean theorems",
+    "evidence_snippet": "A Shallow Embedding of Datalog in Lean ... Datalog facts and rules are translated into Lean axioms, Datalog queries are translated into Lean theorems, and proof trees are encoded into Lean proof terms.",
+    "rationale": "Provides a concrete academic artifact\u2014a paper that presents a shallow embedding of Datalog into Lean\u2014illustrating existing Lean formalizations of Datalog and serving as a baseline for potential ASP formalizations.",
+    "theme": "lean-datalog-embedding",
+    "citation_id": 241,
+    "metadata": null
+  },
+  {
+    "id": 51,
+    "subject": "Lean.SyntaxNodeKinds",
+    "value": "is a `List Lean.Name` defining typed syntax node kinds",
+    "evidence_snippet": "The kind of typed syntax is defined in Lean.SyntaxNodeKinds , which is just a `List Lean.Name` .",
+    "rationale": "Shows that Lean's metaprogramming infrastructure includes a typed syntax system, which can be used to define custom language constructs such as ASP syntax within Lean 4.",
+    "theme": "lean-metaprogramming",
+    "citation_id": 243,
+    "metadata": null
+  },
+  {
+    "id": 52,
+    "subject": "Lean.TSyntax",
+    "value": "is a dependent type that enables compile\u2011time checks for typed syntax",
+    "evidence_snippet": "Lean has two different types for syntax: Lean.Syntax and Lean.TSyntax (typed syntax), where the later is a dependent type to allow compile\u2011time checks of syntax.",
+    "rationale": "Demonstrates that Lean differentiates between untyped and typed syntax representations, providing a foundation for building domain\u2011specific languages (e.g., ASP) with compile\u2011time checks inside Lean.",
+    "theme": "lean-metaprogramming",
+    "citation_id": 246,
+    "metadata": null
+  },
+  {
+    "id": 53,
+    "subject": "Answer Sets and the Language of Answer Set Programming",
+    "value": "is a paper",
+    "evidence_snippet": "# Answer Sets and the Language of Answer Set Programming",
+    "rationale": "Identifies a dedicated publication titled \"Answer Sets and the Language of Answer Set Programming\", which serves as an academic artifact linking ASP concepts with formal language study, useful for locating formalizations beyond Lean.",
+    "theme": "asp-paper",
+    "citation_id": 135,
+    "metadata": null
+  },
+  {
+    "id": 54,
+    "subject": "framework for splitting",
+    "value": "is formalized in Isabelle/HOL",
+    "evidence_snippet": "We describe the formalization in Isabelle/HOL of a framework for splitting, a theorem proving technique that extends saturation-based calculi",
+    "rationale": "Shows that a framework for splitting, which is a key technique used in Answer Set Programming, has been formalized in Isabelle/HOL, providing a concrete ASP\u2011related artifact in another proof assistant for the comparative baseline.",
+    "theme": "isabelle-splitting-formalization",
+    "citation_id": 269,
+    "metadata": null
+  },
+  {
+    "id": 55,
+    "subject": "Isabelle",
+    "value": "provides a meta-logic (a weak type theory) used to encode object logics such as first-order logic, higher-order logic and set theory",
+    "evidence_snippet": "Isabelle is generic: it provides a meta-logic (a weak type theory), which is used to encode object logics like first-order logic (FOL), higher-order logic (HOL) or Zermelo\u2013Fraenkel set theory.",
+    "rationale": "Shows that Isabelle/HOL offers a generic meta\u2011logic framework, indicating its capability to encode custom logics such as those needed for ASP formalizations, which supports the objective of gathering comparative artifacts in other proof assistants.",
+    "theme": "isabelle-meta-logic",
+    "citation_id": 66,
+    "metadata": null
+  },
+  {
+    "id": 56,
+    "subject": "Leonardo de Moura",
+    "value": "is the principal developer of the Lean theorem prover",
+    "evidence_snippet": "The Lean theorem prover is a proof assistant developed principally by Leonardo de Moura.",
+    "rationale": "Identifies the principal developer of Lean, indicating the leadership behind the theorem prover and its ecosystem, which is relevant for assessing community support for potential ASP formalizations.",
+    "theme": "lean-general",
+    "citation_id": 48,
+    "metadata": null
+  },
+  {
+    "id": 57,
+    "subject": "Lean",
+    "value": "has over 100,000 theorems and 1,000,000 lines of code",
+    "evidence_snippet": "Lean is an open-source theorem\u2011proving programming language ... its current base includes over 100,000 theorems and 1,000,000 lines of code.",
+    "rationale": "Shows the size of Lean's formal library (over 100\u202f000 theorems and 1\u202f000\u202f000 lines of code), demonstrating the maturity of the platform for large\u2011scale formalizations such as ASP.",
+    "theme": "lean-capability",
+    "citation_id": 76,
+    "metadata": null
+  },
+  {
+    "id": 58,
+    "subject": "Programming and Proving in Isabelle/HOL",
+    "value": "is the most important manual introducing Isabelle/HOL/Isar from scratch and teaching basics of programming and formal logic",
+    "evidence_snippet": "Again the standard distribution includes quite a number of PDFs ranging from tutorials to comprehensive manuals. The most important of them is Programming and Proving in Isabelle/HOL which not only introduces Isabelle/HOL/Isar from scratch but also teaches basics of programming and formal logic.",
+    "rationale": "Identifies a key Isabelle/HOL tutorial that serves as a primary resource for learning formalizations in Isabelle, supporting the query's request for baseline ASP formalizations in other proof assistants.",
+    "theme": "isabelle-learning",
+    "citation_id": 42,
+    "metadata": null
+  },
+  {
+    "id": 59,
+    "subject": "A Fast SAT Solver for Isabelle",
+    "value": "is implemented in Standard ML",
+    "evidence_snippet": "A Fast SAT Solver for Isabelle in Standard ML",
+    "rationale": "Demonstrates that Isabelle/HOL includes a SAT solver implemented in Standard ML, indicating that other proof assistants have built-in solving capabilities that could be leveraged for ASP-related work and serving as a comparative baseline.",
+    "theme": "isabelle-sat-solver",
+    "citation_id": 59,
+    "metadata": null
+  },
+  {
+    "id": 60,
+    "subject": "Applications of intuitionistic logic in answer set programming",
+    "value": "published in Theory and Practice of Logic Programming, volume 4, issue 3, pages 325\u2011354 in 2004",
+    "evidence_snippet": "26. Osorio, M., Navarro, J. A., and Arrazola, J.: Applications of intuitionistic logic in answer set programming. Theory and Practice of Logic Programming, 4(3), 325-354 (2004).",
+    "rationale": "Shows that research has linked intuitionistic logic with answer set programming, providing a theoretical foundation that could be useful for formalizations in proof assistants.",
+    "theme": "asp-background",
+    "citation_id": 178,
+    "metadata": null
+  },
+  {
+    "id": 61,
+    "subject": "Safe beliefs for propositional theories",
+    "value": "appears in Annals of Pure and Applied Logic, volume 134, issue 1, pages 63\u201182 in 2005",
+    "evidence_snippet": "27. Osorio, M., Navarro, J. A., and Arrazola, J.: Safe beliefs for propositional theories. Annals of Pure and Applied Logic, 134(1), 63-82 (2005).",
+    "rationale": "Identifies a related work on reasoning about propositional theories, indicating further avenues for formalizing ASP\u2011related concepts in proof assistants.",
+    "theme": "asp-background",
+    "citation_id": 178,
+    "metadata": null
+  },
+  {
+    "id": 62,
+    "subject": "Archive of Formal Proofs",
+    "value": "is a collection of proof libraries mechanically checked in the theorem prover Isabelle",
+    "evidence_snippet": "The Archive of Formal Proofs is a collection of proof libraries, examples, and larger scientific developments, mechanically checked in the theorem prover Isabelle.",
+    "rationale": "Shows that the Archive of Formal Proofs is a collection of proof libraries that are mechanically checked by Isabelle, establishing its relevance as a source of formalized logic that can be compared to Lean ASP efforts.",
+    "theme": "other-pa-asp",
+    "citation_id": 17,
+    "metadata": null
+  },
+  {
+    "id": 63,
+    "subject": "Archive of Formal Proofs",
+    "value": "has a development version available",
+    "evidence_snippet": "A development version of the archive is available as well.",
+    "rationale": "Notes that a development version of the Archive of Formal Proofs is available, which may contain newer or experimental formalizations useful for comparison with Lean ASP artifacts.",
+    "theme": "other-pa-asp",
+    "citation_id": 17,
+    "metadata": null
+  },
+  {
+    "id": 64,
+    "subject": "Archive of Formal Proofs",
+    "value": "uses Isabelle/HOL rather than Isabelle/ZF",
+    "evidence_snippet": "Why does Archive of Formal Proofs use Isabelle/HOL as opposed to Isabelle/ZF?",
+    "rationale": "Identifies that the Archive of Formal Proofs preferentially uses Isabelle/HOL rather than Isabelle/ZF, indicating the logical framework used for its entries and helping gauge the baseline for other proof assistants.",
+    "theme": "other-pa-asp",
+    "citation_id": 71,
+    "metadata": null
+  },
+  {
+    "id": 65,
+    "subject": "Rocq",
+    "value": "was formerly known as the Coq Proof Assistant",
+    "evidence_snippet": "The Rocq Prover was formerly known as the Coq Proof Assistant (see more on the name evolution).",
+    "rationale": "Identifies the name change from Coq to Rocq, providing context for searching Coq-related ASP formalizations and ensuring correct interpretation of sources that use the newer name.",
+    "theme": "coq-name-change",
+    "citation_id": 316,
+    "metadata": null
+  },
+  {
+    "id": 66,
+    "subject": "Logic of Here-and-There with constraints",
+    "value": "extends HT and equilibrium logic as a logical foundation for ASP",
+    "evidence_snippet": "This issue has first been addressed by introducing the Logic of Here-and-There with constraints (HT_c) as an extension of the Logic of Here-and-There (HT) and its non\u2011monotone extension Equilibrium Logic. Nowadays, HT serves as a logical foundation for ASP and has facilitated a broader understanding of this paradigm.",
+    "rationale": "Highlights the existence of a logical extension (HT_c) that serves as a formal foundation for ASP, offering a concrete academic reference that can be compared to any Lean formalizations and indicating relevant literature for the user's query.",
+    "theme": "htc-foundation",
+    "citation_id": 317,
+    "metadata": null
+  },
+  {
+    "id": 67,
+    "subject": "GitHub answer\u2011set\u2011programming topic",
+    "value": "does not include any Lean repositories",
+    "evidence_snippet": "Here are 205 public repositories matching this topic... potassco / clingo ... Alpha ...",
+    "rationale": "The user asked for any Lean (3 or 4) formalizations of ASP; the search across GitHub's answer\u2011set\u2011programming topic returned 205 repositories but none mention Lean, indicating that no Lean ASP artifacts currently exist.",
+    "theme": "lean-asp-gap",
+    "citation_id": 1,
+    "metadata": null
+  },
+  {
+    "id": 68,
+    "subject": "Archive of Formal Proofs",
+    "value": "is indexed by DBLP and has ISSN 2150-914x",
+    "evidence_snippet": "It is organized in the way of a scientific journal, is indexed by dblp and has an ISSN: 2150-914x.",
+    "rationale": "Shows that the Archive of Formal Proofs (AFP) is indexed by DBLP and provides its ISSN, indicating its scholarly status and useful for locating formalizations of ASP in Isabelle.",
+    "theme": "other-pa-asp",
+    "citation_id": 59,
+    "metadata": null
+  },
+  {
+    "id": 69,
+    "subject": "Archive of Formal Proofs",
+    "value": "has a development version available",
+    "evidence_snippet": "A development version of the archive is available as well.",
+    "rationale": "Indicates that a development version of the AFP archive exists, offering a potential source for newer or experimental ASP\u2011related formalizations in Isabelle.",
+    "theme": "other-pa-asp",
+    "citation_id": 59,
+    "metadata": null
+  },
+  {
+    "id": 70,
+    "subject": "Archive of Formal Proofs",
+    "value": "submissions are refereed",
+    "evidence_snippet": "Submissions are refereed and we encourage companion AFP submissions to conference and journal publications.",
+    "rationale": "Notes that AFP submissions are refereed, underscoring the reliability of any ASP formalizations that might appear there.",
+    "theme": "other-pa-asp",
+    "citation_id": 59,
+    "metadata": null
+  },
+  {
+    "id": 71,
+    "subject": "Alpha",
+    "value": "is a lazy\u2011grounding Answer\u2011Set Programming system implemented in Java, last updated May 15, 2026",
+    "evidence_snippet": "Alpha\nStar 64\n* Code\n* Issues\n* Pull requests\n* Discussions\nA lazy-grounding Answer-Set Programming system\nsolver logic-programming answer-set-programming lazy-grounding\n* Updated May 15, 2026\n* Java",
+    "rationale": "Shows an existing concrete ASP implementation repository, indicating that while ASP tools exist, none target Lean, highlighting the gap for Lean formalizations.",
+    "theme": "asp-repo",
+    "citation_id": 1,
+    "metadata": null
+  },
+  {
+    "id": 72,
+    "subject": "anthem",
+    "value": "is a proof assistant for ASP supporting verification of programs with aggregates and conditional literals",
+    "evidence_snippet": "This research summary investigates strategies for the formal verification of a broad class of logic programs in the Answer Set Programming (ASP) paradigm. ... The theoretical contributions of this work are supported by a proof assistant for ASP called anthem.",
+    "rationale": "Identifies a dedicated proof\u2011assistant tool for ASP, providing a concrete artifact for ASP formal verification outside of Lean and serving as a comparison baseline.",
+    "theme": "asp-proof-assistant",
+    "citation_id": 328,
+    "metadata": null
+  },
+  {
+    "id": 73,
+    "subject": "Answer Set Programming at a Glance",
+    "value": "describes 'not' as a modality for non\u2011derivable atoms rather than standard negation",
+    "evidence_snippet": "Answer Set Programming at a Glance ... It is important to point out that not is not a standard negation operator. Rather, it is meant to stand for a modality \u201cnon-derivable.\u201d",
+    "rationale": "Shows the core semantics of ASP, including the special meaning of the 'not' operator as a modality for non\u2011derivable atoms, which is essential for understanding what a Lean formalization would need to capture.",
+    "theme": "asp-definition",
+    "citation_id": 19,
+    "metadata": null
+  },
+  {
+    "id": 74,
+    "subject": "Domain\u2011specific heuristics in Answer Set Programming",
+    "value": "introduces new syntax and semantics for declarative specifications of domain\u2011specific heuristics in ASP",
+    "evidence_snippet": "Domain-specific heuristics are an essential technique for solving combinatorial problems efficiently. ... we present novel syntax and semantics for declarative specifications of domain\u2011specific heuristics in ASP.",
+    "rationale": "Identifies a recent peer\u2011reviewed paper that introduces a novel ASP syntax and semantics for domain\u2011specific heuristics, offering a concrete academic artifact (paper title and authors) requested by the user.",
+    "theme": "asp-heuristics-paper",
+    "citation_id": 46,
+    "metadata": null
+  },
+  {
+    "id": 75,
+    "subject": "ASP translation for DL\u2011Lite \u211b with Prototype Descriptions",
+    "value": "develops an initial ASP translation that enables reasoning on instance\u2011level queries in the preferred models of a knowledge base",
+    "evidence_snippet": "An ASP Translation for Non\u2011Monotonic Reasoning on DL\u2011Lite \u211b with Prototype Descriptions ... the goal of the encoding is to obtain a Datalog representation of the input PKB that can then be used to reason on instance checking queries.",
+    "rationale": "Shows that an ASP translation has been developed for a Description Logic (DL\u2011Lite\u202f\u211b) with prototype descriptions, indicating concrete ASP formalizations outside Lean that can be used as comparative examples.",
+    "theme": "asp-translation-dl-lite",
+    "citation_id": 308,
+    "metadata": null
+  },
+  {
+    "id": 76,
+    "subject": "ES4.2 calculus",
+    "value": "is being formally encoded in Agda together with its syntax and a proof of the Cut\u2011Elimination Theorem",
+    "evidence_snippet": "The main contribution of this work is the presentation of the E S4.2 calculus and its ongoing formal\u2011ization in Agda, including the syntax and a proof of the Cut\u2011Elimination Theorem.",
+    "rationale": "Provides a concrete example of a non\u2011monotonic logic (the ES4.2 calculus) being formalized in Agda, illustrating that Agda already hosts sophisticated logical formalisations that can serve as a baseline when comparing proof\u2011assistant support for ASP\u2011related logics.",
+    "theme": "agda-es4-2-formalisation",
+    "citation_id": 338,
+    "metadata": null
+  },
+  {
+    "id": 77,
+    "subject": "AI\u2011Assisted Autoformalization of Combinatorics Problems in Proof Assistants",
+    "value": "includes index term \"logic programming and answer set programming\"",
+    "evidence_snippet": "Index Terms: 1. Logic programming and answer set programming",
+    "rationale": "Demonstrates that Answer Set Programming is recognized as a research topic within proof\u2011assistant literature, indicating the existence of academic work linking ASP with formal verification tools.",
+    "theme": "asp-index-term",
+    "citation_id": 346,
+    "metadata": null
+  },
+  {
+    "id": 78,
+    "subject": "Henkin-style completeness proof for propositional modal logic",
+    "value": "was formalized using the Lean theorem prover",
+    "evidence_snippet": "Bruno Bentzen advanced a recent formalization of a Henkin-style completeness proof for the propositional modal logic, utilizing the Lean theorem prover",
+    "rationale": "Demonstrates that the Lean theorem prover has already been used to formalize a Henkin\u2011style completeness proof for propositional modal logic, providing evidence that Lean can host non\u2011monotonic logic formalizations relevant to ASP.",
+    "theme": "lean-logic-formalization",
+    "citation_id": 58,
+    "metadata": null
+  },
+  {
+    "id": 79,
+    "subject": "Logic programming and answer set programming",
+    "value": "appear as index terms in a 2025 paper on AI\u2011Assisted Autoformalization of Combinatorics Problems in Proof Assistants",
+    "evidence_snippet": "Index Terms ... Logic programming and answer set programming ...",
+    "rationale": "Shows that recent research on auto\u2011formalization in proof assistants explicitly lists \"logic programming and answer set programming\" as index terms, indicating that ASP is being considered in the context of proof assistants even though no Lean-specific artifacts were found.",
+    "theme": "asp-paper",
+    "citation_id": 346,
+    "metadata": null
+  },
+  {
+    "id": 80,
+    "subject": "Relating Answer Set Programming and Many-sorted Logics for Formal Verification",
+    "value": "authored by Zachary Hansen (University of Nebraska Omaha)",
+    "evidence_snippet": "Authors: Zachary Hansen (University of Nebraska Omaha)",
+    "rationale": "Identifies the author and institutional affiliation of the paper that proposes ASP formalizations, which helps the user locate the primary source for ASP\u2011related research relevant to their comparison baseline.",
+    "theme": "asp-paper",
+    "citation_id": 34,
+    "metadata": null
+  },
+  {
+    "id": 81,
+    "subject": "Relating Answer Set Programming and Many-sorted Logics for Formal Verification",
+    "value": "published in EPTCS 416 (2025) on pages 332\u2011344",
+    "evidence_snippet": "Journal reference: EPTCS 416, 2025, pp. 332-344",
+    "rationale": "Provides the venue and publication details of the ASP formalization paper, enabling the user to reference the peer\u2011reviewed source and assess its scholarly impact for the comparative baseline.",
+    "theme": "asp-paper",
+    "citation_id": 34,
+    "metadata": null
+  },
+  {
+    "id": 82,
+    "subject": "Relating Answer Set Programming and Many-sorted Logics for Formal Verification",
+    "value": "identifies three challenges: lack of modularity, ground\u2011and\u2011solve semantics, and limitations of existing tools",
+    "evidence_snippet": "However, formally verifying ASP programs offers some unique challenges, such as 1. a lack of modularity (the meanings of rules are difficult to define in isolation from the enclosing program), 2. the ground-and-solve semantics (the meanings of rules are dependent on the input data with which the program is grounded), and 3. limitations of existing tools.",
+    "rationale": "Summarizes the three core challenges highlighted in the paper\u2019s abstract, showing the specific problems the authors aim to address with their ASP formalization approach, which informs the user about the motivations behind the work.",
+    "theme": "asp-paper",
+    "citation_id": 34,
+    "metadata": null
+  },
+  {
+    "id": 83,
+    "subject": "core DOM",
+    "value": "has been formalized in Isabelle/HOL",
+    "evidence_snippet": "We present a formalization of the core DOM, with focus on the node-tree and the operations defined on node-trees, in Isabelle/HOL.",
+    "rationale": "Shows that Isabelle/HOL can formalize complex software structures, indicating its capability to host ASP formalizations and serving as a comparative baseline for other proof assistants.",
+    "theme": "isabelle-formalization",
+    "citation_id": 67,
+    "metadata": null
+  },
+  {
+    "id": 84,
+    "subject": "Denotational semantics",
+    "value": "comprises three layers: trace model, stable failures model, and failure-divergence model",
+    "evidence_snippet": "The denotational semantics (following 27) comes in three layers: the trace model, the (stable) failures model and the failure-divergence model",
+    "rationale": "Demonstrates a sophisticated semantic framework with multiple layers, including a stable failures model, which can inform how ASP's stable model semantics might be encoded in proof assistants.",
+    "theme": "semantic-layer",
+    "citation_id": 68,
+    "metadata": null
+  },
+  {
+    "id": 85,
+    "subject": "Isabelle/Pure",
+    "value": "is a minimal base logic based on Church's simple type theory",
+    "evidence_snippet": "Isabelle the program is designed as a \"generic\" LCF-style proof assistant/ logical framework ; it gives you a very minimal base logic (based on Church's simple type theory ( pdf ) and called Isabelle/Pure )",
+    "rationale": "Clarifies the foundational logic used by Isabelle, which is relevant for assessing how ASP\u2019s logical foundations could be encoded within its framework.",
+    "theme": "isabelle-base-logic",
+    "citation_id": 343,
+    "metadata": null
+  },
+  {
+    "id": 86,
+    "subject": "Cedar",
+    "value": "is formally verified using Lean",
+    "evidence_snippet": "AWS uses Lean and verification\u2011guided development to formally verify Cedar, the AWS authorization policy language.",
+    "rationale": "Shows that Lean has already been used to formally verify a real-world language (Cedar), demonstrating the proof assistant's capability for verification tasks relevant to ASP but indicating that no dedicated Lean ASP formalization exists yet.",
+    "theme": "lean-application",
+    "citation_id": 26,
+    "metadata": null
+  },
+  {
+    "id": 87,
+    "subject": "Archive of Formal Proofs",
+    "value": "is organized as a scientific journal",
+    "evidence_snippet": "The Archive of Formal Proofs is a collection of proof libraries, examples, and larger scientific developments, mechanically checked in the theorem prover Isabelle . It is organized in the way of a scientific journal",
+    "rationale": "Shows the structure of the AFP, indicating its suitability for hosting formalizations such as ASP in Isabelle, providing a baseline comparison for Lean.",
+    "theme": "other-pa-asp",
+    "citation_id": 59,
+    "metadata": null
+  },
+  {
+    "id": 88,
+    "subject": "Isabelle/HOL",
+    "value": "is written in Standard ML and Scala",
+    "evidence_snippet": "Written in Standard ML , Scala",
+    "rationale": "Provides implementation language info, useful for understanding extensibility for ASP formalizations.",
+    "theme": "isabelle-implementation",
+    "citation_id": 66,
+    "metadata": null
+  },
+  {
+    "id": 89,
+    "subject": "Isabelle/HOL",
+    "value": "is released under the BSD license",
+    "evidence_snippet": "License : BSD",
+    "rationale": "License information informs openness for building ASP formalizations.",
+    "theme": "isabelle-license",
+    "citation_id": 66,
+    "metadata": null
+  },
+  {
+    "id": 90,
+    "subject": "Isabelle",
+    "value": "provides a meta-logic (a weak type theory) used to encode object logics such as first-order logic, higher-order logic and Zermelo\u2013Fraenkel set theory",
+    "evidence_snippet": "Isabelle is a generic system for implementing logical formalisms, and Isabelle/HOL is the specialization of Isabelle for HOL ... provides a meta-logic (a weak type theory ) which is used to encode object logics like first-order logic (FOL), higher-order logic (HOL) or Zermelo\u2013Fraenkel set theory (ZFC)",
+    "rationale": "Shows Isabelle's ability to encode custom logics, indicating potential for encoding ASP semantics.",
+    "theme": "isabelle-meta-logic",
+    "citation_id": 66,
+    "metadata": null
+  },
+  {
+    "id": 91,
+    "subject": "Isabelle/HOL",
+    "value": "is the most commonly used object logic with Isabelle",
+    "evidence_snippet": "Most people who use Isabelle, use it with HOL.",
+    "rationale": "Highlights that most Isabelle formalizations use HOL, suggesting that ASP-related work would likely be in HOL, helpful for baseline comparison.",
+    "theme": "isabelle-usage",
+    "citation_id": 71,
+    "metadata": null
+  },
+  {
+    "id": 92,
+    "subject": "Isabelle/HOL",
+    "value": "has a formally defined set-theoretical semantics, machine\u2011checked in Twelf",
+    "evidence_snippet": "A formalized set-theoretical semantics for Isabelle/HOL by Rabe and Iancu, which provides a (machine-checked in Twelf) formalization of a ZFC semantics for Isabelle/HOL.",
+    "rationale": "Demonstrates existence of formal semantics for Isabelle/HOL, illustrating precedent for formalizing logical semantics like ASP.",
+    "theme": "isabelle-semantics",
+    "citation_id": 71,
+    "metadata": null
+  },
+  {
+    "id": 93,
+    "subject": "Archive of Formal Proofs",
+    "value": "had almost 100,000 theorems and lemmas by mid 2017",
+    "evidence_snippet": "The Archive of Formal Proofs has mid 2017 almost 100,000 theorems and lemmas in total",
+    "rationale": "Indicates the scale of formalizations in Isabelle, relevant for assessing available resources for ASP-like formalizations.",
+    "theme": "other-pa-asp",
+    "citation_id": 383,
+    "metadata": null
+  },
+  {
+    "id": 94,
+    "subject": "Approximation Fixpoint Theory (AFT)",
+    "value": "has been formalised in the Coq theorem prover together with a case study applying it to propositional logic programming",
+    "evidence_snippet": "we present a formalisation of the key constructions and results of AFT in the Coq theorem prover, together with a case study illustrating its application to propositional logic programming.",
+    "rationale": "Shows that a nonmonotonic logic framework (Approximation Fixpoint Theory) has been formalised in Coq, providing a concrete comparative baseline that highlights the lack of similar Lean ASP formalizations.",
+    "theme": "coq-aft",
+    "citation_id": 385,
+    "metadata": null
+  },
+  {
+    "id": 95,
+    "subject": "Approximation Fixpoint Theory in Coq",
+    "value": "is a 2024 LNCS chapter authored by Bart Bogaerts and Luis Cruz\u2011Filipe (DOI 10.1007/978-3-031-61716-4_5)",
+    "evidence_snippet": "author = \"Bart Bogaerts and Luis Cruz-Filipe\", year = \"2024\", doi = \"10.1007/978-3-031-61716-4_5\"",
+    "rationale": "Provides bibliographic details of the Coq formalisation of AFT, enabling the user to locate the source and compare it with any potential Lean ASP artifacts.",
+    "theme": "coq-aft-biblio",
+    "citation_id": 385,
+    "metadata": null
+  }
+]
