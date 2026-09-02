@@ -42,6 +42,17 @@
     defines the function but proves no such lemma).
   - **`stableModels_complete`**, **`stableModels_correct`** — the enumerator
     returns exactly the stable models, up to set-equality.
+- [x] Supportedness and minimality (`LeanASP/Theorems.lean`):
+  - `mem_stepIter_support` — every atom derived by round `n` was contributed
+    by a rule that fired at some strictly earlier round.
+  - **`stable_supported_strong`** — `∀ x ∈ I, ∃ r ∈ P, r.head = x ∧ r.fires I`.
+    The genuine support witness; `stable_supported` keeps the weak `x ∈ P.atoms`
+    form, and its section comment no longer overstates it.
+  - `models_reduct_of_models_subset` — a model of `P` contained in `I` also
+    models `reduct P I`.
+  - `stable_minimal` — rewritten to conclude `Interp.equiv I J`; the previously
+    unused `_hSub` hypothesis is now load-bearing.
+  - **`stable_minimal_model`** — stable models are ⊆-minimal models of `P`.
 - [x] `lake build` is green and serves as the test suite.
 
 ## Pending
@@ -54,12 +65,6 @@
 - [ ] A *certified checker* tactic `asp_check` that turns
       `IsStableModel P I` goals into kernel-checked certificates.
 - [ ] Comparison section: spell out the gap to Isabelle/HOL ASP work.
-- [ ] True supportedness: `∀ x ∈ I, ∃ r ∈ P, r.head = x ∧ r.fires I`.
-      `stable_supported` currently only gives `x ∈ P.atoms`, which includes
-      body atoms; the section comment in `Theorems.lean` overstates it.
-- [ ] `stable_minimal` has an unused `_hSub` hypothesis and restates
-      `stable_le_models_reduct`; either conclude `Interp.equiv I J` or drop it.
-- [ ] Stable models are minimal models of `P` itself (not just of the reduct).
 
 ### Language extensions
 - [ ] Disjunctive heads: `head₁ ; head₂ ← body.`

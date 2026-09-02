@@ -22,7 +22,12 @@ stdlib-only (no Mathlib dependency).
   | `leastModel_subset_model_positive` | least model is the ⊆-least model of a positive program |
   | `stable_implies_models` | every stable model is a classical model |
   | `stable_le_models_reduct` | every model of the reduct contains the stable model (⊆-minimality) |
-  | `stable_supported` | every atom in a stable model is mentioned in `P` |
+  | `stable_supported` | every atom in a stable model is mentioned in `P` (weak form) |
+  | `mem_stepIter_support` | every derived atom was contributed by a rule that fired |
+  | `stable_supported_strong` | genuine support: `∃ r ∈ P, r.head = x ∧ r.fires I` |
+  | `models_reduct_of_models_subset` | a model of `P` inside `I` also models `reduct P I` |
+  | `stable_minimal` | no proper subset of a stable model models its reduct |
+  | `stable_minimal_model` | stable models are ⊆-minimal models of `P` itself |
   | `stableModels_sound` | the enumerator only returns stable models |
   | `equiv_refl`, `equiv_symm`, `equiv_trans` | `Interp.equiv` is an equivalence relation |
   | `reduct_congr` | set-equal interpretations give a syntactically equal reduct |
@@ -54,6 +59,8 @@ must elaborate, and every theorem is fully proved.
 ## Roadmap
 
 See `TODO.md`. Highlights still missing for a full ICLP-style submission:
-HT / equilibrium-logic equivalence, disjunctive heads / choice /
-aggregates, and a small grounder. The enumerator is now proved both
-sound and complete (`stableModels_correct`).
+HT / equilibrium-logic equivalence, Clark completion and loop formulas,
+disjunctive heads / choice / aggregates, and a small grounder. The
+enumerator is proved sound and complete (`stableModels_correct`), stable
+models are proved supported (`stable_supported_strong`) and ⊆-minimal
+(`stable_minimal_model`).

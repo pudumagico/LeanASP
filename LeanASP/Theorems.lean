@@ -22,6 +22,10 @@ Headline results (proved below, no `sorry`):
 * `mem_eraseDups`                — `eraseDups` preserves membership.
 * `stableModels_complete`        — every stable model is enumerated (up to set-equality).
 * `stableModels_correct`         — soundness and completeness combined.
+* `mem_stepIter_support`         — every derived atom has a rule that fired for it.
+* `stable_supported_strong`      — genuine support: `∃ r ∈ P, r.head = x ∧ r.fires I`.
+* `stable_minimal`               — no subset of a stable model models the reduct.
+* `stable_minimal_model`         — stable models are ⊆-minimal models of `P` itself.
 -/
 
 namespace LeanASP
@@ -341,15 +345,10 @@ theorem stable_le_models_reduct {P : Program α} {I J : Interp α}
   intro x hx
   exact hLeast x (hFwd x hx)
 
-/-- If `J ⊆ I` and `J` is also a model of the reduct, then `J = I`
-    (combined with `stable_le_models_reduct`, this yields antisymmetry). -/
-theorem stable_minimal {P : Program α} {I J : Interp α}
-    (hS : IsStableModel P I) (_hSub : ∀ x ∈ J, x ∈ I)
-    (hMJ : Models (reduct P I) J) :
-    ∀ x ∈ I, x ∈ J :=
-  stable_le_models_reduct hS hMJ
+/-! ## Weak supportedness: every atom in a stable model is mentioned in `P`.
 
-/-! ## Supportedness: every atom in a stable model is a head from `P`. -/
+`P.atoms` collects heads *and* body atoms, so this is strictly weaker than
+real support. `stable_supported_strong` below gives the genuine witness. -/
 
 theorem stable_supported {P : Program α} {I : Interp α}
     (hS : IsStableModel P I) : ∀ x ∈ I, x ∈ P.atoms := by
@@ -562,5 +561,82 @@ theorem stableModels_correct (P : Program α) (I : Interp α) :
   refine ⟨?_, stableModels_complete P⟩
   rintro ⟨J, hJ, hIJ⟩
   exact isStableModel_congr (equiv_symm hIJ) (stableModels_sound P J hJ)
+
+/-! ## Genuine supportedness.
+
+`stable_supported` only says an atom of `I` is *mentioned* somewhere in `P`.
+Real support is stronger: the atom is the head of a rule that actually fires
+under `I`. We get it by tracking which rule introduced the atom during the
+`stepIter` derivation of `leastModel (reduct P I)`. -/
+
+/-- Every atom derived by round `n` was contributed by a rule that fired at
+    some strictly earlier round. -/
+theorem mem_stepIter_support (Q : Program α) (x : α) :
+    ∀ n : Nat, x ∈ stepIter Q n →
+      ∃ k, k < n ∧ ∃ r ∈ Q, r.head = x ∧ r.fires (stepIter Q k) := by
+  intro n
+  induction n with
+  | zero => intro hx; cases hx
+  | succ n ih =>
+      intro hx
+      rw [stepIter_succ, mem_step_iff] at hx
+      rcases hx with h | ⟨r, hr, hf, heq⟩
+      · obtain ⟨k, hk, hsupp⟩ := ih h
+        exact ⟨k, Nat.lt_succ_of_lt hk, hsupp⟩
+      · exact ⟨n, Nat.lt_succ_self n, r, hr, heq, hf⟩
+
+/-- Every atom of a stable model is the head of a rule of `P` whose body
+    fires under that same model. -/
+theorem stable_supported_strong {P : Program α} {I : Interp α}
+    (hS : IsStableModel P I) :
+    ∀ x ∈ I, ∃ r ∈ P, r.head = x ∧ r.fires I := by
+  unfold IsStableModel at hS
+  obtain ⟨hFwd, hBwd⟩ := (equiv_iff I (leastModel (reduct P I))).mp hS
+  intro x hx
+  have hL : x ∈ stepIter (reduct P I) ((reduct P I).atoms.length + 1) := hFwd x hx
+  obtain ⟨k, hk, r', hr', hhead, hfires⟩ :=
+    mem_stepIter_support (reduct P I) x _ hL
+  -- Round `k` precedes the final round, so its atoms are already in `I`.
+  have hkI : ∀ y ∈ stepIter (reduct P I) k, y ∈ I :=
+    fun y hy => hBwd y (stepIter_mono_le (reduct P I) (Nat.le_of_lt hk) hy)
+  obtain ⟨r, hr, hneg, heq⟩ := (mem_reduct_iff P I r').mp hr'
+  refine ⟨r, hr, ?_, ?_, hneg⟩
+  · rw [heq] at hhead; exact hhead
+  · intro p hp
+    have hp' : p ∈ r'.pos := by rw [heq]; exact hp
+    exact hkI p (hfires.1 p hp')
+
+/-! ## Minimality with respect to `P` itself.
+
+`stable_le_models_reduct` bounds `I` from below among models of the *reduct*.
+Transferring it to `P` needs one step: a subset of `I` that models `P` also
+models `P`'s reduct, because the reduct's dropped negative bodies are
+already false in `I` and hence in any subset. -/
+
+/-- A model of `P` contained in `I` is also a model of `reduct P I`. -/
+theorem models_reduct_of_models_subset {P : Program α} {I J : Interp α}
+    (hMJ : Models P J) (hSub : ∀ x ∈ J, x ∈ I) : Models (reduct P I) J := by
+  intro r' hr' hf'
+  obtain ⟨r, hr, hneg, heq⟩ := (mem_reduct_iff P I r').mp hr'
+  have hpos : ∀ p ∈ r.pos, p ∈ J := by
+    intro p hp
+    exact hf'.1 p (by rw [heq]; exact hp)
+  have hnegJ : ∀ n ∈ r.neg, n ∉ J := fun n hn hnJ => hneg n hn (hSub n hnJ)
+  have hhead : r.head ∈ J := hMJ r hr ⟨hpos, hnegJ⟩
+  rw [heq]; exact hhead
+
+/-- No proper subset of a stable model models its reduct. -/
+theorem stable_minimal {P : Program α} {I J : Interp α}
+    (hS : IsStableModel P I) (hSub : ∀ x ∈ J, x ∈ I)
+    (hMJ : Models (reduct P I) J) : Interp.equiv I J = true :=
+  (equiv_iff I J).mpr ⟨stable_le_models_reduct hS hMJ, hSub⟩
+
+/-- Stable models are ⊆-minimal models of `P`: any model of `P` contained in a
+    stable model is set-equal to it. With `stable_implies_models`, this is the
+    classical "every stable model is a minimal model" result. -/
+theorem stable_minimal_model {P : Program α} {I J : Interp α}
+    (hS : IsStableModel P I) (hSub : ∀ x ∈ J, x ∈ I) (hMJ : Models P J) :
+    Interp.equiv I J = true :=
+  stable_minimal hS hSub (models_reduct_of_models_subset hMJ hSub)
 
 end LeanASP
