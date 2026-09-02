@@ -24,6 +24,13 @@ stdlib-only (no Mathlib dependency).
   | `stable_le_models_reduct` | every model of the reduct contains the stable model (⊆-minimality) |
   | `stable_supported` | every atom in a stable model is mentioned in `P` |
   | `stableModels_sound` | the enumerator only returns stable models |
+  | `equiv_refl`, `equiv_symm`, `equiv_trans` | `Interp.equiv` is an equivalence relation |
+  | `reduct_congr` | set-equal interpretations give a syntactically equal reduct |
+  | `isStableModel_congr` | stability is invariant under set-equality of `I` |
+  | `exists_mem_allSubsets` | `allSubsets l` contains a set-equal copy of every sub-collection of `l` |
+  | `mem_eraseDups` | `eraseDups` preserves membership (absent from Lean core) |
+  | `stableModels_complete` | every stable model is enumerated, up to set-equality |
+  | `stableModels_correct` | `(∃ J ∈ P.stableModels, I ≈ J) ↔ IsStableModel P I` |
 
 - `LeanASP/Examples.lean` — 12 worked examples covering facts, Horn,
   negation as failure (with overriding), even/odd loops, constraints,
@@ -47,5 +54,6 @@ must elaborate, and every theorem is fully proved.
 ## Roadmap
 
 See `TODO.md`. Highlights still missing for a full ICLP-style submission:
-HT / equilibrium-logic equivalence, completeness of the enumerator,
-disjunctive heads / choice / aggregates, and a small grounder.
+HT / equilibrium-logic equivalence, disjunctive heads / choice /
+aggregates, and a small grounder. The enumerator is now proved both
+sound and complete (`stableModels_correct`).

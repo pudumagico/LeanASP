@@ -31,13 +31,22 @@
     (⊆-minimality of stable models).
   - **`stable_supported`** — every atom in a stable model is mentioned in `P`.
   - `mem_stableModels_iff`, `stableModels_sound`.
+- [x] Completeness of `stableModels` (`LeanASP/Theorems.lean`):
+  - `equiv_iff` plus `equiv_refl`/`equiv_symm`/`equiv_trans` — `Interp.equiv`
+    is an equivalence relation on interpretations.
+  - `reduct_congr`, `isStableModel_congr` — stability is invariant under
+    set-equality of `I`.
+  - `exists_mem_allSubsets` — `List.allSubsets l` contains a set-equal copy
+    of every sub-collection of `l`.
+  - `mem_eraseDups` — membership lemma for `List.eraseDups` (Lean core
+    defines the function but proves no such lemma).
+  - **`stableModels_complete`**, **`stableModels_correct`** — the enumerator
+    returns exactly the stable models, up to set-equality.
 - [x] `lake build` is green and serves as the test suite.
 
 ## Pending
 
 ### Toward an ICLP submission
-- [ ] Completeness of `stableModels`: every stable model with atoms in
-      `P.atoms` is set-equal to some list produced by the enumerator.
 - [ ] HT / equilibrium-logic layer; prove equivalence with
       `IsStableModel` for normal programs (Pearce / Ferraris).
 - [ ] Translation of completion (Clark) and loop formulas (Lin–Zhao);
@@ -45,6 +54,12 @@
 - [ ] A *certified checker* tactic `asp_check` that turns
       `IsStableModel P I` goals into kernel-checked certificates.
 - [ ] Comparison section: spell out the gap to Isabelle/HOL ASP work.
+- [ ] True supportedness: `∀ x ∈ I, ∃ r ∈ P, r.head = x ∧ r.fires I`.
+      `stable_supported` currently only gives `x ∈ P.atoms`, which includes
+      body atoms; the section comment in `Theorems.lean` overstates it.
+- [ ] `stable_minimal` has an unused `_hSub` hypothesis and restates
+      `stable_le_models_reduct`; either conclude `Interp.equiv I J` or drop it.
+- [ ] Stable models are minimal models of `P` itself (not just of the reduct).
 
 ### Language extensions
 - [ ] Disjunctive heads: `head₁ ; head₂ ← body.`

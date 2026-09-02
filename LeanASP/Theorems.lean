@@ -1,7 +1,7 @@
 import LeanASP.Core
 
 /-!
-# Soundness theorems for the ASP semantics
+# Soundness and completeness theorems for the ASP semantics
 
 Headline results (proved below, no `sorry`):
 
@@ -15,6 +15,13 @@ Headline results (proved below, no `sorry`):
 * `leastModel_is_model`          — `Models P (leastModel P)` for any `P`.
 * `leastModel_subset_model_positive` — least model is the ⊆-least model of a positive `P`.
 * `stable_implies_models`        — every stable model is a classical model.
+* `equiv_refl`/`equiv_symm`/`equiv_trans` — `Interp.equiv` is an equivalence.
+* `reduct_congr`                 — set-equal `I` give a syntactically equal reduct.
+* `isStableModel_congr`          — stability is invariant under set-equality.
+* `exists_mem_allSubsets`        — `allSubsets` covers every sub-collection.
+* `mem_eraseDups`                — `eraseDups` preserves membership.
+* `stableModels_complete`        — every stable model is enumerated (up to set-equality).
+* `stableModels_correct`         — soundness and completeness combined.
 -/
 
 namespace LeanASP
@@ -382,5 +389,178 @@ theorem mem_stableModels_iff (P : Program α) (I : Interp α) :
 theorem stableModels_sound (P : Program α) :
     ∀ I ∈ P.stableModels, IsStableModel P I :=
   fun _ h => ((mem_stableModels_iff P _).mp h).2
+
+
+/-! ## `Interp.equiv` is set-equality: bridge, groupoid laws, congruence.
+
+`Interp.equiv` is `Bool`-valued so that `IsStableModel` stays decidable.
+`equiv_iff` is the bridge to the `Prop` side; everything below works
+through it. -/
+
+theorem equiv_iff (I J : Interp α) :
+    Interp.equiv I J = true ↔ (∀ x ∈ I, x ∈ J) ∧ (∀ x ∈ J, x ∈ I) := by
+  unfold Interp.equiv
+  rw [Bool.and_eq_true]
+  constructor
+  · rintro ⟨h₁, h₂⟩
+    refine ⟨fun x hx => ?_, fun x hx => ?_⟩
+    · have := (List.all_eq_true.mp h₁) x hx; simpa using this
+    · have := (List.all_eq_true.mp h₂) x hx; simpa using this
+  · rintro ⟨h₁, h₂⟩
+    constructor
+    · exact List.all_eq_true.mpr fun x hx => by simpa using h₁ x hx
+    · exact List.all_eq_true.mpr fun x hx => by simpa using h₂ x hx
+
+theorem equiv_refl (I : Interp α) : Interp.equiv I I = true :=
+  (equiv_iff I I).mpr ⟨fun _ h => h, fun _ h => h⟩
+
+theorem equiv_symm {I J : Interp α} (h : Interp.equiv I J = true) :
+    Interp.equiv J I = true :=
+  let ⟨h₁, h₂⟩ := (equiv_iff I J).mp h
+  (equiv_iff J I).mpr ⟨h₂, h₁⟩
+
+theorem equiv_trans {I J K : Interp α} (hIJ : Interp.equiv I J = true)
+    (hJK : Interp.equiv J K = true) : Interp.equiv I K = true :=
+  let ⟨h₁, h₂⟩ := (equiv_iff I J).mp hIJ
+  let ⟨h₃, h₄⟩ := (equiv_iff J K).mp hJK
+  (equiv_iff I K).mpr ⟨fun x hx => h₃ x (h₁ x hx), fun x hx => h₂ x (h₄ x hx)⟩
+
+/-- The reduct only inspects `I` through membership, so set-equal
+    interpretations produce a *syntactically identical* reduct. -/
+theorem reduct_congr (P : Program α) {I J : Interp α}
+    (h : Interp.equiv I J = true) : reduct P I = reduct P J := by
+  obtain ⟨hIJ, hJI⟩ := (equiv_iff I J).mp h
+  unfold reduct
+  congr 1
+  apply List.filter_congr
+  intro r _
+  apply decide_eq_decide.mpr
+  constructor
+  · intro hI n hn hnJ; exact hI n hn (hJI n hnJ)
+  · intro hJ n hn hnI; exact hJ n hn (hIJ n hnI)
+
+/-- Stability is invariant under set-equality of interpretations. -/
+theorem isStableModel_congr {P : Program α} {I J : Interp α}
+    (h : Interp.equiv I J = true) (hS : IsStableModel P I) : IsStableModel P J := by
+  unfold IsStableModel at hS ⊢
+  rw [← reduct_congr P h]
+  exact equiv_trans (equiv_symm h) hS
+
+/-! ## `List.allSubsets` covers every sub-collection up to set-equality. -/
+
+theorem exists_mem_allSubsets (l : List α) :
+    ∀ I : Interp α, (∀ x ∈ I, x ∈ l) →
+      ∃ J ∈ List.allSubsets l, Interp.equiv I J = true := by
+  induction l with
+  | nil =>
+      intro I hI
+      refine ⟨[], List.mem_cons_self _ _, ?_⟩
+      exact (equiv_iff I []).mpr ⟨hI, fun x hx => by cases hx⟩
+  | cons a as ih =>
+      intro I hI
+      have hunfold : List.allSubsets (a :: as)
+          = List.allSubsets as ++ (List.allSubsets as).map (a :: ·) := rfl
+      -- Everything in `I` other than `a` must already live in `as`.
+      have hI'mem : ∀ x, x ∈ I.filter (fun y => decide (y ≠ a)) ↔ (x ∈ I ∧ x ≠ a) := by
+        intro x; simp [List.mem_filter]
+      have hI'as : ∀ x ∈ I.filter (fun y => decide (y ≠ a)), x ∈ as := by
+        intro x hx
+        obtain ⟨hxI, hxa⟩ := (hI'mem x).mp hx
+        rcases List.mem_cons.mp (hI x hxI) with rfl | h
+        · exact absurd rfl hxa
+        · exact h
+      obtain ⟨J', hJ'mem, hJ'eq⟩ := ih _ hI'as
+      obtain ⟨hfwd, hbwd⟩ := (equiv_iff _ J').mp hJ'eq
+      by_cases ha : a ∈ I
+      · refine ⟨a :: J', ?_, ?_⟩
+        · rw [hunfold, List.mem_append]
+          exact .inr (List.mem_map.mpr ⟨J', hJ'mem, rfl⟩)
+        · refine (equiv_iff I (a :: J')).mpr ⟨?_, ?_⟩
+          · intro x hx
+            by_cases hxa : x = a
+            · exact hxa ▸ List.mem_cons_self _ _
+            · exact List.mem_cons.mpr (.inr (hfwd x ((hI'mem x).mpr ⟨hx, hxa⟩)))
+          · intro x hx
+            rcases List.mem_cons.mp hx with rfl | hx'
+            · exact ha
+            · exact ((hI'mem x).mp (hbwd x hx')).1
+      · refine ⟨J', ?_, ?_⟩
+        · rw [hunfold, List.mem_append]; exact .inl hJ'mem
+        · refine (equiv_iff I J').mpr ⟨?_, ?_⟩
+          · intro x hx
+            exact hfwd x ((hI'mem x).mpr ⟨hx, fun hxa => ha (hxa ▸ hx)⟩)
+          · intro x hx
+            exact ((hI'mem x).mp (hbwd x hx)).1
+
+/-! ## `eraseDups` preserves membership.
+
+`Program.stableModels` dedupes the atom universe, so completeness needs
+that `eraseDups` changes nothing set-wise. Lean core defines `eraseDups`
+by an accumulator loop and proves no membership lemma for it, so we
+prove the loop invariant here. -/
+
+private theorem mem_eraseDups_loop : ∀ (as bs : List α) (x : α),
+    x ∈ List.eraseDups.loop as bs ↔ x ∈ as ∨ x ∈ bs := by
+  intro as
+  induction as with
+  | nil => intro bs x; simp [List.eraseDups.loop]
+  | cons a as ih =>
+      intro bs x
+      cases hb : bs.elem a with
+      | true =>
+          have hstep : List.eraseDups.loop (a :: as) bs = List.eraseDups.loop as bs := by
+            simp only [List.eraseDups.loop, hb]
+          rw [hstep, ih]
+          constructor
+          · rintro (h | h)
+            · exact .inl (List.mem_cons.mpr (.inr h))
+            · exact .inr h
+          · rintro (h | h)
+            · rcases List.mem_cons.mp h with rfl | h'
+              · exact .inr (List.mem_of_elem_eq_true hb)
+              · exact .inl h'
+            · exact .inr h
+      | false =>
+          have hstep : List.eraseDups.loop (a :: as) bs
+              = List.eraseDups.loop as (a :: bs) := by
+            simp only [List.eraseDups.loop, hb]
+          rw [hstep, ih]
+          constructor
+          · rintro (h | h)
+            · exact .inl (List.mem_cons.mpr (.inr h))
+            · rcases List.mem_cons.mp h with rfl | h'
+              · exact .inl (List.mem_cons_self _ _)
+              · exact .inr h'
+          · rintro (h | h)
+            · rcases List.mem_cons.mp h with rfl | h'
+              · exact .inr (List.mem_cons_self _ _)
+              · exact .inl h'
+            · exact .inr (List.mem_cons.mpr (.inr h))
+
+theorem mem_eraseDups {l : List α} {x : α} : x ∈ l.eraseDups ↔ x ∈ l := by
+  unfold List.eraseDups
+  rw [mem_eraseDups_loop]
+  simp
+
+/-! ## Completeness of `stableModels`. -/
+
+/-- Every stable model of `P` is enumerated by `P.stableModels`, up to
+    set-equality of interpretations. Together with `stableModels_sound`
+    this pins down `stableModels` exactly. -/
+theorem stableModels_complete (P : Program α) {I : Interp α}
+    (hS : IsStableModel P I) :
+    ∃ J ∈ P.stableModels, Interp.equiv I J = true := by
+  have hsub : ∀ x ∈ I, x ∈ P.atoms.eraseDups :=
+    fun x hx => mem_eraseDups.mpr (stable_supported hS x hx)
+  obtain ⟨J, hJmem, hJeq⟩ := exists_mem_allSubsets P.atoms.eraseDups I hsub
+  exact ⟨J, (mem_stableModels_iff P J).mpr ⟨hJmem, isStableModel_congr hJeq hS⟩, hJeq⟩
+
+/-- Soundness and completeness in one statement: `P.stableModels` contains
+    an interpretation set-equal to `I` exactly when `I` is stable. -/
+theorem stableModels_correct (P : Program α) (I : Interp α) :
+    (∃ J ∈ P.stableModels, Interp.equiv I J = true) ↔ IsStableModel P I := by
+  refine ⟨?_, stableModels_complete P⟩
+  rintro ⟨J, hJ, hIJ⟩
+  exact isStableModel_congr (equiv_symm hIJ) (stableModels_sound P J hJ)
 
 end LeanASP
