@@ -3,4 +3,5 @@ import LeanASP.Core
 import LeanASP.Theorems
 import LeanASP.Completion
 import LeanASP.Formula
+import LeanASP.LoopFormulas
 import LeanASP.Examples

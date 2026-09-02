@@ -77,6 +77,20 @@
     Fages' theorem in syntactic form.
   - `loop_sat_completion_not_stable` — `p ↔ p` holds of `{p}`, which is the
     exact gap loop formulas close.
+- [x] Loop formulas (`LeanASP/LoopFormulas.lean`), unfounded-set form:
+  - `Formula.imp` + `eval_imp`; `eval_disjAll_atoms`, `eval_disjAll_bodies_of`.
+  - `Program.externalSupport`, `Program.loopFormula`, `eval_loopFormula`,
+    `loopFormula_congr` (set-equal `L` give the same truth value).
+  - `exists_extSupport_of_stepIter` — the rule that first reaches `L` in the
+    reduct's derivation has its positive body outside `L`.
+  - **`stable_sat_loopFormula`** — a stable model satisfies the loop formula
+    of *every* set of atoms, tightness or not.
+  - **`stable_of_models_of_loopFormula`** — the converse needs exactly one
+    loop formula: that of the unfounded set `I \ leastModel(Pᴵ)`.
+  - **`stable_iff_models_and_loops`**, **`stable_iff_sat_completion_loopFormulas`**
+    — Lin–Zhao: over `atoms(P)`, models of `comp(P) ∪ LF(P)` = stable models.
+  - `loop_fails_loopFormula`; `cycleProgram` derives stability of a *non-tight*
+    program through the theorem.
 - [x] `lake build` is green and serves as the test suite.
 
 ## Pending
@@ -84,10 +98,9 @@
 ### Toward an ICLP submission
 - [ ] HT / equilibrium-logic layer; prove equivalence with
       `IsStableModel` for normal programs (Pearce / Ferraris).
-- [ ] Loop formulas (Lin–Zhao): lift `stable_iff_supportedModel_of_tight`
-      off tight programs by adding loop-formula constraints. Syntax is now
-      available (`Program.completion`); needs positive-dependency loops and
-      external support `ES(L)`.
+- [ ] Restrict the loop formulas to genuine loops (SCCs of the positive
+      dependency graph) instead of all subsets, cutting `2^{|atoms|}` down to
+      the loops of `P`. Needs reachability + a terminal-SCC argument.
 - [ ] A *certified checker* tactic `asp_check` that turns
       `IsStableModel P I` goals into kernel-checked certificates.
 - [ ] Comparison section: spell out the gap to Isabelle/HOL ASP work.
