@@ -33,14 +33,7 @@ namespace LeanASP
 
 variable {α : Type} [DecidableEq α]
 
-/-! ## Implication. -/
-
-/-- `φ → ψ`, as `¬φ ∨ ψ`. -/
-def Formula.imp (φ ψ : Formula α) : Formula α := disj (neg φ) ψ
-
-theorem Formula.eval_imp (I : Interp α) (φ ψ : Formula α) :
-    (Formula.imp φ ψ).eval I = true ↔ (φ.eval I = true → ψ.eval I = true) := by
-  cases hφ : φ.eval I <;> cases hψ : ψ.eval I <;> simp [Formula.imp, Formula.eval, hφ, hψ]
+/-! ## Disjunctions of atoms and of rule bodies. -/
 
 theorem eval_disjAll_atoms (I L : Interp α) :
     (Formula.disjAll (L.map Formula.atom)).eval I = true ↔ ∃ x ∈ L, x ∈ I := by

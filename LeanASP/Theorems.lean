@@ -19,6 +19,7 @@ Headline results (proved below, no `sorry`):
 * `reduct_congr`                 — set-equal `I` give a syntactically equal reduct.
 * `isStableModel_congr`          — stability is invariant under set-equality.
 * `exists_mem_allSubsets`        — `allSubsets` covers every sub-collection.
+* `mem_allSubsets_subset`        — and contains nothing else.
 * `mem_eraseDups`                — `eraseDups` preserves membership.
 * `stableModels_complete`        — every stable model is enumerated (up to set-equality).
 * `stableModels_correct`         — soundness and completeness combined.
@@ -26,6 +27,11 @@ Headline results (proved below, no `sorry`):
 * `stable_supported_strong`      — genuine support: `∃ r ∈ P, r.head = x ∧ r.fires I`.
 * `stable_minimal`               — no subset of a stable model models the reduct.
 * `stable_minimal_model`         — stable models are ⊆-minimal models of `P` itself.
+* `stable_iff_minimal_reduct`    — Gelfond–Lifschitz in minimality form.
+* `reduct_mono`                  — the reduct shrinks as the interpretation grows.
+* `stable_antichain`             — distinct stable models are ⊆-incomparable.
+* `leastModelFast_equiv`         — early exit computes the same least model.
+* `stableModelsFast_correct`     — the same models, enumerating open heads only.
 -/
 
 namespace LeanASP
@@ -41,13 +47,16 @@ theorem mem_step_iff (P : Program α) (I : Interp α) (x : α) :
   refine ⟨?_, ?_⟩
   · rintro (h | h)
     · exact .inl h
-    · rcases List.mem_map.mp h with ⟨r, hrF, heq⟩
+    · rcases List.mem_map.mp (List.mem_filter.mp h).1 with ⟨r, hrF, heq⟩
       have ⟨hrP, hf⟩ := List.mem_filter.mp hrF
       exact .inr ⟨r, hrP, of_decide_eq_true hf, heq⟩
   · rintro (h | ⟨r, hrP, hf, heq⟩)
     · exact .inl h
-    · exact .inr <| List.mem_map.mpr
-        ⟨r, List.mem_filter.mpr ⟨hrP, decide_eq_true hf⟩, heq⟩
+    · by_cases hxI : x ∈ I
+      · exact .inl hxI
+      · refine .inr (List.mem_filter.mpr ⟨List.mem_map.mpr
+          ⟨r, List.mem_filter.mpr ⟨hrP, decide_eq_true hf⟩, heq⟩, ?_⟩)
+        simpa using hxI
 
 theorem step_inflationary (P : Program α) (I : Interp α) {x : α} (h : x ∈ I) :
     x ∈ step P I := (mem_step_iff P I x).mpr (.inl h)
@@ -124,6 +133,14 @@ theorem models_iff_models_reduct (P : Program α) (I : Interp α) :
     have hf' : r'.fires I := ⟨hf.1, fun n hn => by cases hn⟩
     exact hM r' hr' hf'
 
+omit [DecidableEq α] in
+/-- `Models` inspects the interpretation only through membership. -/
+theorem models_congr {P : Program α} {I J : Interp α}
+    (h : ∀ x, x ∈ I ↔ x ∈ J) (hM : Models P I) : Models P J := by
+  intro r hr hf
+  exact (h r.head).mp (hM r hr ⟨fun p hp => (h p).mpr (hf.1 p hp),
+    fun n hn hnI => hf.2 n hn ((h n).mp hnI)⟩)
+
 /-! ## On positive programs, `step` cannot escape a model. -/
 
 theorem step_subset_model_positive {P : Program α} {I J : Interp α}
@@ -162,16 +179,16 @@ theorem fixpoint_is_model (P : Program α) (I : Interp α)
 /-! ## Atom-count termination measure. -/
 
 /-- Number of `atoms`-occurrences not currently in `I`. -/
-private def absent (atoms I : List α) : Nat := atoms.countP (fun x => decide (x ∉ I))
+def absent (atoms I : List α) : Nat := atoms.countP (fun x => decide (x ∉ I))
 
-private theorem absent_mono {atoms I J : List α}
+theorem absent_mono {atoms I J : List α}
     (h : ∀ x ∈ I, x ∈ J) : absent atoms J ≤ absent atoms I := by
   apply List.countP_mono_left
   intro a _ hJ
   have ha : a ∉ J := by simpa using hJ
   exact decide_eq_true (fun hI => ha (h a hI))
 
-private theorem absent_lt {atoms I J : List α}
+theorem absent_lt {atoms I J : List α}
     (hIJ : ∀ x ∈ I, x ∈ J)
     {x : α} (hxA : x ∈ atoms) (hxJ : x ∈ J) (hxI : x ∉ I) :
     absent atoms J < absent atoms I := by
@@ -202,7 +219,7 @@ private theorem absent_initial (P : Program α) :
 
 omit [DecidableEq α] in
 /-- Witness-extraction from a failed bounded ∀, using `Decidable` membership. -/
-private theorem exists_not_of_not_forall_mem {l : List α} {P : α → Prop}
+theorem exists_not_of_not_forall_mem {l : List α} {P : α → Prop}
     [DecidablePred P] (h : ¬ ∀ x ∈ l, P x) : ∃ x ∈ l, ¬ P x := by
   induction l with
   | nil => exact (h (fun x hx => by cases hx)).elim
@@ -491,6 +508,28 @@ theorem exists_mem_allSubsets (l : List α) :
           · intro x hx
             exact ((hI'mem x).mp (hbwd x hx)).1
 
+omit [DecidableEq α] in
+/-- Conversely, every member of `allSubsets l` is contained in `l`. -/
+theorem mem_allSubsets_subset : ∀ {l J : List α},
+    J ∈ List.allSubsets l → ∀ x ∈ J, x ∈ l := by
+  intro l
+  induction l with
+  | nil =>
+      intro J hJ x hx
+      have : J = [] := by simpa [List.allSubsets] using hJ
+      rw [this] at hx; cases hx
+  | cons a as ih =>
+      intro J hJ x hx
+      have hunfold : List.allSubsets (a :: as)
+          = List.allSubsets as ++ (List.allSubsets as).map (a :: ·) := rfl
+      rw [hunfold, List.mem_append] at hJ
+      rcases hJ with h | h
+      · exact List.mem_cons.mpr (.inr (ih h x hx))
+      · rcases List.mem_map.mp h with ⟨J', hJ', rfl⟩
+        rcases List.mem_cons.mp hx with rfl | hx'
+        · exact List.mem_cons_self _ _
+        · exact List.mem_cons.mpr (.inr (ih hJ' x hx'))
+
 /-! ## `eraseDups` preserves membership.
 
 `Program.stableModels` dedupes the atom universe, so completeness needs
@@ -638,5 +677,203 @@ theorem stable_minimal_model {P : Program α} {I J : Interp α}
     (hS : IsStableModel P I) (hSub : ∀ x ∈ J, x ∈ I) (hMJ : Models P J) :
     Interp.equiv I J = true :=
   stable_minimal hS hSub (models_reduct_of_models_subset hMJ hSub)
+
+/-- A sub-program has a smaller least model. -/
+theorem leastModel_mono {Q Q' : Program α} (h : ∀ r ∈ Q, r ∈ Q') (hpos : Q.isPositive) :
+    ∀ x ∈ leastModel Q, x ∈ leastModel Q' :=
+  leastModel_subset_model_positive
+    (fun r hr hf => leastModel_is_model Q' r (h r hr) hf) hpos
+
+/-! ## Deleting one atom.
+
+Minimality arguments all have the same shape: remove one atom from `I` and
+show the result is still a model. -/
+
+/-- `I` with the atom `x` deleted. -/
+def delAtom (I : Interp α) (x : α) : Interp α := I.filter (fun y => decide (y ≠ x))
+
+theorem mem_delAtom {I : Interp α} {x y : α} : y ∈ delAtom I x ↔ (y ∈ I ∧ y ≠ x) := by
+  simp [delAtom, List.mem_filter]
+
+theorem delAtom_subset (I : Interp α) (x : α) : ∀ y ∈ delAtom I x, y ∈ I :=
+  fun _ hy => (mem_delAtom.mp hy).1
+
+theorem not_mem_delAtom (I : Interp α) (x : α) : x ∉ delAtom I x :=
+  fun hx => (mem_delAtom.mp hx).2 rfl
+
+/-! ## Early exit: `leastModelFast`.
+
+`step` appends only atoms it has not already got, so a round that changes
+nothing leaves the list *literally* unchanged — a length comparison detects
+the fixpoint. Iterating to `|atoms(P)| + 1` is then a worst case rather than
+the standing cost. -/
+
+theorem step_eq_of_length_eq {P : Program α} {I : Interp α}
+    (h : (step P I).length = I.length) : step P I = I := by
+  have hstep : step P I = I ++ ((P.filter (fun r => decide (r.fires I))).map (·.head)).filter
+      (fun a => decide (a ∉ I)) := rfl
+  rw [hstep, List.length_append] at h
+  have hz : (((P.filter (fun r => decide (r.fires I))).map (·.head)).filter
+      (fun a => decide (a ∉ I))).length = 0 := by omega
+  rw [hstep, List.length_eq_zero.mp hz, List.append_nil]
+
+theorem stepIter_const {P : Program α} {m : Nat}
+    (h : stepIter P (m + 1) = stepIter P m) : ∀ k, stepIter P (m + k) = stepIter P m := by
+  intro k
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+      show step P (stepIter P (m + k)) = stepIter P m
+      rw [ih]
+      exact h
+
+/-- `stepUntil` run from round `m` reaches round `m + n`, up to set-equality. -/
+theorem stepUntil_equiv (P : Program α) :
+    ∀ (n m : Nat), Interp.equiv (stepUntil P n (stepIter P m)) (stepIter P (m + n)) = true := by
+  intro n
+  induction n with
+  | zero => intro m; exact equiv_refl _
+  | succ n ih =>
+      intro m
+      show Interp.equiv
+        (if (step P (stepIter P m)).length = (stepIter P m).length then stepIter P m
+          else stepUntil P n (step P (stepIter P m))) _ = true
+      by_cases h : (step P (stepIter P m)).length = (stepIter P m).length
+      · rw [if_pos h]
+        have hconst : stepIter P (m + 1) = stepIter P m := step_eq_of_length_eq h
+        rw [stepIter_const hconst (n + 1)]
+        exact equiv_refl _
+      · rw [if_neg h]
+        have : step P (stepIter P m) = stepIter P (m + 1) := rfl
+        rw [this]
+        have := ih (m + 1)
+        rw [show m + 1 + n = m + (n + 1) by omega] at this
+        exact this
+
+theorem leastModelFast_equiv (P : Program α) :
+    Interp.equiv (leastModelFast P) (leastModel P) = true := by
+  have := stepUntil_equiv P (P.atoms.length + 1) 0
+  rw [show stepIter P 0 = [] from rfl, Nat.zero_add] at this
+  exact this
+
+theorem isStableModelFast_iff (P : Program α) (I : Interp α) :
+    IsStableModelFast P I ↔ IsStableModel P I := by
+  constructor
+  · exact fun h => equiv_trans h (leastModelFast_equiv (reduct P I))
+  · exact fun h => equiv_trans h (equiv_symm (leastModelFast_equiv (reduct P I)))
+
+/-! ## Enumerating over head atoms only. -/
+
+theorem mem_headAtoms_of_head {P : Program α} {r : Rule α} (hr : r ∈ P) :
+    r.head ∈ P.headAtoms :=
+  mem_eraseDups.mpr (List.mem_map.mpr ⟨r, hr, rfl⟩)
+
+theorem mem_stableModelsFast_iff (P : Program α) (I : Interp α) :
+    I ∈ P.stableModelsFast ↔
+      I ∈ (List.allSubsets P.openAtoms).map (P.factAtoms ++ ·) ∧ IsStableModel P I := by
+  unfold Program.stableModelsFast
+  rw [List.mem_filter]
+  exact ⟨fun ⟨h, hS⟩ => ⟨h, (isStableModelFast_iff P I).mp (of_decide_eq_true hS)⟩,
+         fun ⟨h, hS⟩ => ⟨h, decide_eq_true ((isStableModelFast_iff P I).mpr hS)⟩⟩
+
+theorem stableModelsFast_sound (P : Program α) :
+    ∀ I ∈ P.stableModelsFast, IsStableModel P I :=
+  fun _ h => ((mem_stableModelsFast_iff P _).mp h).2
+
+/-- Facts hold in every stable model. -/
+theorem factAtoms_subset {P : Program α} {I : Interp α} (hS : IsStableModel P I) :
+    ∀ a ∈ P.factAtoms, a ∈ I := by
+  intro a ha
+  rcases List.mem_map.mp (mem_eraseDups.mp ha) with ⟨r, hrF, rfl⟩
+  rcases List.mem_filter.mp hrF with ⟨hr, hempty⟩
+  have hpos : r.pos = [] := by
+    have := (Bool.and_eq_true _ _).mp hempty
+    simpa using this.1
+  have hneg : r.neg = [] := by
+    have := (Bool.and_eq_true _ _).mp hempty
+    simpa using this.2
+  refine stable_implies_models hS r hr ⟨fun p hp => ?_, fun n hn => ?_⟩
+  · rw [hpos] at hp; cases hp
+  · rw [hneg] at hn; cases hn
+
+/-- Fixing the facts and choosing among the other heads loses nothing. -/
+theorem stableModelsFast_complete (P : Program α) {I : Interp α}
+    (hS : IsStableModel P I) :
+    ∃ J ∈ P.stableModelsFast, Interp.equiv I J = true := by
+  have hfacts : ∀ a ∈ P.factAtoms, a ∈ I := factAtoms_subset hS
+  have hheads : ∀ x ∈ I, x ∈ P.headAtoms := by
+    intro x hx
+    obtain ⟨r, hr, hhead, _⟩ := stable_supported_strong hS x hx
+    exact hhead ▸ mem_headAtoms_of_head hr
+  have hopen : ∀ x ∈ I.filter (fun y => decide (y ∉ P.factAtoms)), x ∈ P.openAtoms := by
+    intro x hx
+    rcases List.mem_filter.mp hx with ⟨hxI, hxF⟩
+    exact List.mem_filter.mpr ⟨hheads x hxI, hxF⟩
+  obtain ⟨K, hKmem, hKeq⟩ := exists_mem_allSubsets P.openAtoms _ hopen
+  obtain ⟨hK₁, hK₂⟩ := (equiv_iff _ K).mp hKeq
+  refine ⟨P.factAtoms ++ K, (mem_stableModelsFast_iff P _).mpr
+    ⟨List.mem_map.mpr ⟨K, hKmem, rfl⟩, isStableModel_congr ?_ hS⟩, ?_⟩ <;>
+    refine (equiv_iff I (P.factAtoms ++ K)).mpr ⟨fun x hx => ?_, fun x hx => ?_⟩
+  · by_cases hxF : x ∈ P.factAtoms
+    · exact List.mem_append.mpr (.inl hxF)
+    · exact List.mem_append.mpr (.inr
+        (hK₁ x (List.mem_filter.mpr ⟨hx, decide_eq_true hxF⟩)))
+  · rcases List.mem_append.mp hx with h | h
+    · exact hfacts x h
+    · exact (List.mem_filter.mp (hK₂ x h)).1
+  · by_cases hxF : x ∈ P.factAtoms
+    · exact List.mem_append.mpr (.inl hxF)
+    · exact List.mem_append.mpr (.inr
+        (hK₁ x (List.mem_filter.mpr ⟨hx, decide_eq_true hxF⟩)))
+  · rcases List.mem_append.mp hx with h | h
+    · exact hfacts x h
+    · exact (List.mem_filter.mp (hK₂ x h)).1
+
+theorem stableModelsFast_correct (P : Program α) (I : Interp α) :
+    (∃ J ∈ P.stableModelsFast, Interp.equiv I J = true) ↔ IsStableModel P I := by
+  refine ⟨?_, stableModelsFast_complete P⟩
+  rintro ⟨J, hJ, hIJ⟩
+  exact isStableModel_congr (equiv_symm hIJ) (stableModelsFast_sound P J hJ)
+
+/-! ## Gelfond–Lifschitz in minimality form.
+
+`IsStableModel` is stated as an equation with `leastModel`, which is what
+makes it executable. The textbook definition is "⊆-minimal model of the
+reduct"; the two agree because the reduct is positive. Later layers (HT,
+disjunctive programs) work with the minimality form. -/
+
+theorem stable_iff_minimal_reduct (P : Program α) (I : Interp α) :
+    IsStableModel P I ↔ Models (reduct P I) I ∧
+      ∀ J : Interp α, (∀ x ∈ J, x ∈ I) → Models (reduct P I) J → ∀ x ∈ I, x ∈ J := by
+  constructor
+  · intro hS
+    exact ⟨(models_iff_models_reduct P I).mp (stable_implies_models hS),
+           fun _ _ hMJ => stable_le_models_reduct hS hMJ⟩
+  · rintro ⟨hMI, hMin⟩
+    have hsub : ∀ x ∈ leastModel (reduct P I), x ∈ I :=
+      leastModel_subset_model_positive hMI (reduct_isPositive P I)
+    exact (equiv_iff I _).mpr ⟨hMin _ hsub (leastModel_is_model (reduct P I)), hsub⟩
+
+/-! ## Stable models are pairwise incomparable.
+
+Growing the interpretation can only delete rules from the reduct, so a model
+of the larger reduct is a model of the smaller one. Minimality then squeezes
+the two interpretations together. -/
+
+/-- `I ⊆ J` makes `reduct P J` a sub-program of `reduct P I`. -/
+theorem reduct_mono {P : Program α} {I J : Interp α} (h : ∀ x ∈ I, x ∈ J) :
+    ∀ r ∈ reduct P J, r ∈ reduct P I := by
+  intro r' hr'
+  obtain ⟨r, hr, hneg, heq⟩ := (mem_reduct_iff P J r').mp hr'
+  exact (mem_reduct_iff P I r').mpr ⟨r, hr, fun n hn hnI => hneg n hn (h n hnI), heq⟩
+
+/-- Distinct stable models are ⊆-incomparable: no stable model contains
+    another. -/
+theorem stable_antichain {P : Program α} {I J : Interp α}
+    (hI : IsStableModel P I) (hJ : IsStableModel P J) (hSub : ∀ x ∈ I, x ∈ J) :
+    Interp.equiv I J = true :=
+  (equiv_iff I J).mpr
+    ⟨hSub, stable_le_models_reduct hJ fun r hr =>
+      (models_iff_models_reduct P I).mp (stable_implies_models hI) r (reduct_mono hSub r hr)⟩
 
 end LeanASP

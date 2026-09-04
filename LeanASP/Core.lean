@@ -63,10 +63,11 @@ def Program.isPositive (P : Program α) : Prop :=
   ∀ r ∈ P, r.isPositive
 
 /-- One step of the immediate-consequence operator, accumulating into `I`.
-    We don't dedupe (`Interp.equiv` compares as sets), which keeps proofs
-    about `step` to a one-liner. -/
+    Heads already in `I` are dropped, so the interpretation stops growing at
+    the fixpoint; `Interp.equiv` compares as sets, so this is invisible to the
+    semantics and only bounds the list length. -/
 def step (P : Program α) (I : Interp α) : Interp α :=
-  I ++ (P.filter (fun r => decide (r.fires I))).map (·.head)
+  I ++ ((P.filter (fun r => decide (r.fires I))).map (·.head)).filter (fun a => decide (a ∉ I))
 
 /-- Iterate `step` from the empty interpretation. -/
 def stepIter (P : Program α) : Nat → Interp α
@@ -82,6 +83,19 @@ def Program.atoms (P : Program α) : List α :=
     fixpoint, which Theorems.lean shows is `|atoms(P)| + 1`. -/
 def leastModel (P : Program α) : Interp α :=
   stepIter P (P.atoms.length + 1)
+
+/-- Iterate `step` from `I`, stopping as soon as a round adds nothing. `step`
+    only ever appends atoms that are new, so "adds nothing" is a length check.
+    `n` is fuel; `Theorems.lean` shows `|atoms(P)| + 1` is always enough. -/
+def stepUntil (P : Program α) : Nat → Interp α → Interp α
+  | 0, I => I
+  | n + 1, I => if (step P I).length = I.length then I else stepUntil P n (step P I)
+
+/-- Least model with early exit. Set-equal to `leastModel`
+    (`leastModelFast_equiv`), and the difference between iterating once per
+    atom and iterating once per derivation level. -/
+def leastModelFast (P : Program α) : Interp α :=
+  stepUntil P (P.atoms.length + 1) []
 
 /-- Gelfond–Lifschitz reduct: drop rules whose ¬-body meets `I`, erase ¬-body. -/
 def reduct (P : Program α) (I : Interp α) : Program α :=
@@ -105,5 +119,31 @@ def List.allSubsets : List α → List (List α)
     We dedupe the atom list so the candidate space is `2^{|distinct atoms|}`. -/
 def Program.stableModels (P : Program α) : List (Interp α) :=
   (List.allSubsets P.atoms.eraseDups).filter (IsStableModel P ·)
+
+/-- The atoms that occur as a head. A stable model can contain nothing else
+    (`stable_supported_strong`). -/
+def Program.headAtoms (P : Program α) : List α := (P.map Rule.head).eraseDups
+
+/-- Heads of rules with an empty body: true in every stable model. -/
+def Program.factAtoms (P : Program α) : List α :=
+  ((P.filter (fun r => r.pos.isEmpty && r.neg.isEmpty)).map Rule.head).eraseDups
+
+/-- Heads that are not already forced by a fact — the only real choices. -/
+def Program.openAtoms (P : Program α) : List α :=
+  P.headAtoms.filter (fun a => decide (a ∉ P.factAtoms))
+
+/-- Stability, decided through `leastModelFast`. -/
+def IsStableModelFast (P : Program α) (I : Interp α) : Prop :=
+  Interp.equiv I (leastModelFast (reduct P I)) = true
+
+instance (P : Program α) (I : Interp α) : Decidable (IsStableModelFast P I) := by
+  unfold IsStableModelFast; exact inferInstance
+
+/-- Enumerate the stable models, fixing the facts and choosing among the
+    remaining heads, with the early-exit least model. On a grounded program
+    most atoms are facts or body-only, so this is `2^{|open heads|}` instead
+    of `2^{|atoms|}`. Proved equivalent to `stableModels` in `Theorems.lean`. -/
+def Program.stableModelsFast (P : Program α) : List (Interp α) :=
+  ((List.allSubsets P.openAtoms).map (P.factAtoms ++ ·)).filter (IsStableModelFast P ·)
 
 end LeanASP

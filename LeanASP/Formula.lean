@@ -28,13 +28,16 @@ variable {α : Type} [DecidableEq α]
 
 /-! ## Formulas. -/
 
-/-- Propositional formulas over atoms `α`. `⊤` is `neg fls`, `→` is unused. -/
+/-- Propositional formulas over atoms `α`. `⊤` is `neg fls`.
+    `imp` is a primitive: in here-and-there logic `φ → ψ` is *not* `¬φ ∨ ψ`,
+    so `LeanASP/HT.lean` needs it as a connective of its own. -/
 inductive Formula (α : Type) where
   | atom : α → Formula α
   | fls  : Formula α
   | neg  : Formula α → Formula α
   | conj : Formula α → Formula α → Formula α
   | disj : Formula α → Formula α → Formula α
+  | imp  : Formula α → Formula α → Formula α
   | iff  : Formula α → Formula α → Formula α
 deriving Repr, DecidableEq
 
@@ -47,6 +50,7 @@ def eval (I : Interp α) : Formula α → Bool
   | neg φ    => !eval I φ
   | conj φ ψ => eval I φ && eval I ψ
   | disj φ ψ => eval I φ || eval I ψ
+  | imp φ ψ  => !eval I φ || eval I ψ
   | iff φ ψ  => eval I φ == eval I ψ
 
 /-- `⊤`. -/
@@ -64,6 +68,11 @@ private theorem beq_true_iff (x y : Bool) : (x == y) = true ↔ (x = true ↔ y 
 theorem eval_iff (I : Interp α) (φ ψ : Formula α) :
     (Formula.iff φ ψ).eval I = true ↔ (φ.eval I = true ↔ ψ.eval I = true) :=
   beq_true_iff _ _
+
+theorem eval_imp (I : Interp α) (φ ψ : Formula α) :
+    (Formula.imp φ ψ).eval I = true ↔ (φ.eval I = true → ψ.eval I = true) := by
+  show (!φ.eval I || ψ.eval I) = true ↔ _
+  cases hφ : φ.eval I <;> cases hψ : ψ.eval I <;> simp [hφ, hψ]
 
 theorem eval_conjAll (I : Interp α) (l : List (Formula α)) :
     (conjAll l).eval I = true ↔ ∀ φ ∈ l, φ.eval I = true := by
@@ -85,13 +94,18 @@ end Formula
 
 /-! ## The completion of a program. -/
 
-/-- The body of `r` as a formula: `⋀ pos ∧ ⋀ ¬neg`. -/
-def Rule.bodyFormula (r : Rule α) : Formula α :=
-  Formula.conjAll (r.pos.map Formula.atom ++ r.neg.map (Formula.neg <| Formula.atom ·))
+/-- A body `⋀ pos ∧ ⋀ ¬neg`, taken apart from any particular rule so that the
+    disjunctive layer can reuse it. -/
+def bodyFormulaOf (pos neg : List α) : Formula α :=
+  Formula.conjAll (pos.map Formula.atom ++ neg.map (Formula.neg <| Formula.atom ·))
 
-theorem eval_bodyFormula (r : Rule α) (I : Interp α) :
-    r.bodyFormula.eval I = true ↔ r.fires I := by
-  rw [Rule.bodyFormula, Formula.eval_conjAll]
+/-- The body of `r` as a formula. -/
+def Rule.bodyFormula (r : Rule α) : Formula α := bodyFormulaOf r.pos r.neg
+
+theorem eval_bodyFormulaOf (pos neg : List α) (I : Interp α) :
+    (bodyFormulaOf pos neg).eval I = true
+      ↔ ((∀ p ∈ pos, p ∈ I) ∧ (∀ n ∈ neg, n ∉ I)) := by
+  rw [bodyFormulaOf, Formula.eval_conjAll]
   constructor
   · intro h
     refine ⟨fun p hp => ?_, fun n hn => ?_⟩
@@ -107,6 +121,10 @@ theorem eval_bodyFormula (r : Rule α) (I : Interp α) :
       simpa [Formula.eval] using hp p hpm
     · rcases List.mem_map.mp h with ⟨n, hnm, rfl⟩
       simpa [Formula.eval] using hn n hnm
+
+theorem eval_bodyFormula (r : Rule α) (I : Interp α) :
+    r.bodyFormula.eval I = true ↔ r.fires I :=
+  eval_bodyFormulaOf r.pos r.neg I
 
 /-- The rules of `P` whose head is `a`. -/
 def Program.rulesFor (P : Program α) (a : α) : Program α :=
