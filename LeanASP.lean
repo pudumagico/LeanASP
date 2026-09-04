@@ -8,4 +8,9 @@ import LeanASP.Dependency
 import LeanASP.HT
 import LeanASP.Disjunctive
 import LeanASP.Extensions
+import LeanASP.FirstOrder
+import LeanASP.Interner
+import LeanASP.Certificate
+import LeanASP.Notation
+import LeanASP.Clingo
 import LeanASP.Examples
