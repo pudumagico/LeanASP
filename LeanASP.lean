@@ -1,16 +1,17 @@
--- Root: re-export the ASP core, theorems, completion layer, and examples.
-import LeanASP.Core
-import LeanASP.Theorems
-import LeanASP.Completion
-import LeanASP.Formula
-import LeanASP.LoopFormulas
-import LeanASP.Dependency
-import LeanASP.HT
-import LeanASP.Disjunctive
-import LeanASP.Extensions
-import LeanASP.FirstOrder
-import LeanASP.Interner
-import LeanASP.Certificate
-import LeanASP.Notation
-import LeanASP.Clingo
-import LeanASP.Examples
+-- Root: re-export every layer of the development.
+import LeanASP.Core            -- syntax, reduct, stable models, enumerators
+import LeanASP.Theorems        -- soundness, completeness, minimality, support
+import LeanASP.Completion      -- supported models, Fages' theorem
+import LeanASP.Formula         -- propositional syntax, Clark completion
+import LeanASP.LoopFormulas    -- Lin–Zhao, unfounded-set form
+import LeanASP.Dependency      -- positive dependency graph, loops, Lin–Zhao proper
+import LeanASP.HT              -- here-and-there logic, equilibrium models
+import LeanASP.Disjunctive     -- disjunctive heads, minimal-model semantics
+import LeanASP.Extensions      -- choice rules, cardinality/weight/aggregate bounds
+import LeanASP.FirstOrder      -- variables and the grounder
+import LeanASP.Interner        -- renaming invariance, interning atoms as `Nat`
+import LeanASP.Certificate     -- derivation certificates, `asp_check`
+import LeanASP.Notation        -- surface syntax for rules
+import LeanASP.Clingo          -- export to clingo
+import LeanASP.Examples        -- worked examples
+import LeanASP.Puzzles         -- queens, Hamiltonian path, blocks world

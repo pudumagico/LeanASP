@@ -1,124 +1,97 @@
 # LeanASP — TODO
 
+`lake build` is the test suite: every `#guard` and `example` must elaborate,
+and no proof uses `sorry`. `./scripts/crosscheck.sh` additionally compares
+the answer sets with `clingo`.
+
 ## Completed
 
-- [x] Install elan + Lean 4 toolchain (`leanprover/lean4:v4.14.0`).
-- [x] Scaffold Lake project (`lakefile.toml`, `lean-toolchain`, `LeanASP/`).
-- [x] Implement core semantics in `LeanASP/Core.lean`:
-  - `Rule`, `Program`, `Interp` types.
-  - `Rule.fires` (Prop-valued, decidable), `Models`, `step`, `stepIter`,
-    `Program.atoms`.
-  - `leastModel` via `|atoms(P)| + 1` iterations of `step`.
-  - `reduct` (Gelfond–Lifschitz).
-  - `IsStableModel` plus a `Decidable` instance.
-  - `Program.stableModels` — enumerator over subsets of the atom set.
-- [x] 12 worked examples in `LeanASP/Examples.lean`, each with `#guard`:
-  facts, Horn, NAF, NAF + exception, even loop, odd loop, constraints,
-  abnormality default, reachability, 2‑colouring, pick‑one, supportedness.
-- [x] Theorems in `LeanASP/Theorems.lean` (no `sorry`, stdlib only):
-  - `mem_step_iff`, `step_inflationary`, `mem_step_of_fires`.
-  - `stepIter_mono_le`, `stepIter_subset_atoms`.
-  - `models_iff_models_reduct` — bridge between `P` and its reduct.
-  - `step_subset_model_positive`, `leastModel_subset_model_positive`
-    — least model is ⊆ every model of a positive program.
-  - `exists_fixpoint` — `stepIter` reaches a `step`-fixpoint within
-    `|atoms(P)| + 1` rounds (atom-count termination argument).
-  - `stepIter_set_eq_of_fixpoint` — fixpoint stability.
-  - `fixpoint_is_model`, **`leastModel_is_model`**.
-  - `reduct_isPositive`.
-  - **`stable_implies_models`** — every stable model is a classical model.
-  - **`stable_le_models_reduct`** — every model of the reduct contains `I`
-    (⊆-minimality of stable models).
-  - **`stable_supported`** — every atom in a stable model is mentioned in `P`.
-  - `mem_stableModels_iff`, `stableModels_sound`.
-- [x] Completeness of `stableModels` (`LeanASP/Theorems.lean`):
-  - `equiv_iff` plus `equiv_refl`/`equiv_symm`/`equiv_trans` — `Interp.equiv`
-    is an equivalence relation on interpretations.
-  - `reduct_congr`, `isStableModel_congr` — stability is invariant under
-    set-equality of `I`.
-  - `exists_mem_allSubsets` — `List.allSubsets l` contains a set-equal copy
-    of every sub-collection of `l`.
-  - `mem_eraseDups` — membership lemma for `List.eraseDups` (Lean core
-    defines the function but proves no such lemma).
-  - **`stableModels_complete`**, **`stableModels_correct`** — the enumerator
-    returns exactly the stable models, up to set-equality.
-- [x] Supportedness and minimality (`LeanASP/Theorems.lean`):
-  - `mem_stepIter_support` — every atom derived by round `n` was contributed
-    by a rule that fired at some strictly earlier round.
-  - **`stable_supported_strong`** — `∀ x ∈ I, ∃ r ∈ P, r.head = x ∧ r.fires I`.
-    The genuine support witness; `stable_supported` keeps the weak `x ∈ P.atoms`
-    form, and its section comment no longer overstates it.
-  - `models_reduct_of_models_subset` — a model of `P` contained in `I` also
-    models `reduct P I`.
-  - `stable_minimal` — rewritten to conclude `Interp.equiv I J`; the previously
-    unused `_hSub` hypothesis is now load-bearing.
-  - **`stable_minimal_model`** — stable models are ⊆-minimal models of `P`.
-- [x] Clark completion layer in `LeanASP/Completion.lean`:
-  - `Supported` / `SupportedModel` — completion semantics for normal programs,
-    stated without a formula syntax. Both `Decidable`.
-  - `stable_implies_supportedModel` — holds for every program.
-  - `Tight` — level mapping strictly decreasing along positive bodies.
-  - **`stable_of_supportedModel_tight`** — Fages' theorem, by induction on the
-    atom's level; `leastModel_is_model` closes each derivation step.
-  - `stable_iff_supportedModel_of_tight`.
-  - `loop_supported_not_stable` — `p ← p.` shows tightness cannot be dropped.
-  - `chainProgram` example derives stability *through* Fages rather than by
-    `decide` on `IsStableModel`.
-- [x] Propositional syntax for the completion (`LeanASP/Formula.lean`):
-  - `Formula` (atom/⊥/¬/∧/∨/↔) with `eval`, `conjAll`, `disjAll` and their
-    membership lemmas; `Rule.bodyFormula`, `Program.rulesFor`.
-  - `Program.completion` — the real Clark completion as a list of formulas,
-    one `a ↔ ⋁_{head(r)=a} body(r)` per atom of `P`.
-  - `Sat I Γ` (decidable) and `sat_completion_iff_atoms`.
-  - **`supportedModel_sat_completion`** (no side condition) and
-    **`sat_completion_supportedModel`** (needs `I ⊆ atoms(P)`, since `comp(P)`
-    constrains only the atoms `P` mentions); `sat_completion_iff`.
-  - **`stable_sat_completion`**, **`stable_iff_sat_completion_of_tight`** —
-    Fages' theorem in syntactic form.
-  - `loop_sat_completion_not_stable` — `p ↔ p` holds of `{p}`, which is the
-    exact gap loop formulas close.
-- [x] Loop formulas (`LeanASP/LoopFormulas.lean`), unfounded-set form:
-  - `Formula.imp` + `eval_imp`; `eval_disjAll_atoms`, `eval_disjAll_bodies_of`.
-  - `Program.externalSupport`, `Program.loopFormula`, `eval_loopFormula`,
-    `loopFormula_congr` (set-equal `L` give the same truth value).
-  - `exists_extSupport_of_stepIter` — the rule that first reaches `L` in the
-    reduct's derivation has its positive body outside `L`.
-  - **`stable_sat_loopFormula`** — a stable model satisfies the loop formula
-    of *every* set of atoms, tightness or not.
-  - **`stable_of_models_of_loopFormula`** — the converse needs exactly one
-    loop formula: that of the unfounded set `I \ leastModel(Pᴵ)`.
-  - **`stable_iff_models_and_loops`**, **`stable_iff_sat_completion_loopFormulas`**
-    — Lin–Zhao: over `atoms(P)`, models of `comp(P) ∪ LF(P)` = stable models.
-  - `loop_fails_loopFormula`; `cycleProgram` derives stability of a *non-tight*
-    program through the theorem.
-- [x] `lake build` is green and serves as the test suite.
+### Core semantics (`LeanASP/Core.lean`, `LeanASP/Theorems.lean`)
+- [x] `Rule`, `Program`, `Interp`, `Rule.fires`, `Models`, `step`, `stepIter`,
+      `leastModel`, `reduct`, `IsStableModel` — all decidable and executable.
+- [x] `Program.stableModels` with `stableModels_sound` / `_complete` / `_correct`.
+- [x] Support and minimality: `mem_stepIter_support`, `stable_supported_strong`,
+      `stable_minimal`, `stable_minimal_model`, `stable_antichain`.
+- [x] `stable_iff_minimal_reduct` — Gelfond–Lifschitz in minimality form, the
+      hinge the HT and disjunctive layers hang on.
+- [x] Performance, proved sound: `step` drops heads it already has,
+      `leastModelFast` exits at the fixpoint (`leastModelFast_equiv`), and
+      `Program.stableModelsFast` fixes the facts and enumerates only open
+      heads (`stableModelsFast_correct`).
+
+### Completion and loop formulas
+- [x] `Supported`, `SupportedModel`, `Tight`, **Fages** — `Completion.lean`.
+- [x] `Formula`, `Program.completion`, `Sat`, Fages in formula form — `Formula.lean`.
+- [x] **Lin–Zhao**, unfounded-set form (all subsets) — `LoopFormulas.lean`.
+- [x] **Lin–Zhao over loops only** — `Dependency.lean`: positive dependency
+      graph, `reachIn` as a least model, `IsLoop`, `exists_loop_closed`
+      (terminal SCC by maximising `absent`), `stable_iff_models_and_loops'`,
+      `stable_iff_sat_completion_loops`, and the executable `Program.loops`.
+
+### Equilibrium logic and language extensions
+- [x] Here-and-there logic — `HT.lean`: `htEval`, `htEval_there`,
+      `htEval_persist`, `htModels_toFormulas`, **`equilibrium_iff_stable`**,
+      `IsEquilibriumDec`, and `equilibriumModels` with soundness and
+      completeness for arbitrary formula sets.
+- [x] Disjunctive programs — `Disjunctive.lean`: `IsStableModelD` as
+      ⊆-minimality of the reduct, decidable minimality, enumerator with
+      soundness/completeness, `dstable_supported_strong`, `dstable_antichain`,
+      `dstable_iff_stable` (conservative extension), `equilibrium_iff_dstable`.
+- [x] Choice rules, cardinality and weight constraints, aggregates —
+      `Extensions.lean`: `atLeastW`/`atMostW` with `eval_*` and `htEval_*`
+      (the monotone/antimonotone split, proved rather than stipulated),
+      `cardBound`, `choiceOn`, `choiceRule`, `equilibrium_choiceOn`.
+
+### Front and back ends
+- [x] First-order rules and a many-sorted grounder — `FirstOrder.lean`:
+      `mem_ground_iff`, `allSubsts_complete`, `ground_complete`, `FORule.safe`,
+      `safe_head_args`.
+- [x] Certificates and the `asp_check` tactic — `Certificate.lean`:
+      `checkDeriv`, `stable_of_derivation`, `certificate`, all kernel-checked.
+- [x] Renaming invariance and the `Nat` interner — `Interner.lean`:
+      `stable_mapAtoms`, `idx_inj`, `Program.intern`, `stable_intern`.
+- [x] Surface notation `"a" ⟵ ["b"] ∣ not ["c"]` — `Notation.lean`.
+- [x] Export to clingo — `Clingo.lean`, plus `scripts/crosscheck.sh`, which
+      currently agrees with clingo on every enumerated example.
+
+### Examples
+- [x] 12 propositional examples — `Examples.lean`.
+- [x] Reachability and 3-colouring of a 4-cycle (18 answer sets, first-order
+      and grounded) — `FirstOrder.lean`.
+- [x] 4-queens, Hamiltonian path in a DAG, two-step blocks world —
+      `Puzzles.lean`; solutions checked in Lean, counts confirmed by clingo.
+- [x] Comparison section — `docs/comparison.md` (citations still to add).
 
 ## Pending
 
-### Toward an ICLP submission
-- [ ] HT / equilibrium-logic layer; prove equivalence with
-      `IsStableModel` for normal programs (Pearce / Ferraris).
-- [ ] Restrict the loop formulas to genuine loops (SCCs of the positive
-      dependency graph) instead of all subsets, cutting `2^{|atoms|}` down to
-      the loops of `P`. Needs reachability + a terminal-SCC argument.
-- [ ] A *certified checker* tactic `asp_check` that turns
-      `IsStableModel P I` goals into kernel-checked certificates.
-- [ ] Comparison section: spell out the gap to Isabelle/HOL ASP work.
+### Blocking a submission
+- [ ] Fill in real citations in `docs/comparison.md` §2–§3; the systems named
+      there were written from memory and are unverified.
+- [ ] Tighten `IsLoop` to the Lin–Zhao definition: paths of length ≥ 1, so
+      that singletons without a self-loop stop counting as loops. Needs a
+      non-reflexive reachability predicate and a rerun of
+      `exists_loop_closed`.
 
-### Language extensions
-- [ ] Disjunctive heads: `head₁ ; head₂ ← body.`
-- [ ] Choice rules: `{ a₁; …; aₙ } ← body.`
-- [ ] Weight/cardinality constraints `k { … }`.
-- [ ] Aggregates (sum/count) — translate to bodies à la `clingo`.
-- [ ] First-order rules + a small grounder (substitute over a finite domain).
+### Semantics still missing
+- [ ] Exhaustiveness certificates: `Certificate.lean` proves an answer set is
+      one, but nothing certifies that no *other* answer set exists. This is
+      the half that proof logging cares about.
+- [ ] Aggregates that are neither monotone nor antimonotone (`#sum` with
+      negative weights, parity), in the Ferraris style.
+- [ ] Strong equivalence: `Γ ≡_s Δ` iff they have the same HT models. The HT
+      layer already has everything needed; this is a short file.
+- [ ] Splitting theorem / modularity for stratified programs.
+- [ ] Complexity: nothing here says answer-set existence is NP-complete
+      (normal) or Σᵖ₂-complete (disjunctive).
 
-### Tooling
-- [ ] Pretty notation: ``head ⟵ pos | not neg``.
-- [ ] Export to `clingo` syntax for cross-checking stable-model sets.
-- [ ] Performance: switch `List`/`String` to `Std.HashSet`/`Nat` interner.
+### Performance
+- [ ] The search is still subset enumeration. A verified DPLL/CDNL-style
+      search — propagation, unfounded-set checks, learning — is the natural
+      next step, and is a project in itself.
+- [ ] Replace `List` membership with a hash- or bitset-backed `Interp` behind
+      the same interface, transported along `stable_mapAtoms`.
 
-### Examples backlog
-- [ ] Graph 3-colouring on a 4-vertex graph.
-- [ ] Hamiltonian path on a small DAG.
-- [ ] N-queens for N=4.
-- [ ] Diagnosis / blocks-world planning sketch.
+### Ergonomics
+- [ ] First-order surface syntax (`Notation.lean` covers ground rules only).
+- [ ] Parse clingo output back, so the cross-check can compare answer sets
+      element-wise instead of only counting them.
