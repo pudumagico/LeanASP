@@ -25,10 +25,12 @@ and no `sorry`:
 | Completion | supported models, tightness | `stable_of_supportedModel_tight` (Fages) |
 | Formula | Clark completion as formulas | `stable_iff_sat_completion_of_tight` |
 | LoopFormulas | loop formulas, unfounded-set form | `stable_iff_sat_completion_loopFormulas` |
-| Dependency | positive dependency graph, loops | `stable_iff_models_and_loops'` (Lin–Zhao over loops) |
+| Dependency | dependency graph, loops (strict and reflexive) | `stable_iff_sat_completion_strictLoops` (Lin–Zhao) |
 | HT | here-and-there logic, equilibrium models | `equilibrium_iff_stable` (Pearce) |
+| StrongEquivalence | strong equivalence | `stronglyEquiv_iff_htEquiv` (Lifschitz–Pearce–Valverde) |
+| Modularity | positive programs, constraints, splitting | `splitting_theorem` (Lifschitz–Turner) |
 | Disjunctive | disjunctive heads, minimal models | `dstable_iff_stable`, `equilibrium_iff_dstable` |
-| Extensions | choice, cardinality, weight bounds | `htEval_atLeastW`, `htEval_atMostW`, `equilibrium_choiceOn` |
+| Extensions | choice, cardinality, weight, arbitrary aggregates | `htEval_atLeastW`, `htEval_atMostW`, `htEval_aggFormula`, `equilibrium_choiceOn` |
 | FirstOrder | variables, many-sorted grounder | `mem_ground_iff`, `safe_head_args` |
 | Certificate | derivation certificates, `asp_check` | `stable_of_derivation` |
 | Interner | renaming invariance | `stable_mapAtoms` |
@@ -96,20 +98,19 @@ Any comparison table should be organised by these, not by prover:
 ## 4. Honest gaps
 
 * **No exhaustiveness certificates.** See §2.
-* **Aggregates are monotone or antimonotone only.** `atLeastW` and `atMostW`
-  are faithful in HT (`htEval_atLeastW`, `htEval_atMostW`); a general
-  aggregate (`#sum` with negative weights, `#even`) is neither, and the
-  Ferraris-style treatment of those is not formalised.
-* **Loops include singletons.** `IsLoop` asks for strong connectivity in the
-  reflexive sense, so every singleton counts as a loop. That is sound — the
-  singleton loop formulas are exactly the support half of the completion —
-  but it is weaker than the Lin–Zhao definition, which requires a path of
-  length ≥ 1. Tightening it needs a non-reflexive reachability predicate.
+* **Aggregates are unrestricted, but expanded.** `aggFormula` is Ferraris'
+  encoding of an arbitrary aggregate, faithful in HT
+  (`htEval_aggFormula`); it enumerates the sub-collections of the domain, so
+  it is exponential in the aggregate's arity. Nothing here computes with
+  aggregates symbolically, as a solver would.
 * **No complexity results.** Nothing here says answer-set existence is
   Σᵖ₂-complete for disjunctive programs, or NP-complete for normal ones.
 * **No proof that grounding is semantics-preserving with respect to a
   first-order semantics**, because no first-order semantics is given:
   grounding *is* the definition here, as in the standards.
+* **Splitting is for normal programs.** `splitting_theorem` is not stated for
+  the disjunctive layer, and there is no uniform-equivalence counterpart to
+  `stronglyEquiv_iff_htEquiv`.
 * **Performance is specification-level.** The interner
   (`Program.intern`) and the early-exit least model (`leastModelFast`) are
   proved sound, but the search is still a subset enumeration.

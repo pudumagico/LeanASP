@@ -6,6 +6,8 @@ import LeanASP.Formula         -- propositional syntax, Clark completion
 import LeanASP.LoopFormulas    -- Lin–Zhao, unfounded-set form
 import LeanASP.Dependency      -- positive dependency graph, loops, Lin–Zhao proper
 import LeanASP.HT              -- here-and-there logic, equilibrium models
+import LeanASP.StrongEquivalence -- strong equivalence = HT equivalence
+import LeanASP.Modularity     -- positive programs, constraints, splitting
 import LeanASP.Disjunctive     -- disjunctive heads, minimal-model semantics
 import LeanASP.Extensions      -- choice rules, cardinality/weight/aggregate bounds
 import LeanASP.FirstOrder      -- variables and the grounder

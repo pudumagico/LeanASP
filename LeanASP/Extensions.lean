@@ -22,6 +22,10 @@ stipulated.
 
 * `sumOf`, `sumTrue`, `atLeastW_spec` — the combinatorics of weight bounds.
 * `atLeastW`, `atMostW`, `cardBound` — the formulas, with `eval_*`/`htEval_*`.
+* `aggFormula` — Ferraris' encoding of an *arbitrary* aggregate, with
+  `eval_aggFormula` and `htEval_aggFormula`: in here-and-there the aggregate
+  is evaluated in both worlds, which is where the monotone and antimonotone
+  special cases come from.
 * `choiceOn`, `choiceRule` — choice heads; `equilibrium_choiceOn` pins down
   what a bare choice rule generates.
 * `Program.stableModels`-style enumeration comes from `equilibriumModels`.
@@ -55,10 +59,9 @@ theorem sumTrue_cons_neg {w : List (α × Nat)} {q : α × Nat} {I : Interp α}
   unfold sumTrue
   rw [List.filter_cons_of_neg (p := fun r : α × Nat => decide (r.1 ∈ I)) (by simpa using h)]
 
-omit [DecidableEq α] in
-/-- The witnessing subset: everything of `w` that is true. -/
-theorem filter_mem_allSubsets (p : α × Nat → Bool) :
-    ∀ w : List (α × Nat), w.filter p ∈ List.allSubsets w := by
+/-- The witnessing subset: everything of `w` that passes `p`. -/
+theorem filter_mem_allSubsets {β : Type} (p : β → Bool) :
+    ∀ w : List β, w.filter p ∈ List.allSubsets w := by
   intro w
   induction w with
   | nil => exact List.mem_cons_self _ _
@@ -261,6 +264,151 @@ theorem eval_cardBound (lo hi : Nat) (as : List α) (I : Interp α) :
   show ((countAtLeast lo as).eval I && (countAtMost hi as).eval I) = true ↔ _
   rw [Bool.and_eq_true, eval_countAtLeast, eval_countAtMost]
 
+/-! ## Arbitrary aggregates, the Ferraris way.
+
+`atLeastW` and `atMostW` are monotone and antimonotone; a general aggregate
+(`#sum` with negative weights, parity, `#count = k`) is neither, and the
+subset-disjunction encoding no longer works. Ferraris' encoding does: for
+every sub-collection `S` of the domain that *fails* the aggregate, assert
+
+    ⋀ S  →  ⋁ (dom \ S),
+
+which rules out exactly the interpretations whose true part inside `dom` is
+`S`. `htEval_aggFormula` shows what this means in here-and-there: the
+aggregate is evaluated in *both* worlds, which is where the monotone and
+antimonotone special cases come from. -/
+
+/-- The part of `dom` that is true in `X`. -/
+def trueIn (dom : List α) (X : Interp α) : List α :=
+  dom.filter (fun a => decide (a ∈ X))
+
+theorem mem_trueIn {dom : List α} {X : Interp α} {a : α} :
+    a ∈ trueIn dom X ↔ (a ∈ dom ∧ a ∈ X) := by
+  simp [trueIn, List.mem_filter]
+
+/-- Sub-collections of `dom` that fail the aggregate. -/
+def failing (dom : List α) (sat : List α → Bool) : List (List α) :=
+  (List.allSubsets dom).filter (fun S => !sat S)
+
+/-- **Ferraris' encoding of an aggregate.** -/
+def aggFormula (dom : List α) (sat : List α → Bool) : Formula α :=
+  Formula.conjAll ((failing dom sat).map fun S =>
+    Formula.imp (Formula.conjAll (S.map Formula.atom))
+      (Formula.disjAll ((dom.filter (fun a => decide (a ∉ S))).map Formula.atom)))
+
+theorem eval_conjAll_atoms (S : List α) (X : Interp α) :
+    (Formula.conjAll (S.map Formula.atom)).eval X = true ↔ ∀ x ∈ S, x ∈ X := by
+  rw [Formula.eval_conjAll]
+  constructor
+  · intro h x hx
+    exact of_decide_eq_true (h _ (List.mem_map.mpr ⟨x, hx, rfl⟩))
+  · rintro h φ hφ
+    rcases List.mem_map.mp hφ with ⟨x, hx, rfl⟩
+    exact decide_eq_true (h x hx)
+
+theorem htEval_conjAll_atoms (S : List α) (H T : Interp α) :
+    htEval H T (Formula.conjAll (S.map Formula.atom)) = true ↔ ∀ x ∈ S, x ∈ H := by
+  rw [htEval_conjAll]
+  constructor
+  · intro h x hx
+    exact of_decide_eq_true (h _ (List.mem_map.mpr ⟨x, hx, rfl⟩))
+  · rintro h φ hφ
+    rcases List.mem_map.mp hφ with ⟨x, hx, rfl⟩
+    exact decide_eq_true (h x hx)
+
+theorem htEval_disjAll_atoms (L : List α) (H T : Interp α) :
+    htEval H T (Formula.disjAll (L.map Formula.atom)) = true ↔ ∃ x ∈ L, x ∈ H := by
+  rw [htEval_disjAll]
+  constructor
+  · rintro ⟨φ, hφ, hev⟩
+    rcases List.mem_map.mp hφ with ⟨x, hx, rfl⟩
+    exact ⟨x, hx, of_decide_eq_true hev⟩
+  · rintro ⟨x, hx, hxH⟩
+    exact ⟨Formula.atom x, List.mem_map.mpr ⟨x, hx, rfl⟩, decide_eq_true hxH⟩
+
+/-- The condition the encoding imposes on one world. Both `eval` and `htEval`
+    reduce to this; only the world changes. -/
+theorem agg_world_iff {dom : List α} {sat : List α → Bool}
+    (hsat : ∀ S S' : List α, (∀ x, x ∈ S ↔ x ∈ S') → sat S = sat S') (X : Interp α) :
+    (∀ S ∈ failing dom sat, (∀ x ∈ S, x ∈ X) → ∃ a ∈ dom, a ∉ S ∧ a ∈ X)
+      ↔ sat (trueIn dom X) = true := by
+  constructor
+  · intro h
+    by_cases hsatX : sat (trueIn dom X) = true
+    · exact hsatX
+    · exfalso
+      have hmem : trueIn dom X ∈ failing dom sat :=
+        List.mem_filter.mpr ⟨filter_mem_allSubsets _ dom, by simp [hsatX]⟩
+      obtain ⟨a, hadom, haS, haX⟩ := h _ hmem fun x hx => (mem_trueIn.mp hx).2
+      exact haS (mem_trueIn.mpr ⟨hadom, haX⟩)
+  · intro hsatX S hS hSX
+    rcases List.mem_filter.mp hS with ⟨hSsub, hSfail⟩
+    by_cases hex : ∃ a ∈ dom, a ∉ S ∧ a ∈ X
+    · exact hex
+    · exfalso
+      -- `S` and the true part of `dom` coincide, so `sat S` after all
+      have hcongr : ∀ x, x ∈ S ↔ x ∈ trueIn dom X := by
+        intro x
+        constructor
+        · intro hx
+          exact mem_trueIn.mpr ⟨mem_allSubsets_subset hSsub x hx, hSX x hx⟩
+        · intro hx
+          obtain ⟨hxdom, hxX⟩ := mem_trueIn.mp hx
+          by_cases hxS : x ∈ S
+          · exact hxS
+          · exact absurd ⟨x, hxdom, hxS, hxX⟩ hex
+      rw [hsat S (trueIn dom X) hcongr, hsatX] at hSfail
+      simp at hSfail
+
+/-- Classically, the encoding says exactly what the aggregate says. -/
+theorem eval_aggFormula {dom : List α} {sat : List α → Bool}
+    (hsat : ∀ S S' : List α, (∀ x, x ∈ S ↔ x ∈ S') → sat S = sat S') (X : Interp α) :
+    (aggFormula dom sat).eval X = true ↔ sat (trueIn dom X) = true := by
+  rw [aggFormula, Formula.eval_conjAll, ← agg_world_iff hsat X]
+  constructor
+  · intro h S hS hSX
+    have := (Formula.eval_imp X _ _).mp (h _ (List.mem_map.mpr ⟨S, hS, rfl⟩))
+      ((eval_conjAll_atoms S X).mpr hSX)
+    obtain ⟨a, ha, haX⟩ := (eval_disjAll_atoms X _).mp this
+    exact ⟨a, (List.mem_filter.mp ha).1, of_decide_eq_true (List.mem_filter.mp ha).2, haX⟩
+  · intro h φ hφ
+    rcases List.mem_map.mp hφ with ⟨S, hS, rfl⟩
+    refine (Formula.eval_imp X _ _).mpr fun hconj => ?_
+    obtain ⟨a, hadom, haS, haX⟩ := h S hS ((eval_conjAll_atoms S X).mp hconj)
+    exact (eval_disjAll_atoms X _).mpr
+      ⟨a, List.mem_filter.mpr ⟨hadom, decide_eq_true haS⟩, haX⟩
+
+/-- **In here-and-there an aggregate is evaluated in both worlds.** Monotone
+    aggregates are then decided by the *here* world and antimonotone ones by
+    the *there* world, which is `atLeastW`/`atMostW` all over again. -/
+theorem htEval_aggFormula {dom : List α} {sat : List α → Bool}
+    (hsat : ∀ S S' : List α, (∀ x, x ∈ S ↔ x ∈ S') → sat S = sat S') (H T : Interp α) :
+    htEval H T (aggFormula dom sat) = true ↔
+      (sat (trueIn dom H) = true ∧ sat (trueIn dom T) = true) := by
+  rw [aggFormula, htEval_conjAll, ← agg_world_iff hsat H, ← agg_world_iff hsat T]
+  constructor
+  · intro h
+    constructor
+    · intro S hS hSH
+      obtain ⟨hhere, _⟩ := (htEval_imp H T _ _).mp (h _ (List.mem_map.mpr ⟨S, hS, rfl⟩))
+      obtain ⟨a, ha, haH⟩ :=
+        (htEval_disjAll_atoms _ H T).mp (hhere ((htEval_conjAll_atoms S H T).mpr hSH))
+      exact ⟨a, (List.mem_filter.mp ha).1, of_decide_eq_true (List.mem_filter.mp ha).2, haH⟩
+    · intro S hS hST
+      obtain ⟨_, hthere⟩ := (htEval_imp H T _ _).mp (h _ (List.mem_map.mpr ⟨S, hS, rfl⟩))
+      obtain ⟨a, ha, haT⟩ :=
+        (eval_disjAll_atoms T _).mp (hthere ((eval_conjAll_atoms S T).mpr hST))
+      exact ⟨a, (List.mem_filter.mp ha).1, of_decide_eq_true (List.mem_filter.mp ha).2, haT⟩
+  · rintro ⟨hH, hT⟩ φ hφ
+    rcases List.mem_map.mp hφ with ⟨S, hS, rfl⟩
+    refine (htEval_imp H T _ _).mpr ⟨fun hconj => ?_, fun hconj => ?_⟩
+    · obtain ⟨a, hadom, haS, haH⟩ := hH S hS ((htEval_conjAll_atoms S H T).mp hconj)
+      exact (htEval_disjAll_atoms _ H T).mpr
+        ⟨a, List.mem_filter.mpr ⟨hadom, decide_eq_true haS⟩, haH⟩
+    · obtain ⟨a, hadom, haS, haT⟩ := hT S hS ((eval_conjAll_atoms S T).mp hconj)
+      exact (eval_disjAll_atoms T _).mpr
+        ⟨a, List.mem_filter.mpr ⟨hadom, decide_eq_true haS⟩, haT⟩
+
 /-! ## Choice rules. -/
 
 /-- The choice head `{a₁; …; aₙ}`: each atom is free. -/
@@ -321,6 +469,25 @@ def choiceRule (lo hi : Nat) (as : List α) (body : Formula α) : List (Formula 
 /-- A constraint `⊥ ← body`. -/
 def constraintOn (body : Formula α) : List (Formula α) := [Formula.imp body Formula.fls]
 
+/-! ## A genuinely non-monotone aggregate: parity. -/
+
+/-- Whether an even number of the atoms of `dom` are true. Adding an atom can
+    make it true or false, so it is neither monotone nor antimonotone. -/
+def evenOn (dom : List α) (S : List α) : Bool := decide ((trueIn dom S).length % 2 = 0)
+
+theorem trueIn_congr (dom : List α) {S S' : List α} (h : ∀ x, x ∈ S ↔ x ∈ S') :
+    trueIn dom S = trueIn dom S' := by
+  unfold trueIn
+  apply List.filter_congr
+  intro a _
+  exact decide_eq_decide.mpr (h a)
+
+theorem evenOn_congr (dom : List α) :
+    ∀ S S' : List α, (∀ x, x ∈ S ↔ x ∈ S') → evenOn dom S = evenOn dom S' := by
+  intro S S' h
+  unfold evenOn
+  rw [trueIn_congr dom h]
+
 /-! ## Examples.
 
 `equilibriumModels` is the solver for all of this; it agrees with clingo on
@@ -343,11 +510,32 @@ def weightEx : List (Formula String) :=
   choiceOn ["a", "b"] ::
     constraintOn (atLeastW 4 [("a", 2), ("b", 3)])
 
+/-- `{a; b}.  ⊥ ← not even{a, b}.` — the parity constraint leaves `∅` and
+    `{a, b}`, which no monotone or antimonotone bound can express. -/
+def parityEx : List (Formula String) :=
+  choiceOn ["a", "b"] ::
+    constraintOn (Formula.neg (aggFormula ["a", "b"] (evenOn ["a", "b"])))
+
+/-- `{a; b; c}.  ⊥ ← not #count{a,b,c} = 2.` -/
+def exactlyTwo : List (Formula String) :=
+  choiceOn ["a", "b", "c"] ::
+    constraintOn (Formula.neg (aggFormula ["a", "b", "c"]
+      (fun S => decide ((trueIn ["a", "b", "c"] S).length = 2))))
+
 #guard (equilibriumModels choiceEx).length == 4
 #guard (equilibriumModels pickOne).length == 3
 #guard (equilibriumModels countEx).length == 4
 #guard (equilibriumModels weightEx).length == 3
 #eval equilibriumModels weightEx
+#guard (equilibriumModels parityEx).length == 2
+#guard (equilibriumModels exactlyTwo).length == 3
+#eval equilibriumModels parityEx
+
+/-- The encoding evaluates as the aggregate does. -/
+example : (aggFormula ["a", "b"] (evenOn ["a", "b"])).eval ["a", "b"] = true :=
+  (eval_aggFormula (evenOn_congr _) _).mpr (by decide)
+
+example : (aggFormula ["a", "b"] (evenOn ["a", "b"])).eval ["a"] = false := by decide
 
 /-- Choice is genuinely free: `{a}` alone has two answer sets, unlike the
     normal program `a ← not a'`. -/

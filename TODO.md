@@ -27,6 +27,13 @@ the answer sets with `clingo`.
       graph, `reachIn` as a least model, `IsLoop`, `exists_loop_closed`
       (terminal SCC by maximising `absent`), `stable_iff_models_and_loops'`,
       `stable_iff_sat_completion_loops`, and the executable `Program.loops`.
+- [x] **Loops in the strict sense** — `reachIn_first_step`, `reachPos`,
+      `IsLoopStrict` (paths of length ≥ 1, so a singleton is a loop only with
+      a self-dependency), `isLoopStrict_of_two`,
+      `stable_of_supported_of_strictLoops`,
+      `stable_iff_sat_completion_strictLoops`, and the executable
+      `Program.strictLoops` / `stable_of_sat_strictLoopFormulas`. For
+      `cycleProgram` the formula count goes 8 subsets → 4 loops → 1.
 
 ### Equilibrium logic and language extensions
 - [x] Here-and-there logic — `HT.lean`: `htEval`, `htEval_there`,
@@ -41,6 +48,17 @@ the answer sets with `clingo`.
       `Extensions.lean`: `atLeastW`/`atMostW` with `eval_*` and `htEval_*`
       (the monotone/antimonotone split, proved rather than stipulated),
       `cardBound`, `choiceOn`, `choiceRule`, `equilibrium_choiceOn`.
+- [x] **Arbitrary aggregates**, Ferraris-style — `aggFormula` with
+      `eval_aggFormula` and `htEval_aggFormula`; parity and `#count = k`
+      examples, neither monotone nor antimonotone.
+- [x] **Strong equivalence** — `StrongEquivalence.lean`: `HTEquiv`,
+      `StronglyEquiv`, `not_stronglyEquiv_of_ht` (the separating context) and
+      `stronglyEquiv_iff_htEquiv`, with `p ← q.` / `q ← p.` as the worked
+      counterexample.
+- [x] **Modularity** — `Modularity.lean`: a positive program has one answer
+      set (`stable_iff_equiv_leastModel_positive`), constraints only filter
+      (`stable_constraints_iff`), and the **splitting theorem**
+      (`splitting_theorem`, on top of `leastModel_split`).
 
 ### Front and back ends
 - [x] First-order rules and a many-sorted grounder — `FirstOrder.lean`:
@@ -66,21 +84,16 @@ the answer sets with `clingo`.
 
 ### Blocking a submission
 - [ ] Fill in real citations in `docs/comparison.md` §2–§3; the systems named
-      there were written from memory and are unverified.
-- [ ] Tighten `IsLoop` to the Lin–Zhao definition: paths of length ≥ 1, so
-      that singletons without a self-loop stop counting as loops. Needs a
-      non-reflexive reachability predicate and a rerun of
-      `exists_loop_closed`.
+      there were written from memory and are unverified (no network access
+      when it was written).
 
 ### Semantics still missing
 - [ ] Exhaustiveness certificates: `Certificate.lean` proves an answer set is
       one, but nothing certifies that no *other* answer set exists. This is
       the half that proof logging cares about.
-- [ ] Aggregates that are neither monotone nor antimonotone (`#sum` with
-      negative weights, parity), in the Ferraris style.
-- [ ] Strong equivalence: `Γ ≡_s Δ` iff they have the same HT models. The HT
-      layer already has everything needed; this is a short file.
-- [ ] Splitting theorem / modularity for stratified programs.
+- [ ] Uniform equivalence, and strong equivalence *relative to* a signature.
+- [ ] Splitting for the disjunctive layer (`splitting_theorem` is stated for
+      normal programs).
 - [ ] Complexity: nothing here says answer-set existence is NP-complete
       (normal) or Σᵖ₂-complete (disjunctive).
 

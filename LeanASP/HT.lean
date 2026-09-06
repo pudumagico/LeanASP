@@ -20,6 +20,7 @@ here — hence the primitive `Formula.imp`.
 * `htEval_persist`            — persistence: `(H,T) ⊨ φ → (T,T) ⊨ φ`.
 * `htEval_congr`              — only membership in `H` matters.
 * `htEval_bodyFormulaOf`      — HT reading of a rule body.
+* `htEval_imp`, `htModels_append`, `htModels_total` — working lemmas.
 * `Program.toFormulas`        — a normal rule as the implication `body → head`.
 * `htModels_toFormulas`       — `(H,T) ⊨ P` iff `H` models the reduct `P^T`
                                 and `T` models `P`. The bridge to Gelfond–Lifschitz.
@@ -109,6 +110,16 @@ theorem htEval_congr {H H' T : Interp α} (h : ∀ x, x ∈ H ↔ x ∈ H') (φ 
 
 /-! ## Conjunctions and rule bodies in HT. -/
 
+theorem htEval_atom (H T : Interp α) (a : α) :
+    htEval H T (Formula.atom a) = decide (a ∈ H) := rfl
+
+/-- The HT reading of an implication: it must hold *here* and *there*. -/
+theorem htEval_imp (H T : Interp α) (φ ψ : Formula α) :
+    htEval H T (Formula.imp φ ψ) = true ↔
+      ((htEval H T φ = true → htEval H T ψ = true) ∧ (φ.eval T = true → ψ.eval T = true)) := by
+  show ((!htEval H T φ || htEval H T ψ) && (!φ.eval T || ψ.eval T)) = true ↔ _
+  cases htEval H T φ <;> cases htEval H T ψ <;> cases φ.eval T <;> cases ψ.eval T <;> simp
+
 theorem htEval_conjAll (H T : Interp α) (l : List (Formula α)) :
     htEval H T (Formula.conjAll l) = true ↔ ∀ φ ∈ l, htEval H T φ = true := by
   induction l with
@@ -173,6 +184,25 @@ theorem htModels_there (T : Interp α) (Γ : List (Formula α)) :
   constructor <;> intro h φ hφ
   · rw [← htEval_there]; exact h φ hφ
   · rw [htEval_there]; exact h φ hφ
+
+/-- HT models of a union are the HT models of both parts. -/
+theorem htModels_append (H T : Interp α) (Γ Δ : List (Formula α)) :
+    HTModels H T (Γ ++ Δ) ↔ (HTModels H T Γ ∧ HTModels H T Δ) := by
+  constructor
+  · intro h
+    exact ⟨fun φ hφ => h φ (List.mem_append.mpr (.inl hφ)),
+           fun φ hφ => h φ (List.mem_append.mpr (.inr hφ))⟩
+  · rintro ⟨h₁, h₂⟩ φ hφ
+    rcases List.mem_append.mp hφ with h | h
+    · exact h₁ φ h
+    · exact h₂ φ h
+
+/-- Persistence, for a whole formula set. -/
+theorem htModels_total {H T : Interp α} {Γ : List (Formula α)}
+    (hHT : ∀ x ∈ H, x ∈ T) (h : HTModels H T Γ) : HTModels T T Γ := by
+  intro φ hφ
+  rw [htEval_there]
+  exact htEval_persist hHT φ (h φ hφ)
 
 /-- **The bridge to Gelfond–Lifschitz.** `(H, T)` is an HT model of a normal
     program exactly when `H` models the reduct `P^T` and `T` models `P`. -/

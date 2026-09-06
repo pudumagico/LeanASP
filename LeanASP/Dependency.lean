@@ -22,8 +22,15 @@ The construction is the standard terminal-SCC argument, done concretely:
 * `stable_of_models_of_loops`, `stable_iff_models_and_loops'` — **only the
   loop formulas of loops are needed**.
 * `stable_iff_sat_completion_loops` — with the completion, in formula form.
-* `Program.loops`, `Program.loopFormulasOfLoops` — the executable version;
-  `#guard` below shows the formula count dropping from `2^n` to the loops.
+* `IsLoopStrict`, `reachPos`, `reachIn_first_step` — loops in the sense of
+  Lin and Zhao: the connecting paths must be *nonempty*, so a singleton is a
+  loop only if the atom depends on itself.
+* `stable_of_supported_of_strictLoops`, `stable_iff_sat_completion_strictLoops`
+  — the theorem as Lin and Zhao state it: `comp(P)` plus the loop formulas of
+  the genuine loops.
+* `Program.loops`, `Program.strictLoops`, and the executable
+  `stable_of_sat_strictLoopFormulas`; the `#guard`s below show the formula
+  count dropping from `2^n` to the loops.
 -/
 
 namespace LeanASP
@@ -142,6 +149,49 @@ theorem reachIn_congr {P : Program α} {U U' : List α} {b : α}
   · exact mem_reachProgram.mpr (.inl rfl)
   · exact mem_reachProgram.mpr (.inr ⟨r, hr, c, hcpos, (h c).mp hcU, rfl⟩)
 
+/-! ## The first edge of a path.
+
+Reachability inside `L` is reflexive, so `c ∈ reachIn P L b` allows the empty
+path. Splitting off the first edge is what separates a genuine loop from an
+atom that merely reaches itself trivially. -/
+
+instance (P : Program α) (a b : α) : Decidable (depEdge P a b) := by
+  unfold depEdge; exact inferInstance
+
+/-- `b`, together with everything reachable after one edge out of `b`. -/
+def firstStepSet (P : Program α) (L : List α) (b : α) : List α :=
+  b :: (L.filter (fun d => decide (depEdge P b d))).flatMap (reachIn P L)
+
+theorem mem_firstStepSet {P : Program α} {L : List α} {b y : α} :
+    y ∈ firstStepSet P L b ↔
+      (y = b ∨ ∃ d ∈ L, depEdge P b d ∧ y ∈ reachIn P L d) := by
+  unfold firstStepSet
+  rw [List.mem_cons, List.mem_flatMap]
+  constructor
+  · rintro (h | ⟨d, hd, hyd⟩)
+    · exact .inl h
+    · rcases List.mem_filter.mp hd with ⟨hdL, hde⟩
+      exact .inr ⟨d, hdL, of_decide_eq_true hde, hyd⟩
+  · rintro (h | ⟨d, hdL, hde, hyd⟩)
+    · exact .inl h
+    · exact .inr ⟨d, List.mem_filter.mpr ⟨hdL, decide_eq_true hde⟩, hyd⟩
+
+/-- Every nonempty path out of `b` starts with an edge out of `b`. -/
+theorem reachIn_first_step {P : Program α} {L : List α} {b c : α}
+    (hc : c ∈ reachIn P L b) :
+    c = b ∨ ∃ d ∈ L, depEdge P b d ∧ c ∈ reachIn P L d := by
+  refine mem_firstStepSet.mp
+    (leastModel_subset_model_positive ?_ (reachProgram_isPositive P L b) c hc)
+  intro r' hr' hf'
+  rcases mem_reachProgram.mp hr' with rfl | ⟨r, hrP, e, hepos, heL, rfl⟩
+  · exact mem_firstStepSet.mpr (.inl rfl)
+  · have hhead : r.head ∈ firstStepSet P L b := hf'.1 r.head (List.mem_singleton.mpr rfl)
+    rcases mem_firstStepSet.mp hhead with hb | ⟨d, hdL, hde, hrd⟩
+    · exact mem_firstStepSet.mpr
+        (.inr ⟨e, heL, ⟨r, hrP, hb, hepos⟩, mem_reachIn_self P L e⟩)
+    · exact mem_firstStepSet.mpr
+        (.inr ⟨d, hdL, hde, reachIn_closed hrd ⟨r, hrP, rfl, hepos⟩ heL⟩)
+
 /-! ## Loops. -/
 
 /-- `L` is a loop of `P`: nonempty and strongly connected in the positive
@@ -156,6 +206,48 @@ theorem isLoop_congr {P : Program α} {L L' : List α}
     (h : ∀ x, x ∈ L ↔ x ∈ L') (hne : L' ≠ []) (hL : IsLoop P L) : IsLoop P L' := by
   refine ⟨hne, fun b hb c hc => ?_⟩
   exact reachIn_congr h c (hL.2 b ((h b).mpr hb) c ((h c).mpr hc))
+
+/-- `c` is reachable from `b` inside `L` along a path of length at least one:
+    an edge out of `b`, then reachability. -/
+def reachPos (P : Program α) (L : List α) (b c : α) : Prop :=
+  ∃ d ∈ L, depEdge P b d ∧ c ∈ reachIn P L d
+
+instance (P : Program α) (L : List α) (b c : α) : Decidable (reachPos P L b c) := by
+  unfold reachPos; exact inferInstance
+
+/-- **A loop in the sense of Lin and Zhao**: nonempty, and every two atoms of
+    `L` — each atom and itself included — are joined by a *nonempty* path
+    inside `L`. A singleton without a self-dependency is not a loop. -/
+def IsLoopStrict (P : Program α) (L : List α) : Prop :=
+  L ≠ [] ∧ ∀ b ∈ L, ∀ c ∈ L, reachPos P L b c
+
+instance (P : Program α) (L : List α) : Decidable (IsLoopStrict P L) := by
+  unfold IsLoopStrict; exact inferInstance
+
+theorem isLoopStrict_isLoop {P : Program α} {L : List α} (h : IsLoopStrict P L) :
+    IsLoop P L := by
+  refine ⟨h.1, fun b hb c hc => ?_⟩
+  obtain ⟨d, hdL, hde, hcd⟩ := h.2 b hb c hc
+  exact reachIn_trans (reachIn_closed (mem_reachIn_self P L b) hde hdL) c hcd
+
+/-- A strongly connected set with two distinct atoms is already a loop in the
+    strict sense: the path between them is nonempty, and composing the two
+    directions gives every atom a nonempty path to itself. -/
+theorem isLoopStrict_of_two {P : Program α} {L : List α} (hL : IsLoop P L)
+    {b₀ c₀ : α} (hb₀ : b₀ ∈ L) (hc₀ : c₀ ∈ L) (hne : b₀ ≠ c₀) : IsLoopStrict P L := by
+  refine ⟨hL.1, fun b hb c hc => ?_⟩
+  by_cases hbc : c = b
+  · -- go out to an atom different from `b`, and come back
+    obtain ⟨e, heL, hbe⟩ : ∃ e ∈ L, e ≠ b := by
+      by_cases h : b₀ = b
+      · exact ⟨c₀, hc₀, fun hcb => hne (h.trans hcb.symm)⟩
+      · exact ⟨b₀, hb₀, h⟩
+    rcases reachIn_first_step (hL.2 b hb e heL) with h | ⟨d, hdL, hde, _⟩
+    · exact absurd h hbe
+    · exact ⟨d, hdL, hde, hbc ▸ hL.2 d hdL b hb⟩
+  · rcases reachIn_first_step (hL.2 b hb c hc) with h | ⟨d, hdL, hde, hcd⟩
+    · exact absurd h hbc
+    · exact ⟨d, hdL, hde, hcd⟩
 
 /-! ## Picking the terminal SCC.
 
@@ -312,6 +404,75 @@ theorem stable_iff_sat_completion_loops {P : Program α} {I : Interp α}
   · rintro ⟨hC, hL⟩
     exact stable_of_models_of_loops (sat_completion_supportedModel hI hC).1 hL
 
+/-! ## Lin–Zhao with genuine loops.
+
+With `IsLoopStrict` a singleton is a loop only when the atom depends on
+itself, so the loop formulas no longer cover the plain support of an atom.
+The completion does that instead, which is exactly how Lin and Zhao state
+the theorem: `comp(P)` together with the loop formulas of the loops. -/
+
+theorem stable_of_supported_of_strictLoops {P : Program α} {I : Interp α}
+    (hSup : Supported P I) (hM : Models P I)
+    (hL : ∀ L, IsLoopStrict P L → (P.loopFormula L).eval I = true) :
+    IsStableModel P I := by
+  have hMR : Models (reduct P I) I := (models_iff_models_reduct P I).mp hM
+  have hback : ∀ x ∈ leastModel (reduct P I), x ∈ I :=
+    leastModel_subset_model_positive hMR (reduct_isPositive P I)
+  refine (equiv_iff I (leastModel (reduct P I))).mpr ⟨fun x hxI => ?_, hback⟩
+  by_cases hxM : x ∈ leastModel (reduct P I)
+  · exact hxM
+  · exfalso
+    have hUmem : ∀ y, y ∈ I.filter (fun z => decide (z ∉ leastModel (reduct P I)))
+        ↔ (y ∈ I ∧ y ∉ leastModel (reduct P I)) := by
+      intro y; simp [List.mem_filter]
+    have hxU : x ∈ I.filter (fun z => decide (z ∉ leastModel (reduct P I))) :=
+      (hUmem x).mpr ⟨hxI, hxM⟩
+    have hUne : I.filter (fun z => decide (z ∉ leastModel (reduct P I))) ≠ [] := by
+      intro hnil; rw [hnil] at hxU; cases hxU
+    obtain ⟨L, hLU, hLoop, hLclosed⟩ := exists_loop_closed P hUne
+    obtain ⟨a, haL⟩ : ∃ a, a ∈ L := by
+      match L, hLoop.1 with
+      | a :: _, _ => exact ⟨a, List.mem_cons_self _ _⟩
+    obtain ⟨r, hrP, hhead, hposL, hf⟩ :
+        ∃ r ∈ P, r.head ∈ L ∧ (∀ p ∈ r.pos, p ∉ L) ∧ r.fires I := by
+      by_cases hstrict : IsLoopStrict P L
+      · exact (eval_loopFormula P I L).mp (hL L hstrict)
+          ⟨a, haL, ((hUmem a).mp (hLU a haL)).1⟩
+      · -- `L` is one atom with no self-dependency, so the completion supports it
+        have hsingle : ∀ y ∈ L, y = a := by
+          intro y hy
+          by_cases hya : y = a
+          · exact hya
+          · exact absurd (isLoopStrict_of_two hLoop hy haL hya) hstrict
+        obtain ⟨r, hrP, hrhead, hrf⟩ := hSup a ((hUmem a).mp (hLU a haL)).1
+        refine ⟨r, hrP, hrhead ▸ haL, fun p hp hpL => ?_, hrf⟩
+        have hpa : p = a := hsingle p hpL
+        refine absurd ⟨hLoop.1, fun b hb c hc => ?_⟩ hstrict
+        rw [hsingle b hb, hsingle c hc]
+        exact ⟨a, haL, ⟨r, hrP, hrhead, hpa ▸ hp⟩, mem_reachIn_self P L a⟩
+    have hposM : ∀ p ∈ r.pos, p ∈ leastModel (reduct P I) := by
+      intro p hp
+      by_cases hpM : p ∈ leastModel (reduct P I)
+      · exact hpM
+      · exact absurd (hLclosed r.head hhead p ⟨r, hrP, rfl, hp⟩
+          ((hUmem p).mpr ⟨hf.1 p hp, hpM⟩)) (hposL p hp)
+    have hderived := leastModel_is_model (reduct P I) { r with neg := [] }
+      ((mem_reduct_iff P I _).mpr ⟨r, hrP, hf.2, rfl⟩)
+      ⟨hposM, fun n hn => by cases hn⟩
+    exact ((hUmem r.head).mp (hLU r.head hhead)).2 hderived
+
+/-- **Lin–Zhao.** Over the atoms of `P`, the stable models are the models of
+    the completion that satisfy the loop formula of every loop. -/
+theorem stable_iff_sat_completion_strictLoops {P : Program α} {I : Interp α}
+    (hI : ∀ x ∈ I, x ∈ P.atoms) :
+    IsStableModel P I ↔
+      Sat I P.completion ∧ ∀ L, IsLoopStrict P L → (P.loopFormula L).eval I = true := by
+  constructor
+  · exact fun hS => ⟨stable_sat_completion hS, fun L _ => stable_sat_loopFormula hS L⟩
+  · rintro ⟨hC, hL⟩
+    obtain ⟨hM, hSup⟩ := sat_completion_supportedModel hI hC
+    exact stable_of_supported_of_strictLoops hSup hM hL
+
 /-! ## The executable loop set. -/
 
 /-- The loops of `P` over its own atoms. -/
@@ -364,11 +525,66 @@ theorem stable_of_sat_loopFormulasOfLoops {P : Program α} {I : Interp α}
     rw [hall y hyL] at hyI
     exact absurd (hI x hyI) hxA
 
-/-! ## How much smaller the translation gets. -/
+/-- The loops of `P` in the strict sense — the ones Lin–Zhao actually needs. -/
+def Program.strictLoops (P : Program α) : List (List α) :=
+  (List.allSubsets P.atoms.eraseDups).filter (IsLoopStrict P ·)
+
+/-- One loop formula per genuine loop. -/
+def Program.strictLoopFormulas (P : Program α) : List (Formula α) :=
+  P.strictLoops.map P.loopFormula
+
+/-- Every atom of a strict loop has an outgoing dependency, so it is the head
+    of a rule and hence an atom of `P`. -/
+theorem strictLoop_subset_atoms {P : Program α} {L : List α}
+    (hL : IsLoopStrict P L) : ∀ x ∈ L, x ∈ P.atoms := by
+  intro x hx
+  obtain ⟨_, _, ⟨r, hrP, hhead, _⟩, _⟩ := hL.2 x hx x hx
+  exact hhead ▸ mem_atoms_of_head P hrP
+
+theorem isLoopStrict_congr {P : Program α} {L L' : List α}
+    (h : ∀ x, x ∈ L ↔ x ∈ L') (hne : L' ≠ []) (hL : IsLoopStrict P L) :
+    IsLoopStrict P L' := by
+  refine ⟨hne, fun b hb c hc => ?_⟩
+  obtain ⟨d, hdL, hde, hcd⟩ := hL.2 b ((h b).mpr hb) c ((h c).mpr hc)
+  exact ⟨d, (h d).mp hdL, hde, reachIn_congr h c hcd⟩
+
+/-- **The executable form of Lin–Zhao**: the completion, plus one loop
+    formula per enumerated loop. -/
+theorem stable_of_sat_strictLoopFormulas {P : Program α} {I : Interp α}
+    (hI : ∀ x ∈ I, x ∈ P.atoms) (hC : Sat I P.completion)
+    (h : Sat I P.strictLoopFormulas) : IsStableModel P I := by
+  obtain ⟨hM, hSup⟩ := sat_completion_supportedModel hI hC
+  refine stable_of_supported_of_strictLoops hSup hM fun L hL => ?_
+  obtain ⟨L', hL'mem, hL'eq⟩ :=
+    exists_mem_allSubsets P.atoms.eraseDups L
+      fun x hx => mem_eraseDups.mpr (strictLoop_subset_atoms hL x hx)
+  obtain ⟨h₁, h₂⟩ := (equiv_iff L L').mp hL'eq
+  have hL'ne : L' ≠ [] := by
+    intro hnil
+    obtain ⟨a, ha⟩ : ∃ a, a ∈ L := by
+      match L, hL.1 with
+      | a :: _, _ => exact ⟨a, List.mem_cons_self _ _⟩
+    have := h₁ a ha
+    rw [hnil] at this; cases this
+  have hL' : IsLoopStrict P L' := isLoopStrict_congr (fun x => ⟨h₁ x, h₂ x⟩) hL'ne hL
+  refine loopFormula_congr (fun x => ⟨h₂ x, h₁ x⟩) ?_
+  exact h _ (List.mem_map.mpr ⟨L', List.mem_filter.mpr ⟨hL'mem, decide_eq_true hL'⟩, rfl⟩)
+
+/-! ## How much smaller the translation gets.
+
+`p ← q. q ← p. p ← not r.` has three atoms, so the unfounded-set form needs
+eight loop formulas. Strong connectivity cuts that to four, and the strict
+definition to the one set that is really a loop, `{p, q}`. -/
 
 #guard cycleProgram.atoms.eraseDups.length == 3
 #guard cycleProgram.loopFormulas.length == 8
 #guard cycleProgram.loopFormulasOfLoops.length == 4
-#eval cycleProgram.loops
+#guard cycleProgram.strictLoops.length == 1
+#eval cycleProgram.strictLoops
+
+/-- Stability of the non-tight `cycleProgram`, through the completion and the
+    single genuine loop formula. -/
+example : IsStableModel cycleProgram ["p", "q"] :=
+  stable_of_sat_strictLoopFormulas (by decide) (by decide) (by decide)
 
 end LeanASP

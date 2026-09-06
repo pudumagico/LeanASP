@@ -27,6 +27,8 @@ and only used by the cross-check.
 | `LoopFormulas` | Lin–Zhao in unfounded-set form |
 | `Dependency` | positive dependency graph, loops, Lin–Zhao over loops only |
 | `HT` | here-and-there logic, equilibrium models, a solver for any formula set |
+| `StrongEquivalence` | strong equivalence = HT equivalence |
+| `Modularity` | positive programs, constraints, the splitting theorem |
 | `Disjunctive` | disjunctive heads, minimal-model semantics |
 | `Extensions` | choice rules, cardinality and weight bounds, aggregates |
 | `FirstOrder` | variables, a many-sorted grounder, safety |
@@ -59,7 +61,9 @@ and only used by the cross-check.
 | `stable_iff_sat_completion_of_tight` | the same, in terms of `comp(P)` |
 | `stable_iff_sat_completion_loopFormulas` | **Lin–Zhao**, unfounded-set form (all subsets) |
 | `exists_loop_closed` | every nonempty atom set contains a terminal SCC that is a loop |
-| `stable_iff_models_and_loops'` | **Lin–Zhao proper**: only the loop formulas of loops are needed |
+| `stable_iff_models_and_loops'` | Lin–Zhao with loop formulas for strongly connected sets only |
+| `stable_iff_sat_completion_strictLoops` | **Lin–Zhao proper**: `comp(P)` plus the loop formulas of the genuine loops (paths of length ≥ 1) |
+| `stable_of_sat_strictLoopFormulas` | the executable form, over `Program.strictLoops` |
 | `loop_supported_not_stable`, `loop_fails_loopFormula` | `p ← p.` — why tightness and loop formulas are needed |
 
 ### Equilibrium logic and extensions (`HT`, `Disjunctive`, `Extensions`)
@@ -74,6 +78,18 @@ and only used by the cross-check.
 | `dstable_supported_strong` | disjunctive support: a firing rule whose other heads are false |
 | `htEval_atLeastW` / `htEval_atMostW` | lower bounds are read *here*, upper bounds *there* — the monotone/antimonotone split, as a theorem about the encoding |
 | `equilibrium_choiceOn` | a bare choice rule generates exactly the subsets of its head |
+| `eval_aggFormula`, `htEval_aggFormula` | Ferraris' encoding of an *arbitrary* aggregate (parity, `#count = k`, negative weights): in HT it is evaluated in both worlds |
+| `stronglyEquiv_iff_htEquiv` | **strong equivalence is HT equivalence** (Lifschitz–Pearce–Valverde) |
+| `not_stronglyEquiv_of_ht` | the separating context, built from a distinguishing HT model |
+
+### Modularity (`Modularity`)
+
+| Theorem | Meaning |
+| --- | --- |
+| `stable_iff_equiv_leastModel_positive` | a positive program has exactly one answer set |
+| `stable_constraints_iff` | constraints only filter: they remove answer sets, never add one |
+| `splitting_theorem` | **Lifschitz–Turner**: answer sets of `P` = answer sets of the bottom, extended by answer sets of the partially evaluated top |
+| `leastModel_split` | the positive core of it: the least model splits along `U` |
 
 ### Grounding, certificates, renaming (`FirstOrder`, `Certificate`, `Interner`)
 
@@ -132,3 +148,6 @@ interpretations instead; the subset enumeration is `2^{|open heads|}`.
 See `TODO.md` for what is done and what is left, and `docs/comparison.md`
 for how this relates to verified solving, proof logging, and program
 verification — including the gaps that are still open.
+
+Every headline theorem depends only on `propext` and `Quot.sound`; not even
+`Classical.choice` is used (`#print axioms`).
