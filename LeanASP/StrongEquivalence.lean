@@ -171,6 +171,127 @@ theorem stronglyEquiv_iff_htEquiv (Γ Δ : List (Formula α)) :
     · exact absurd (fun Ctx T => (hSE Ctx T).symm)
         (not_stronglyEquiv_of_ht hHT hΔ hΓ)
 
+/-! ## SE-models, and deciding strong equivalence of programs.
+
+For a normal program the HT models are the *SE-models*: pairs `H ⊆ T` with
+`T` a classical model of `P` and `H` a model of the reduct `P^T`. Since both
+conditions only look at the atoms `P` mentions, checking them over a finite
+universe decides strong equivalence. -/
+
+/-- `(H, T)` is an SE-model of `P`. -/
+def IsSEModel (P : Program α) (H T : Interp α) : Prop :=
+  Models P T ∧ Models (reduct P T) H
+
+instance (P : Program α) (H T : Interp α) : Decidable (IsSEModel P H T) := by
+  unfold IsSEModel; exact inferInstance
+
+/-- Strong equivalence of normal programs is equality of SE-models. -/
+theorem stronglyEquiv_programs_iff (P Q : Program α) :
+    StronglyEquiv P.toFormulas Q.toFormulas ↔
+      ∀ H T : Interp α, (∀ x ∈ H, x ∈ T) → (IsSEModel P H T ↔ IsSEModel Q H T) := by
+  rw [stronglyEquiv_iff_htEquiv]
+  constructor <;> intro h H T hHT
+  · have h' := h H T hHT
+    rw [htModels_toFormulas, htModels_toFormulas] at h'
+    constructor
+    · rintro ⟨hM, hR⟩
+      obtain ⟨a, b⟩ := h'.mp ⟨hR, hM⟩
+      exact ⟨b, a⟩
+    · rintro ⟨hM, hR⟩
+      obtain ⟨a, b⟩ := h'.mpr ⟨hR, hM⟩
+      exact ⟨b, a⟩
+  · have h' := h H T hHT
+    rw [htModels_toFormulas, htModels_toFormulas]
+    constructor
+    · rintro ⟨hR, hM⟩
+      obtain ⟨a, b⟩ := h'.mp ⟨hM, hR⟩
+      exact ⟨b, a⟩
+    · rintro ⟨hR, hM⟩
+      obtain ⟨a, b⟩ := h'.mpr ⟨hM, hR⟩
+      exact ⟨b, a⟩
+
+/-! ### Only the program's own atoms matter. -/
+
+theorem models_congr_atoms {P : Program α} {T T' : Interp α}
+    (h : ∀ x ∈ P.atoms, (x ∈ T ↔ x ∈ T')) : Models P T ↔ Models P T' := by
+  have key : ∀ (X Y : Interp α), (∀ x ∈ P.atoms, (x ∈ X ↔ x ∈ Y)) →
+      Models P X → Models P Y := by
+    intro X Y hXY hM r hr hf
+    refine (hXY r.head (mem_atoms_of_head P hr)).mp (hM r hr ⟨fun p hp => ?_, fun n hn => ?_⟩)
+    · exact (hXY p (mem_atoms_of_mem_pos hr hp)).mpr (hf.1 p hp)
+    · exact fun hnX => hf.2 n hn ((hXY n (mem_atoms_of_mem_neg hr hn)).mp hnX)
+  exact ⟨key T T' h, key T' T fun x hx => (h x hx).symm⟩
+
+theorem reduct_congr_atoms (P : Program α) {T T' : Interp α}
+    (h : ∀ x ∈ P.atoms, (x ∈ T ↔ x ∈ T')) : reduct P T = reduct P T' := by
+  unfold reduct
+  congr 1
+  apply List.filter_congr
+  intro r hr
+  apply decide_eq_decide.mpr
+  constructor
+  · exact fun hT n hn hnT' => hT n hn ((h n (mem_atoms_of_mem_neg hr hn)).mpr hnT')
+  · exact fun hT' n hn hnT => hT' n hn ((h n (mem_atoms_of_mem_neg hr hn)).mp hnT)
+
+theorem isSEModel_congr {P : Program α} {H H' T T' : Interp α}
+    (hT : ∀ x ∈ P.atoms, (x ∈ T ↔ x ∈ T')) (hH : ∀ x ∈ P.atoms, (x ∈ H ↔ x ∈ H'))
+    (hSE : IsSEModel P H T) : IsSEModel P H' T' := by
+  obtain ⟨hM, hR⟩ := hSE
+  refine ⟨(models_congr_atoms hT).mp hM, ?_⟩
+  rw [← reduct_congr_atoms P hT]
+  refine (models_congr_atoms (P := reduct P T) ?_).mp hR
+  intro x hx
+  exact hH x (atoms_reduct_subset P T hx)
+
+/-- Decide strong equivalence over a universe `A` of atoms. -/
+def seEquivOn (P Q : Program α) (A : List α) : Bool :=
+  (List.allSubsets A).all fun T =>
+    (List.allSubsets T).all fun H => decide (IsSEModel P H T ↔ IsSEModel Q H T)
+
+/-- **Deciding strong equivalence.** Over a universe containing the atoms of
+    both programs, checking the SE-models decides it. -/
+theorem stronglyEquiv_of_seEquivOn {P Q : Program α} {A : List α}
+    (hP : ∀ x ∈ P.atoms, x ∈ A) (hQ : ∀ x ∈ Q.atoms, x ∈ A)
+    (h : seEquivOn P Q A = true) : StronglyEquiv P.toFormulas Q.toFormulas := by
+  rw [stronglyEquiv_programs_iff]
+  intro H T hHT
+  rw [seEquivOn, List.all_eq_true] at h
+  -- restrict both worlds to `A`, then move to enumerated representatives
+  have hTA : ∀ x ∈ T.filter (fun y => decide (y ∈ A)), x ∈ A :=
+    fun x hx => of_decide_eq_true (List.mem_filter.mp hx).2
+  obtain ⟨T', hT'mem, hT'eq⟩ := exists_mem_allSubsets A _ hTA
+  obtain ⟨hT'₁, hT'₂⟩ := (equiv_iff _ T').mp hT'eq
+  have hHT' : ∀ x ∈ H.filter (fun y => decide (y ∈ A)), x ∈ T' := by
+    intro x hx
+    obtain ⟨hxH, hxA⟩ := List.mem_filter.mp hx
+    exact hT'₁ x (List.mem_filter.mpr ⟨hHT x hxH, hxA⟩)
+  obtain ⟨H', hH'mem, hH'eq⟩ := exists_mem_allSubsets T' _ hHT'
+  obtain ⟨hH'₁, hH'₂⟩ := (equiv_iff _ H').mp hH'eq
+  have hcore := of_decide_eq_true
+    ((List.all_eq_true.mp (h T' hT'mem)) H' hH'mem)
+  -- the two worlds agree with their representatives on every relevant atom
+  have hTagree : ∀ (R : Program α), (∀ x ∈ R.atoms, x ∈ A) →
+      ∀ x ∈ R.atoms, (x ∈ T ↔ x ∈ T') := by
+    intro R hR x hx
+    constructor
+    · exact fun hxT => hT'₁ x (List.mem_filter.mpr ⟨hxT, decide_eq_true (hR x hx)⟩)
+    · exact fun hxT' => (List.mem_filter.mp (hT'₂ x hxT')).1
+  have hHagree : ∀ (R : Program α), (∀ x ∈ R.atoms, x ∈ A) →
+      ∀ x ∈ R.atoms, (x ∈ H ↔ x ∈ H') := by
+    intro R hR x hx
+    constructor
+    · exact fun hxH => hH'₁ x (List.mem_filter.mpr ⟨hxH, decide_eq_true (hR x hx)⟩)
+    · exact fun hxH' => (List.mem_filter.mp (hH'₂ x hxH')).1
+  constructor
+  · intro hSE
+    refine isSEModel_congr (fun x hx => ((hTagree Q hQ) x hx).symm)
+      (fun x hx => ((hHagree Q hQ) x hx).symm) (hcore.mp ?_)
+    exact isSEModel_congr (hTagree P hP) (hHagree P hP) hSE
+  · intro hSE
+    refine isSEModel_congr (fun x hx => ((hTagree P hP) x hx).symm)
+      (fun x hx => ((hHagree P hP) x hx).symm) (hcore.mpr ?_)
+    exact isSEModel_congr (hTagree Q hQ) (hHagree Q hQ) hSE
+
 /-! ## Examples.
 
 `p ← q.` and `q ← p.` have the same answer sets — only `∅` — and are the
@@ -192,6 +313,27 @@ def qFromP : List (Formula String) := [Formula.imp (Formula.atom "p") (Formula.a
 /-- …but they are not strongly equivalent, and `({}, {p})` is the witness. -/
 example : ¬ StronglyEquiv pFromQ qFromP :=
   not_stronglyEquiv_of_ht (H := []) (T := ["p"]) (by decide) (by decide) (by decide)
+
+/-! ### The same, as programs. -/
+
+def pq : Program String := [{ head := "p", pos := ["q"] }]
+def qp : Program String := [{ head := "q", pos := ["p"] }]
+def cyc : Program String := [{ head := "p", pos := ["q"] }, { head := "q", pos := ["p"] }]
+
+-- same answer sets, different SE-models
+#guard pq.stableModelsFast.length == 1
+#guard qp.stableModelsFast.length == 1
+#guard !seEquivOn pq qp ["p", "q"]
+#guard !seEquivOn cyc [] ["p", "q"]
+
+/-- `pq` with the tautological rule `p ← p` added. -/
+def pqTaut : Program String := pq ++ [{ head := "p", pos := ["p"] }]
+
+-- a tautological rule changes nothing, in any context
+#guard seEquivOn pq pqTaut ["p", "q"]
+
+example : StronglyEquiv pq.toFormulas pqTaut.toFormulas :=
+  stronglyEquiv_of_seEquivOn (A := ["p", "q"]) (by decide) (by decide) (by decide)
 
 /-- Adding a tautology is always safe. -/
 example (p : String) :

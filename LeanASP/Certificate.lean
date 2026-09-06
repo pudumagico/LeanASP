@@ -1,4 +1,4 @@
-import LeanASP.Completion
+import LeanASP.LoopFormulas
 
 /-!
 # Certificates for stability, and the `asp_check` tactic
@@ -100,6 +100,42 @@ theorem stable_of_certificate {P : Program α} {I : Interp α} (hM : Models P I)
     is kernel-checked. -/
 macro "asp_check" : tactic =>
   `(tactic| exact stable_of_certificate (by decide) (by decide))
+
+/-! ## Exhaustiveness.
+
+A certificate says *this* interpretation is an answer set. The other half —
+*these are all of them* — is available too, but only by evaluation: the
+enumerator is complete, so anything it does not list is not an answer set.
+That is enough to prove a program has exactly the answer sets it has, and it
+is what a succinct refutation certificate would have to replace. -/
+
+theorem not_stable_of_not_enumerated {P : Program α} {I : Interp α}
+    (h : ¬ ∃ J ∈ P.stableModelsFast, Interp.equiv I J = true) : ¬ IsStableModel P I :=
+  fun hS => h (stableModelsFast_complete P hS)
+
+theorem cycleProgram_answerSets :
+    cycleProgram.stableModelsFast = [["p", "q"]] := by decide
+
+/-- Every answer set of `p ← q. q ← p. p ← not r.` is `{p, q}` — a complete
+    description of the program's answer sets, kernel-checked. -/
+example (I : Interp String) (hS : IsStableModel cycleProgram I) :
+    Interp.equiv I ["p", "q"] = true := by
+  obtain ⟨J, hJ, hIJ⟩ := stableModelsFast_complete cycleProgram hS
+  rw [cycleProgram_answerSets] at hJ
+  rcases List.mem_singleton.mp hJ with rfl
+  exact hIJ
+
+/-- `p ← not p.` -/
+def oddLoop : Program String := [{ head := "p", neg := ["p"] }]
+
+theorem oddLoop_no_answerSet : oddLoop.stableModelsFast = [] := by decide
+
+/-- It has no answer set at all. -/
+example (I : Interp String) : ¬ IsStableModel oddLoop I := by
+  refine not_stable_of_not_enumerated ?_
+  rw [oddLoop_no_answerSet]
+  rintro ⟨J, hJ, _⟩
+  cases hJ
 
 /-! ## Examples.
 

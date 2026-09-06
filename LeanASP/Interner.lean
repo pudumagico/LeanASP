@@ -34,18 +34,6 @@ theorem mem_mapAtoms {f : α → β} {P : Program α} {r' : Rule β} :
   rw [List.mem_map]
   exact ⟨fun ⟨r, hr, h⟩ => ⟨r, hr, h.symm⟩, fun ⟨r, hr, h⟩ => ⟨r, hr, h.symm⟩⟩
 
-omit [DecidableEq α] [DecidableEq β] in
-theorem mem_atoms_of_mem_pos {P : Program α} {r : Rule α} (hr : r ∈ P) {p : α}
-    (hp : p ∈ r.pos) : p ∈ P.atoms := by
-  rw [Program.atoms, List.mem_flatMap]
-  exact ⟨r, hr, List.mem_cons.mpr (.inr (List.mem_append.mpr (.inl hp)))⟩
-
-omit [DecidableEq α] [DecidableEq β] in
-theorem mem_atoms_of_mem_neg {P : Program α} {r : Rule α} (hr : r ∈ P) {n : α}
-    (hn : n ∈ r.neg) : n ∈ P.atoms := by
-  rw [Program.atoms, List.mem_flatMap]
-  exact ⟨r, hr, List.mem_cons.mpr (.inr (List.mem_append.mpr (.inr hn)))⟩
-
 /-- Models of the reduct transport along a renaming injective on `atoms(P)`. -/
 theorem models_reduct_map {f : α → β} {P : Program α} {I J : Interp α}
     (hinj : ∀ x ∈ P.atoms, ∀ y ∈ P.atoms, f x = f y → x = y)

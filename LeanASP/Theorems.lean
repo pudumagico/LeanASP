@@ -89,6 +89,18 @@ theorem mem_atoms_of_head (P : Program α) {r : Rule α} (hr : r ∈ P) :
   rw [List.mem_flatMap]
   exact ⟨r, hr, List.mem_cons_self _ _⟩
 
+omit [DecidableEq α] in
+theorem mem_atoms_of_mem_pos {P : Program α} {r : Rule α} (hr : r ∈ P) {p : α}
+    (hp : p ∈ r.pos) : p ∈ P.atoms := by
+  rw [Program.atoms, List.mem_flatMap]
+  exact ⟨r, hr, List.mem_cons.mpr (.inr (List.mem_append.mpr (.inl hp)))⟩
+
+omit [DecidableEq α] in
+theorem mem_atoms_of_mem_neg {P : Program α} {r : Rule α} (hr : r ∈ P) {n : α}
+    (hn : n ∈ r.neg) : n ∈ P.atoms := by
+  rw [Program.atoms, List.mem_flatMap]
+  exact ⟨r, hr, List.mem_cons.mpr (.inr (List.mem_append.mpr (.inr hn)))⟩
+
 theorem stepIter_subset_atoms (P : Program α) (n : Nat) {x : α}
     (hx : x ∈ stepIter P n) : x ∈ P.atoms := by
   induction n with
@@ -140,6 +152,20 @@ theorem models_congr {P : Program α} {I J : Interp α}
   intro r hr hf
   exact (h r.head).mp (hM r hr ⟨fun p hp => (h p).mpr (hf.1 p hp),
     fun n hn hnI => hf.2 n hn ((h n).mp hnI)⟩)
+
+/-- The reduct mentions no atom the program does not. -/
+theorem atoms_reduct_subset (P : Program α) (I : Interp α) {x : α}
+    (hx : x ∈ (reduct P I).atoms) : x ∈ P.atoms := by
+  rw [Program.atoms, List.mem_flatMap] at hx
+  obtain ⟨r', hr', hxr'⟩ := hx
+  obtain ⟨r, hr, _, heq⟩ := (mem_reduct_iff P I r').mp hr'
+  rw [heq] at hxr'
+  rcases List.mem_cons.mp hxr' with hxH | hxRest
+  · have hxr : x = r.head := hxH
+    exact hxr ▸ mem_atoms_of_head P hr
+  · rcases List.mem_append.mp hxRest with hpos | hneg
+    · exact mem_atoms_of_mem_pos hr hpos
+    · cases hneg
 
 /-! ## On positive programs, `step` cannot escape a model. -/
 

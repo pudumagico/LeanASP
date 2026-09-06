@@ -1,25 +1,47 @@
 import LeanASP
 open LeanASP LeanASP.Puzzles
 
-/-- Programs to cross-check, with the LeanASP answer-set count where the
-    `2^{|open heads|}` enumeration is cheap enough (`-1` = not enumerated). -/
-def suite : List (String × Program String × Int) :=
-  [ ("choice",      choiceProgram,       (choiceProgram.stableModelsFast.length : Int))
-  , ("cycle",       cycleProgram,        (cycleProgram.stableModelsFast.length : Int))
-  , ("loop",        loopProgram,         (loopProgram.stableModelsFast.length : Int))
-  , ("constraint",  constraintExample,   (constraintExample.stableModelsFast.length : Int))
-  , ("queens4",     queens4,             -1)
-  , ("hamiltonian", hamiltonian,         -1)
-  , ("blocks",      blocksWorld,         -1) ]
+/-- Sort a list of strings, so that answer sets can be compared literally. -/
+def sortStrings (l : List String) : List String :=
+  (l.toArray.qsort (fun a b => a < b)).toList
+
+/-- One answer set per line, atoms sorted, lines sorted. -/
+def renderSets (xs : List (Interp String)) : String :=
+  String.intercalate "\n"
+    (sortStrings (xs.map fun I => String.intercalate " " (sortStrings I.eraseDups)))
+
+/-- Programs to cross-check, with the LeanASP answer sets where the
+    `2^{|open heads|}` enumeration is cheap enough (`none` = not enumerated). -/
+def suite : List (String × Program String × Option (List (Interp String))) :=
+  [ ("choice",      choiceProgram,       some choiceProgram.stableModelsFast)
+  , ("cycle",       cycleProgram,        some cycleProgram.stableModelsFast)
+  , ("loop",        loopProgram,         some loopProgram.stableModelsFast)
+  , ("constraint",  constraintExample,   some constraintExample.stableModelsFast)
+  , ("split",       splitEx,             some splitEx.stableModelsFast)
+  , ("queens4",     queens4,             none)
+  , ("hamiltonian", hamiltonian,         none)
+  , ("blocks",      blocksWorld,         none) ]
+
+def emit (dir name : String) (P : Program String) (sets : Option (List (Interp String))) :
+    IO Unit := do
+  IO.FS.writeFile s!"{dir}/{name}.lp" (P.toClingo ++ "\n")
+  match sets with
+  | none => IO.println s!"{name} -1"
+  | some xs =>
+      IO.FS.writeFile s!"{dir}/{name}.lean.sets" (renderSets xs ++ "\n")
+      IO.println s!"{name} {xs.length}"
 
 def main (args : List String) : IO Unit := do
   let dir := args.headD "/tmp/leanasp-crosscheck"
   IO.FS.createDirAll dir
-  for (name, P, n) in suite do
-    IO.FS.writeFile s!"{dir}/{name}.lp" (P.toClingo ++ "\n")
-    IO.println s!"{name} {n}"
-  -- ground first-order programs too
+  for (name, P, sets) in suite do
+    emit dir name P sets
+  -- ground first-order programs, over `GroundAtom`
+  let reachSets := reachGround.stableModelsFast.map (fun I => I.map toString)
   IO.FS.writeFile s!"{dir}/reach.lp" (reachGround.toClingo ++ "\n")
-  IO.println s!"reach {reachGround.stableModelsFast.length}"
+  IO.FS.writeFile s!"{dir}/reach.lean.sets" (renderSets reachSets ++ "\n")
+  IO.println s!"reach {reachSets.length}"
+  let colourSets := colourGround.stableModelsFast.map (fun I => I.map toString)
   IO.FS.writeFile s!"{dir}/colour.lp" (colourGround.toClingo ++ "\n")
-  IO.println s!"colour {colourGround.stableModelsFast.length}"
+  IO.FS.writeFile s!"{dir}/colour.lean.sets" (renderSets colourSets ++ "\n")
+  IO.println s!"colour {colourSets.length}"

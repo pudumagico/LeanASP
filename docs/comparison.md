@@ -58,9 +58,10 @@ is well established for SAT (DRAT-style proofs and verified checkers) and
 has been developed for ASP as well. LeanASP has the *positive* half of that
 story — `checkDeriv` and `stable_of_derivation` verify a derivation
 certificate for a claimed answer set, and `asp_check` produces the
-certificate itself — but nothing for the negative half: there is no checkable
-refutation showing that no *other* answer set exists, which is where the
-proof-logging work actually gets hard.
+certificate itself. Exhaustiveness is available too, but only by evaluation
+(`not_stable_of_not_enumerated` plus the enumerator's completeness), which
+re-runs the exponential search inside the kernel. A *succinct* refutation
+object — the thing proof logging is actually about — is missing.
 
 **Verification of programs, rather than of the semantics.** Tools in the
 `anthem` line verify that a tight ASP program meets a first-order
@@ -97,7 +98,8 @@ Any comparison table should be organised by these, not by prover:
 
 ## 4. Honest gaps
 
-* **No exhaustiveness certificates.** See §2.
+* **No succinct exhaustiveness certificates.** See §2: exhaustiveness holds
+  by evaluation, not by a small checkable object.
 * **Aggregates are unrestricted, but expanded.** `aggFormula` is Ferraris'
   encoding of an arbitrary aggregate, faithful in HT
   (`htEval_aggFormula`); it enumerates the sub-collections of the domain, so

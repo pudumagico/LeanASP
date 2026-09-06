@@ -81,6 +81,8 @@ and only used by the cross-check.
 | `eval_aggFormula`, `htEval_aggFormula` | Ferraris' encoding of an *arbitrary* aggregate (parity, `#count = k`, negative weights): in HT it is evaluated in both worlds |
 | `stronglyEquiv_iff_htEquiv` | **strong equivalence is HT equivalence** (Lifschitz–Pearce–Valverde) |
 | `not_stronglyEquiv_of_ht` | the separating context, built from a distinguishing HT model |
+| `stronglyEquiv_programs_iff` | for normal programs: equality of SE-models |
+| `stronglyEquiv_of_seEquivOn` | `seEquivOn P Q A` **decides** strong equivalence over a universe `A` |
 
 ### Modularity (`Modularity`)
 
@@ -98,6 +100,7 @@ and only used by the cross-check.
 | `mem_ground_iff`, `ground_complete` | the grounder produces exactly the intended instances |
 | `safe_head_args` | in a firing instance of a safe rule, every head argument is a constant of the rule or occurs in `I` |
 | `stable_of_derivation` | a passing derivation certificate plus modelhood is stability |
+| `not_stable_of_not_enumerated` | exhaustiveness by evaluation: what the enumerator omits is not an answer set |
 | `stable_mapAtoms` | stability is invariant under renaming injective on `atoms(P)` |
 
 ## Using it
@@ -118,26 +121,37 @@ example : IsStableModel P ["p"] := by asp_check
                                   -- q :- not p.
 ```
 
-First-order programs are written with `FOAtom`/`FORule` and ground with
-`FOProgram.ground`, which takes a domain *per variable* so that programs can
-be many-sorted (see `colourProgram` in `FirstOrder.lean`: 3-colouring a
-4-cycle, 18 answer sets, confirmed by clingo).
+First-order programs are written with `FOAtom`/`FORule`, or in surface
+syntax, and ground with `FOProgram.ground`, which takes a domain *per
+variable* so that programs can be many-sorted:
+
+```lean
+def reach : FOProgram :=
+  [ atm"edge"("a", "b") ⟸ []
+  , atm"reach"("a") ⟸ []
+  , atm"reach"("Y") ⟸ [atm"reach"("X"), atm"edge"("X", "Y")] ]
+```
+
+An argument starting with an upper-case letter is a variable. See
+`colourProgram` in `FirstOrder.lean`: 3-colouring a 4-cycle, 18 answer sets,
+matching clingo atom for atom.
 
 ## Cross-checking against clingo
 
-`scripts/crosscheck.sh` exports every example, counts answer sets with
-`clingo`, and compares:
+`scripts/crosscheck.sh` exports every example and compares the answer sets
+with `clingo` **element by element**, not just by count:
 
 ```
-choice       lean=2 clingo=2  ok
-cycle        lean=1 clingo=1  ok
-loop         lean=1 clingo=1  ok
-constraint   lean=1 clingo=1  ok
+choice       lean=2 clingo=2  answer sets identical
+cycle        lean=1 clingo=1  answer sets identical
+loop         lean=1 clingo=1  answer sets identical
+constraint   lean=1 clingo=1  answer sets identical
+split        lean=2 clingo=2  answer sets identical
 queens4      lean=(not enumerated) clingo=2
 hamiltonian  lean=(not enumerated) clingo=1
 blocks       lean=(not enumerated) clingo=23
-reach        lean=1 clingo=1  ok
-colour       lean=18 clingo=18  ok
+reach        lean=1 clingo=1  answer sets identical
+colour       lean=18 clingo=18  answer sets identical
 ```
 
 Programs marked "not enumerated" are checked in Lean on specific

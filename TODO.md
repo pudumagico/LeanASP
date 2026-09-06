@@ -54,7 +54,9 @@ the answer sets with `clingo`.
 - [x] **Strong equivalence** — `StrongEquivalence.lean`: `HTEquiv`,
       `StronglyEquiv`, `not_stronglyEquiv_of_ht` (the separating context) and
       `stronglyEquiv_iff_htEquiv`, with `p ← q.` / `q ← p.` as the worked
-      counterexample.
+      counterexample. SE-models (`stronglyEquiv_programs_iff`) and a decision
+      procedure over a finite universe (`seEquivOn`,
+      `stronglyEquiv_of_seEquivOn`).
 - [x] **Modularity** — `Modularity.lean`: a positive program has one answer
       set (`stable_iff_equiv_leastModel_positive`), constraints only filter
       (`stable_constraints_iff`), and the **splitting theorem**
@@ -68,9 +70,16 @@ the answer sets with `clingo`.
       `checkDeriv`, `stable_of_derivation`, `certificate`, all kernel-checked.
 - [x] Renaming invariance and the `Nat` interner — `Interner.lean`:
       `stable_mapAtoms`, `idx_inj`, `Program.intern`, `stable_intern`.
-- [x] Surface notation `"a" ⟵ ["b"] ∣ not ["c"]` — `Notation.lean`.
+- [x] Surface notation, ground and first-order — `Notation.lean`:
+      `"a" ⟵ ["b"] ∣ not ["c"]` and
+      `atm"reach"("Y") ⟸ [atm"reach"("X"), atm"edge"("X","Y")]`, with an
+      upper-case initial marking a variable.
+- [x] Exhaustiveness by evaluation — `not_stable_of_not_enumerated`, with
+      "`cycleProgram` has exactly one answer set" and "`p ← not p.` has none"
+      as kernel-checked examples.
 - [x] Export to clingo — `Clingo.lean`, plus `scripts/crosscheck.sh`, which
-      currently agrees with clingo on every enumerated example.
+      compares answer sets **element by element** and currently agrees with
+      clingo on every enumerated example.
 
 ### Examples
 - [x] 12 propositional examples — `Examples.lean`.
@@ -88,9 +97,10 @@ the answer sets with `clingo`.
       when it was written).
 
 ### Semantics still missing
-- [ ] Exhaustiveness certificates: `Certificate.lean` proves an answer set is
-      one, but nothing certifies that no *other* answer set exists. This is
-      the half that proof logging cares about.
+- [ ] A *succinct* exhaustiveness certificate. Exhaustiveness itself is
+      available by evaluation (`not_stable_of_not_enumerated`), but that means
+      re-running the `2^{|open heads|}` search inside the kernel; what proof
+      logging needs is a small refutation object instead.
 - [ ] Uniform equivalence, and strong equivalence *relative to* a signature.
 - [ ] Splitting for the disjunctive layer (`splitting_theorem` is stated for
       normal programs).
@@ -105,6 +115,5 @@ the answer sets with `clingo`.
       the same interface, transported along `stable_mapAtoms`.
 
 ### Ergonomics
-- [ ] First-order surface syntax (`Notation.lean` covers ground rules only).
-- [ ] Parse clingo output back, so the cross-check can compare answer sets
-      element-wise instead of only counting them.
+- [ ] A pretty-printer for `Program`, so `#eval` output reads like ASP source
+      rather than like structure literals.
