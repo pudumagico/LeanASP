@@ -1,0 +1,202 @@
+[
+  {
+    "id": 1,
+    "url": "https://en.wikipedia.org/wiki/Stable_model_semantics",
+    "domain": "wikipedia.org"
+  },
+  {
+    "id": 2,
+    "url": "https://www.emergentmind.com/topics/stable-model-semantics",
+    "domain": "emergentmind.com"
+  },
+  {
+    "id": 3,
+    "url": "https://ceur-ws.org/Vol-3585/paper8_RCRA10.pdf",
+    "domain": "ceur-ws.org"
+  },
+  {
+    "id": 4,
+    "url": "http://wp.doc.ic.ac.uk/arusso/wp-content/uploads/sites/47/2015/01/stable_model_semantics.pdf",
+    "domain": "ic.ac.uk"
+  },
+  {
+    "id": 5,
+    "url": "https://isabelle.in.tum.de/library/HOL",
+    "domain": "tum.de"
+  },
+  {
+    "id": 6,
+    "url": "https://www.semanticscholar.org/paper/The-Stable-Model-Semantics-for-Logic-Programming-Gelfond-Lifschitz/6e07619398452c82839503cd25c1fc014f5dada7",
+    "domain": "semanticscholar.org"
+  },
+  {
+    "id": 7,
+    "url": "https://www.cs.utexas.edu/~vl/papers/stable.pdf",
+    "domain": "utexas.edu"
+  },
+  {
+    "id": 8,
+    "url": "https://dl.acm.org/doi/abs/10.1145/3703595.3705882",
+    "domain": "acm.org"
+  },
+  {
+    "id": 9,
+    "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITP.2024.7",
+    "domain": "dagstuhl.de"
+  },
+  {
+    "id": 10,
+    "url": "https://philpapers.org/rec/NIPIAP",
+    "domain": "philpapers.org"
+  },
+  {
+    "id": 11,
+    "url": "https://github.com/coq-community/semantics",
+    "domain": "github.com"
+  },
+  {
+    "id": 12,
+    "url": "https://rocq-prover.org/p/coq-compcert/3.17",
+    "domain": "rocq-prover.org"
+  },
+  {
+    "id": 13,
+    "url": "https://rocq-prover.org/papers",
+    "domain": "rocq-prover.org"
+  },
+  {
+    "id": 14,
+    "url": "https://www.cs.utexas.edu/~vl/teaching/378/ASP.pdf",
+    "domain": "utexas.edu"
+  },
+  {
+    "id": 15,
+    "url": "https://rocq-prover.org/doc/v8.9/stdlib/index.html",
+    "domain": "rocq-prover.org"
+  },
+  {
+    "id": 16,
+    "url": "https://arxiv.org/html/2606.04704",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 17,
+    "url": "https://staging.rocq-prover.org/papers",
+    "domain": "rocq-prover.org"
+  },
+  {
+    "id": 18,
+    "url": "https://rocq-prover.org/doc/v8.20/stdlib/Coq.Lists.List.html",
+    "domain": "rocq-prover.org"
+  },
+  {
+    "id": 19,
+    "url": "https://arxiv.org/abs/2408.10563",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 20,
+    "url": "https://lean-lang.org/papers/lean4.pdf",
+    "domain": "lean-lang.org"
+  },
+  {
+    "id": 21,
+    "url": "https://ojs.aaai.org/index.php/AAAI/article/view/28917/29745",
+    "domain": "aaai.org"
+  },
+  {
+    "id": 22,
+    "url": "https://arxiv.org/abs/1211.2986",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 23,
+    "url": "https://arxiv.org/abs/cs/0005010",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 24,
+    "url": "https://github.com/janheuer/here-and-there-agda",
+    "domain": "github.com"
+  },
+  {
+    "id": 25,
+    "url": "https://www.researchgate.net/publication/319736707_Trace_and_Stable_Failures_Semantics_for_CSP-Agda",
+    "domain": "researchgate.net"
+  },
+  {
+    "id": 26,
+    "url": "https://web.umons.ac.be/app/uploads/sites/84/2026/02/ASP.pdf",
+    "domain": "umons.ac.be"
+  },
+  {
+    "id": 27,
+    "url": "https://www.imn.htwk-leipzig.de/~waldmann/etc/untutorial/asp",
+    "domain": "htwk-leipzig.de"
+  },
+  {
+    "id": 28,
+    "url": "https://dl.acm.org/doi/10.1145/3704844",
+    "domain": "acm.org"
+  },
+  {
+    "id": 29,
+    "url": "https://www.youtube.com/watch?v=VZ2q3DsHvqU",
+    "domain": "youtube.com"
+  },
+  {
+    "id": 30,
+    "url": "https://arxiv.org/html/2512.05437v2",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 31,
+    "url": "https://arxiv.org/pdf/2408.10563",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 32,
+    "url": "https://dl.acm.org/doi/10.1145/3366423.3380229",
+    "domain": "acm.org"
+  },
+  {
+    "id": 33,
+    "url": "https://ncatlab.org/nlab/show/proof+assistant",
+    "domain": "ncatlab.org"
+  },
+  {
+    "id": 34,
+    "url": "https://digitalcommons.unomaha.edu/cgi/viewcontent.cgi?article=1037&context=compsicfacproc",
+    "domain": "unomaha.edu"
+  },
+  {
+    "id": 35,
+    "url": "https://digitalcommons.unomaha.edu/compsicfacproc/34",
+    "domain": "unomaha.edu"
+  },
+  {
+    "id": 36,
+    "url": "https://xavierleroy.org/CdF/2019-2020/8.pdf",
+    "domain": "xavierleroy.org"
+  },
+  {
+    "id": 37,
+    "url": "https://arxiv.org/html/1703.06133v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 38,
+    "url": "https://en.wikipedia.org/wiki/Proof_of_Fermat%27s_Last_Theorem_for_specific_exponents",
+    "domain": "wikipedia.org"
+  },
+  {
+    "id": 39,
+    "url": "https://en.wikipedia.org/wiki/Fermat%27s_Last_Theorem",
+    "domain": "wikipedia.org"
+  },
+  {
+    "id": 40,
+    "url": "https://www.cs.rug.nl/~wim/fermat/wilesEnglish.html",
+    "domain": "rug.nl"
+  }
+]

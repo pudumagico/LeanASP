@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "subject": "janheuer/here-and-there-agda",
+    "value": "formalises the logic of here-and-there and answer set programming in Agda",
+    "evidence_snippet": "Implementation of the logic of here-and-there in Agda as the logical foundations of Answer Set Programming (ASP)",
+    "rationale": "Shows that the stable model semantics of Answer Set Programming has been formalised in the proof assistant Agda, satisfying the query's request for Agda evidence.",
+    "theme": "formalization-asp-agda",
+    "citation_id": 24,
+    "metadata": null
+  },
+  {
+    "id": 2,
+    "subject": "Fages' Theorem and Answer Set Programming",
+    "value": "is a conference proceeding authored by Yuliya Lierler, Esta Erdem, and Vladimir Lifschitz, published in 2000",
+    "evidence_snippet": "Lierler, Yuliya; Erdem, Esta; and Lifschitz, Vladimir, \"Fages' Theorem and Answer Set Programming\" (2000). Computer Science Faculty Proceedings & Presentations. 34. https://digitalcommons.unomaha.edu/compsicfacproc/34",
+    "rationale": "Provides a concrete bibliographic reference for a paper on Fages' Theorem and Answer Set Programming, fulfilling the query's request for titles, authors, years, venues, and URLs related to Fages' theorem.",
+    "theme": "fages-paper",
+    "citation_id": 34,
+    "metadata": null
+  }
+]
