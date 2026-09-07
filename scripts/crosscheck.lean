@@ -13,13 +13,13 @@ def renderSets (xs : List (Interp String)) : String :=
 /-- Programs to cross-check, with the LeanASP answer sets where the
     `2^{|open heads|}` enumeration is cheap enough (`none` = not enumerated). -/
 def suite : List (String × Program String × Option (List (Interp String))) :=
-  [ ("choice",      choiceProgram,       some choiceProgram.stableModelsFast)
-  , ("cycle",       cycleProgram,        some cycleProgram.stableModelsFast)
-  , ("loop",        loopProgram,         some loopProgram.stableModelsFast)
-  , ("constraint",  constraintExample,   some constraintExample.stableModelsFast)
-  , ("split",       splitEx,             some splitEx.stableModelsFast)
-  , ("queens4",     queens4,             none)
-  , ("hamiltonian", hamiltonian,         none)
+  [ ("choice",      choiceProgram,       some choiceProgram.stableModelsWF)
+  , ("cycle",       cycleProgram,        some cycleProgram.stableModelsWF)
+  , ("loop",        loopProgram,         some loopProgram.stableModelsWF)
+  , ("constraint",  constraintExample,   some constraintExample.stableModelsWF)
+  , ("split",       splitEx,             some splitEx.stableModelsWF)
+  , ("queens4",     queens4,             none)   -- 2^17 candidates: ~1 min
+  , ("hamiltonian", hamiltonian,         some hamiltonian.stableModelsWF)
   , ("blocks",      blocksWorld,         none) ]
 
 def emit (dir name : String) (P : Program String) (sets : Option (List (Interp String))) :
@@ -37,11 +37,11 @@ def main (args : List String) : IO Unit := do
   for (name, P, sets) in suite do
     emit dir name P sets
   -- ground first-order programs, over `GroundAtom`
-  let reachSets := reachGround.stableModelsFast.map (fun I => I.map toString)
+  let reachSets := reachGround.stableModelsWF.map (fun I => I.map toString)
   IO.FS.writeFile s!"{dir}/reach.lp" (reachGround.toClingo ++ "\n")
   IO.FS.writeFile s!"{dir}/reach.lean.sets" (renderSets reachSets ++ "\n")
   IO.println s!"reach {reachSets.length}"
-  let colourSets := colourGround.stableModelsFast.map (fun I => I.map toString)
+  let colourSets := colourGround.stableModelsWF.map (fun I => I.map toString)
   IO.FS.writeFile s!"{dir}/colour.lp" (colourGround.toClingo ++ "\n")
   IO.FS.writeFile s!"{dir}/colour.lean.sets" (renderSets colourSets ++ "\n")
   IO.println s!"colour {colourSets.length}"

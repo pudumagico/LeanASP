@@ -29,6 +29,7 @@ and only used by the cross-check.
 | `HT` | here-and-there logic, equilibrium models, a solver for any formula set |
 | `StrongEquivalence` | strong equivalence = HT equivalence |
 | `Modularity` | positive programs, constraints, the splitting theorem |
+| `Alternating` | the alternating fixpoint, well-founded approximation, pruned search |
 | `Disjunctive` | disjunctive heads, minimal-model semantics |
 | `Extensions` | choice rules, cardinality and weight bounds, aggregates |
 | `FirstOrder` | variables, a many-sorted grounder, safety |
@@ -83,6 +84,19 @@ and only used by the cross-check.
 | `not_stronglyEquiv_of_ht` | the separating context, built from a distinguishing HT model |
 | `stronglyEquiv_programs_iff` | for normal programs: equality of SE-models |
 | `stronglyEquiv_of_seEquivOn` | `seEquivOn P Q A` **decides** strong equivalence over a universe `A` |
+
+### Propagation (`Alternating`)
+
+| Theorem | Meaning |
+| --- | --- |
+| `gamma_antitone` | `Γ P I = leastModel (reduct P I)` is antitone |
+| `wfLower_subset_stable`, `stable_subset_wfUpperC` | **every stable model sits inside the well-founded window** |
+| `wellFounded_sound` | the well-founded model: atoms forced true, heads ruled out |
+| `stableModelsWF_correct` | searching only the window finds exactly the answer sets |
+
+On a stratified or positive program the window closes and no search happens
+at all: `reachGround` goes from 8 candidates to 1, and `p ← not q. r ← p.`
+from 4 to 1. On a genuine choice the window stays open, as it must.
 
 ### Modularity (`Modularity`)
 
@@ -148,14 +162,15 @@ loop         lean=1 clingo=1  answer sets identical
 constraint   lean=1 clingo=1  answer sets identical
 split        lean=2 clingo=2  answer sets identical
 queens4      lean=(not enumerated) clingo=2
-hamiltonian  lean=(not enumerated) clingo=1
+hamiltonian  lean=1 clingo=1  answer sets identical
 blocks       lean=(not enumerated) clingo=23
 reach        lean=1 clingo=1  answer sets identical
 colour       lean=18 clingo=18  answer sets identical
 ```
 
 Programs marked "not enumerated" are checked in Lean on specific
-interpretations instead; the subset enumeration is `2^{|open heads|}`.
+interpretations instead: the search is `2^{|open atoms|}` after propagation,
+which is 2^17 for 4-queens (about a minute) and 2^19 for the blocks world.
 
 ## Roadmap
 

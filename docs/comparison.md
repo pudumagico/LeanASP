@@ -32,6 +32,7 @@ and no `sorry`:
 | Disjunctive | disjunctive heads, minimal models | `dstable_iff_stable`, `equilibrium_iff_dstable` |
 | Extensions | choice, cardinality, weight, arbitrary aggregates | `htEval_atLeastW`, `htEval_atMostW`, `htEval_aggFormula`, `equilibrium_choiceOn` |
 | FirstOrder | variables, many-sorted grounder | `mem_ground_iff`, `safe_head_args` |
+| Alternating | alternating fixpoint, well-founded approximation | `stableModelsWF_correct`, `wellFounded_sound` |
 | Certificate | derivation certificates, `asp_check` | `stable_of_derivation` |
 | Interner | renaming invariance | `stable_mapAtoms` |
 
@@ -113,9 +114,11 @@ Any comparison table should be organised by these, not by prover:
 * **Splitting is for normal programs.** `splitting_theorem` is not stated for
   the disjunctive layer, and there is no uniform-equivalence counterpart to
   `stronglyEquiv_iff_htEquiv`.
-* **Performance is specification-level.** The interner
-  (`Program.intern`) and the early-exit least model (`leastModelFast`) are
-  proved sound, but the search is still a subset enumeration.
+* **Performance is specification-level.** The interner (`Program.intern`),
+  the early-exit least model (`leastModelFast`) and the well-founded window
+  (`stableModelsWF`) are all proved sound, and propagation alone decides
+  stratified programs — but what remains is still a subset enumeration, with
+  no propagation *during* search and no learning.
 
 ## 5. What to do before submitting
 

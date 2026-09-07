@@ -62,6 +62,15 @@ the answer sets with `clingo`.
       (`stable_constraints_iff`), and the **splitting theorem**
       (`splitting_theorem`, on top of `leastModel_split`).
 
+### Propagation
+- [x] **The alternating fixpoint** — `Alternating.lean`: `gamma`,
+      `gamma_antitone`, `wfLower`, and the executable `wfIter` with early
+      exit. `wfLowerC_subset_stable` and `stable_subset_wfUpperC` put every
+      stable model inside the well-founded window, `wellFounded_sound` states
+      the well-founded model, and `Program.stableModelsWF` searches only the
+      window (`stableModelsWF_correct`). Stratified and positive programs are
+      decided without any search.
+
 ### Front and back ends
 - [x] First-order rules and a many-sorted grounder — `FirstOrder.lean`:
       `mem_ground_iff`, `allSubsts_complete`, `ground_complete`, `FORule.safe`,
@@ -108,9 +117,10 @@ the answer sets with `clingo`.
       (normal) or Σᵖ₂-complete (disjunctive).
 
 ### Performance
-- [ ] The search is still subset enumeration. A verified DPLL/CDNL-style
-      search — propagation, unfounded-set checks, learning — is the natural
-      next step, and is a project in itself.
+- [ ] The search is still subset enumeration over the well-founded window. A
+      verified DPLL/CDNL-style search — unit propagation *during* search,
+      unfounded-set checks, learning — is the natural next step, and is a
+      project in itself. 4-queens (2^17 candidates) takes about a minute.
 - [ ] Replace `List` membership with a hash- or bitset-backed `Interp` behind
       the same interface, transported along `stable_mapAtoms`.
 

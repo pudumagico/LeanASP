@@ -12,6 +12,7 @@ import LeanASP.Disjunctive     -- disjunctive heads, minimal-model semantics
 import LeanASP.Extensions      -- choice rules, cardinality/weight/aggregate bounds
 import LeanASP.FirstOrder      -- variables and the grounder
 import LeanASP.Interner        -- renaming invariance, interning atoms as `Nat`
+import LeanASP.Alternating    -- alternating fixpoint, well-founded pruning
 import LeanASP.Certificate     -- derivation certificates, `asp_check`
 import LeanASP.Notation        -- surface syntax for rules
 import LeanASP.Clingo          -- export to clingo
