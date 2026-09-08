@@ -1,0 +1,1137 @@
+[
+  {
+    "id": 1,
+    "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITP.2024.7",
+    "domain": "dagstuhl.de"
+  },
+  {
+    "id": 2,
+    "url": "https://www.cs.utexas.edu/~vl/papers/stable.pdf",
+    "domain": "utexas.edu"
+  },
+  {
+    "id": 3,
+    "url": "https://isabelle.in.tum.de/projects/verypcc/Papers/WildmoserN-TPHOLs04.pdf",
+    "domain": "tum.de"
+  },
+  {
+    "id": 4,
+    "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITP.2025.22",
+    "domain": "dagstuhl.de"
+  },
+  {
+    "id": 5,
+    "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol118-fmbc2024/OASIcs.FMBC.2024.4/OASIcs.FMBC.2024.4.pdf",
+    "domain": "dagstuhl.de"
+  },
+  {
+    "id": 6,
+    "url": "https://ojs.aaai.org/index.php/AAAI/article/view/28917/29745",
+    "domain": "aaai.org"
+  },
+  {
+    "id": 7,
+    "url": "https://dl.acm.org/doi/10.5555/1791547",
+    "domain": "acm.org"
+  },
+  {
+    "id": 8,
+    "url": "https://arxiv.org/abs/cs/0005010",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 9,
+    "url": "https://www.semanticscholar.org/paper/Programming-Language-Semantics-with-Isabelle-HOL-Martini/6a9c14e4ec87dc96048cc9ce65861349556b32f3",
+    "domain": "semanticscholar.org"
+  },
+  {
+    "id": 10,
+    "url": "http://wp.doc.ic.ac.uk/arusso/wp-content/uploads/sites/47/2015/01/stable_model_semantics.pdf",
+    "domain": "ic.ac.uk"
+  },
+  {
+    "id": 11,
+    "url": "https://digitalcommons.unomaha.edu/cgi/viewcontent.cgi?article=1037&context=compsicfacproc",
+    "domain": "unomaha.edu"
+  },
+  {
+    "id": 12,
+    "url": "https://lifeware.inria.fr/~fages/Papers/Fages91ngc.pdf",
+    "domain": "inria.fr"
+  },
+  {
+    "id": 13,
+    "url": "https://xavierleroy.org/CdF/2019-2020/8.pdf",
+    "domain": "xavierleroy.org"
+  },
+  {
+    "id": 14,
+    "url": "https://www.semanticscholar.org/paper/Consistency-of-Clark's-completion-and-existence-of-Fages/ef593eb28bd836f5bb4ec5e94e4e6d5ab4deb605",
+    "domain": "semanticscholar.org"
+  },
+  {
+    "id": 15,
+    "url": "https://arxiv.org/pdf/1606.05946",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 16,
+    "url": "https://en.wikipedia.org/wiki/Stable_model_semantics",
+    "domain": "wikipedia.org"
+  },
+  {
+    "id": 17,
+    "url": "http://lifeware.inria.fr/~fages/Papers/alp.pdf",
+    "domain": "inria.fr"
+  },
+  {
+    "id": 18,
+    "url": "https://leodemoura.github.io/files/CAV2024.pdf",
+    "domain": "github.io"
+  },
+  {
+    "id": 19,
+    "url": "https://leanprover-community.github.io/archive/stream/270676-lean4/topic/Lean.204.20SAT.20Solver-Prover.html",
+    "domain": "github.io"
+  },
+  {
+    "id": 20,
+    "url": "https://www.alphaxiv.org/abs/2403.14064",
+    "domain": "alphaxiv.org"
+  },
+  {
+    "id": 21,
+    "url": "https://lean-lang.org/",
+    "domain": "lean-lang.org"
+  },
+  {
+    "id": 22,
+    "url": "https://drops.dagstuhl.de/entities/document/10.4230/OASIcs.RW.2024/2025.8",
+    "domain": "dagstuhl.de"
+  },
+  {
+    "id": 23,
+    "url": "https://arxiv.org/pdf/2008.03526",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 24,
+    "url": "https://github.com/leanprover/lean4",
+    "domain": "github.com"
+  },
+  {
+    "id": 25,
+    "url": "https://arxiv.org/html/2403.13312v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 26,
+    "url": "https://blog.lambdaclass.com/if-it-compiles-it-is-correct-almost-an-introduction-to-lean-4-for-zk-systems-and-engineering-2",
+    "domain": "lambdaclass.com"
+  },
+  {
+    "id": 27,
+    "url": "https://www.isa-afp.org/",
+    "domain": "isa-afp.org"
+  },
+  {
+    "id": 28,
+    "url": "https://arxiv.org/html/1905.07244v2",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 29,
+    "url": "https://kwarc.info/people/frabe/Research/RI_isabelle_10.pdf",
+    "domain": "kwarc.info"
+  },
+  {
+    "id": 30,
+    "url": "https://www.uni-kassel.de/eecs/index.php?eID=dumpFile&t=f&f=38768&token=e7d5f2579d4aca99cebe639a91836eb00ccc470b",
+    "domain": "uni-kassel.de"
+  },
+  {
+    "id": 31,
+    "url": "https://isabelle.in.tum.de/library/HOL",
+    "domain": "tum.de"
+  },
+  {
+    "id": 32,
+    "url": "https://arxiv.org/pdf/2603.07771",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 33,
+    "url": "https://www.semanticscholar.org/paper/A-generalization-of-the-Lin-Zhao-theorem-Ferraris-Lee/6a6afa1be9c51b75852c221967c5c9bb0ebaaac8",
+    "domain": "semanticscholar.org"
+  },
+  {
+    "id": 34,
+    "url": "https://arxiv.org/abs/2307.09168",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 35,
+    "url": "https://ceur-ws.org/Vol-3585/paper8_RCRA10.pdf",
+    "domain": "ceur-ws.org"
+  },
+  {
+    "id": 36,
+    "url": "https://www.andrew.cmu.edu/user/avigad/Papers/lean_system.pdf",
+    "domain": "cmu.edu"
+  },
+  {
+    "id": 37,
+    "url": "https://leanprover-community.github.io/",
+    "domain": "github.io"
+  },
+  {
+    "id": 38,
+    "url": "https://github.com/potassco/flingo",
+    "domain": "github.com"
+  },
+  {
+    "id": 39,
+    "url": "https://arxiv.org/html/2602.18307v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 40,
+    "url": "https://lean-lang.org/theorem_proving_in_lean4/Introduction",
+    "domain": "lean-lang.org"
+  },
+  {
+    "id": 41,
+    "url": "https://github.com/alpha-asp/Alpha",
+    "domain": "github.com"
+  },
+  {
+    "id": 42,
+    "url": "https://arxiv.org/html/2505.14929v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 43,
+    "url": "https://github.com/jancio/VerifiedHandshake",
+    "domain": "github.com"
+  },
+  {
+    "id": 44,
+    "url": "https://www.semanticscholar.org/paper/The-Stable-Model-Semantics-for-Logic-Programming-Gelfond-Lifschitz/6e07619398452c82839503cd25c1fc014f5dada7",
+    "domain": "semanticscholar.org"
+  },
+  {
+    "id": 45,
+    "url": "https://arxiv.org/abs/2408.10563",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 46,
+    "url": "https://www.researchgate.net/publication/2408055_The_Stable_Model_Semantics_For_Logic_Programming",
+    "domain": "researchgate.net"
+  },
+  {
+    "id": 47,
+    "url": "https://arxiv.org/abs/2108.02995v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 48,
+    "url": "https://www.doc.ic.ac.uk/~mjs/teaching/KnowledgeRep491/StableModels-2x1.pdf",
+    "domain": "ic.ac.uk"
+  },
+  {
+    "id": 49,
+    "url": "https://dl.acm.org/doi/10.1007/978-3-319-20615-8_1",
+    "domain": "acm.org"
+  },
+  {
+    "id": 50,
+    "url": "https://dl.acm.org/doi/10.5555/2540128.2540233",
+    "domain": "acm.org"
+  },
+  {
+    "id": 51,
+    "url": "https://asu.elsevierpure.com/en/publications/loop-formulas-for-disjunctive-logic-programs",
+    "domain": "elsevierpure.com"
+  },
+  {
+    "id": 52,
+    "url": "https://ojs.aaai.org/index.php/AAAI/article/view/8864/8723",
+    "domain": "aaai.org"
+  },
+  {
+    "id": 53,
+    "url": "https://www.researchgate.net/publication/372488134_On_Loop_Formulas_with_Variables",
+    "domain": "researchgate.net"
+  },
+  {
+    "id": 54,
+    "url": "https://asu.elsevierpure.com/en/publications/a-model-theoretic-counterpart-of-loop-formulas",
+    "domain": "elsevierpure.com"
+  },
+  {
+    "id": 55,
+    "url": "https://sciweavers.org/publications/generalization-lin-zhao-theorem",
+    "domain": "sciweavers.org"
+  },
+  {
+    "id": 56,
+    "url": "https://arxiv.org/pdf/1904.08468",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 57,
+    "url": "https://github.com/leanprover/vscode-lean4",
+    "domain": "github.com"
+  },
+  {
+    "id": 58,
+    "url": "https://github.com/leanprover/leansat",
+    "domain": "github.com"
+  },
+  {
+    "id": 59,
+    "url": "https://arxiv.org/html/2602.08692v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 60,
+    "url": "https://arxiv.org/html/2607.09217v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 61,
+    "url": "https://github.com/kiranandcode/cleango",
+    "domain": "github.com"
+  },
+  {
+    "id": 62,
+    "url": "https://dl.acm.org/doi/10.1145/3704844",
+    "domain": "acm.org"
+  },
+  {
+    "id": 63,
+    "url": "https://arxiv.org/html/2604.16347v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 64,
+    "url": "https://leanprover-community.github.io/archive/stream/113488-general/topic/Lean.20vs.20other.20systems.html",
+    "domain": "github.io"
+  },
+  {
+    "id": 65,
+    "url": "https://lirias.kuleuven.be/retrieve/f635ac9f-0844-4b79-85aa-2df42f800cf6",
+    "domain": "kuleuven.be"
+  },
+  {
+    "id": 66,
+    "url": "https://joss.theoj.org/papers/10.21105/joss.09241.pdf",
+    "domain": "theoj.org"
+  },
+  {
+    "id": 67,
+    "url": "https://leanprover-community.github.io/mathematics_in_lean3/01_Introduction.html",
+    "domain": "github.io"
+  },
+  {
+    "id": 68,
+    "url": "https://www.cs.utexas.edu/~vl/papers/12defs.pdf",
+    "domain": "utexas.edu"
+  },
+  {
+    "id": 69,
+    "url": "https://arxiv.org/html/2606.02387v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 70,
+    "url": "https://www.utdallas.edu/~gupta/courses/acl/2016/papers/well-founded-semantics-tutorial.pdf",
+    "domain": "utdallas.edu"
+  },
+  {
+    "id": 71,
+    "url": "https://arxiv.org/html/cs/0207032v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 72,
+    "url": "https://www.kr.tuwien.ac.at/staff/eiter/et-archive/files/lpnmr-7b.pdf",
+    "domain": "tuwien.ac.at"
+  },
+  {
+    "id": 73,
+    "url": "https://arxiv.org/abs/cs/0101014",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 74,
+    "url": "https://arxiv.org/pdf/2606.02387",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 75,
+    "url": "https://arxiv.org/abs/2606.02387",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 76,
+    "url": "https://www.researchgate.net/publication/2742259_The_Well-Founded_Semantics_for_General_Logic_Programs",
+    "domain": "researchgate.net"
+  },
+  {
+    "id": 77,
+    "url": "https://www.cs.utexas.edu/~ai-lab/pub-view.php?PubID=127548",
+    "domain": "utexas.edu"
+  },
+  {
+    "id": 78,
+    "url": "https://www.youtube.com/watch?v=lRa9sPaMyy4",
+    "domain": "youtube.com"
+  },
+  {
+    "id": 79,
+    "url": "https://arxiv.org/html/2505.05758v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 80,
+    "url": "https://github.com/leanprover/lean4/blob/master/src/Init.lean",
+    "domain": "github.com"
+  },
+  {
+    "id": 81,
+    "url": "https://lean-lang.org/papers/lean4.pdf",
+    "domain": "lean-lang.org"
+  },
+  {
+    "id": 82,
+    "url": "https://lean-lang.org/presentations/20150803_CADE",
+    "domain": "lean-lang.org"
+  },
+  {
+    "id": 83,
+    "url": "https://arxiv.org/pdf/2408.10563",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 84,
+    "url": "https://www.cse.chalmers.se/~dave/Courses/Topics/SavedProjects/2008/operational-semantics-agda",
+    "domain": "chalmers.se"
+  },
+  {
+    "id": 85,
+    "url": "https://www.andrew.cmu.edu/user/avigad/Talks/quarantine.pdf",
+    "domain": "cmu.edu"
+  },
+  {
+    "id": 86,
+    "url": "https://arxiv.org/html/1905.07550v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 87,
+    "url": "https://www.researchgate.net/publication/2559066_Strong_Equivalence_for_Logic_Programs_and_Default_Theories_Made_Easy",
+    "domain": "researchgate.net"
+  },
+  {
+    "id": 88,
+    "url": "https://paperity.org/p/377067435/why-are-there-so-many-loop-formulas",
+    "domain": "paperity.org"
+  },
+  {
+    "id": 89,
+    "url": "https://people.disim.univaq.it/~stefcost/pubbls/CosForPearceVL65.pdf",
+    "domain": "univaq.it"
+  },
+  {
+    "id": 90,
+    "url": "https://en.wikipedia.org/wiki/Lean_(proof_assistant)",
+    "domain": "wikipedia.org"
+  },
+  {
+    "id": 91,
+    "url": "https://mathoverflow.net/questions/513540/should-we-trust-ai-generated-formal-proofs-in-lean-4",
+    "domain": "mathoverflow.net"
+  },
+  {
+    "id": 92,
+    "url": "https://arxiv.org/abs/2403.14064",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 93,
+    "url": "https://arxiv.org/abs/1405.3694",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 94,
+    "url": "https://arxiv.org/pdf/2403.14064v2",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 95,
+    "url": "https://arxiv.org/html/2607.00815v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 96,
+    "url": "https://www.researchgate.net/publication/319736707_Trace_and_Stable_Failures_Semantics_for_CSP-Agda",
+    "domain": "researchgate.net"
+  },
+  {
+    "id": 97,
+    "url": "https://aclanthology.org/W19-5704",
+    "domain": "aclanthology.org"
+  },
+  {
+    "id": 98,
+    "url": "https://ncatlab.org/nlab/files/Brunerie-AgdaProofAssistant.pdf",
+    "domain": "ncatlab.org"
+  },
+  {
+    "id": 99,
+    "url": "https://www.scilit.com/publications/9bec38d68285bd2ef35ba6519f94d873",
+    "domain": "scilit.com"
+  },
+  {
+    "id": 100,
+    "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CSL.2026.18",
+    "domain": "dagstuhl.de"
+  },
+  {
+    "id": 101,
+    "url": "https://leanprover-community.github.io/lean_projects.html",
+    "domain": "github.io"
+  },
+  {
+    "id": 102,
+    "url": "https://hackmd.io/@manbankat/HkIJPBB3Ze",
+    "domain": "hackmd.io"
+  },
+  {
+    "id": 103,
+    "url": "https://arxiv.org/abs/2502.09230",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 104,
+    "url": "https://ceur-ws.org/Vol-3217/paper19.pdf",
+    "domain": "ceur-ws.org"
+  },
+  {
+    "id": 105,
+    "url": "https://dl.acm.org/doi/full/10.1145/3632902",
+    "domain": "acm.org"
+  },
+  {
+    "id": 106,
+    "url": "http://lifeware.inria.fr/~fages/Papers/Fages91ngc.pdf",
+    "domain": "inria.fr"
+  },
+  {
+    "id": 107,
+    "url": "https://www.researchgate.net/publication/220642800_Logic_Programs_with_Stable_Model_Semantics_as_a_Constraint_Programming_Paradigm",
+    "domain": "researchgate.net"
+  },
+  {
+    "id": 108,
+    "url": "https://lean-lang.org/learn",
+    "domain": "lean-lang.org"
+  },
+  {
+    "id": 109,
+    "url": "https://www.semanticscholar.org/paper/The-Multi-engine-ASP-Solver-ME-ASP:-Progress-Report-Maratea-Pulina/94c3609c59cf0d14cc6ac808a39a5eebb576032e",
+    "domain": "semanticscholar.org"
+  },
+  {
+    "id": 110,
+    "url": "https://ceur-ws.org/Vol-3428/paper9.pdf",
+    "domain": "ceur-ws.org"
+  },
+  {
+    "id": 111,
+    "url": "https://www.cs.utexas.edu/~ai-lab?gel88=",
+    "domain": "utexas.edu"
+  },
+  {
+    "id": 112,
+    "url": "https://flint.cs.yale.edu/cs430/coq/pdf/Reference-Manual.pdf",
+    "domain": "yale.edu"
+  },
+  {
+    "id": 113,
+    "url": "https://www.emergentmind.com/topics/stable-model-semantics",
+    "domain": "emergentmind.com"
+  },
+  {
+    "id": 114,
+    "url": "https://madiot.fr/rocq100",
+    "domain": "madiot.fr"
+  },
+  {
+    "id": 115,
+    "url": "https://medium.com/learning-from-learners/learners-guide-to-coq-theorem-prover-1-e380c9e360b8",
+    "domain": "medium.com"
+  },
+  {
+    "id": 116,
+    "url": "https://arxiv.org/pdf/2504.14561",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 117,
+    "url": "https://dl.acm.org/doi/10.1007/978-3-642-39634-2_14",
+    "domain": "acm.org"
+  },
+  {
+    "id": 118,
+    "url": "https://www.semanticscholar.org/paper/On-the-Semantics-of-Abstract-Argumentation-A-Logic-Alfano-Greco/4c6588e601bf4d5d796917a1fc8bfc74e16419f9",
+    "domain": "semanticscholar.org"
+  },
+  {
+    "id": 119,
+    "url": "https://arxiv.org/html/2505.15796v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 120,
+    "url": "https://arxiv.org/html/2403.14064v3",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 121,
+    "url": "https://arxiv.org/html/2507.11704v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 122,
+    "url": "https://experts.boisestate.edu/en/publications/anthem-p2p-automatically-verifying-the-equivalent-external-behavi",
+    "domain": "boisestate.edu"
+  },
+  {
+    "id": 123,
+    "url": "https://www.akleg.gov/basis/get_documents.asp?session=29&docid=29654",
+    "domain": "akleg.gov"
+  },
+  {
+    "id": 124,
+    "url": "https://www.semanticscholar.org/paper/EVALUATING-FORMAL-METHODS-FOR-VERIFYING-SECURITY-A-Hassan-Ishaq/357dbbdf314666de4163a282e3e73095ddb9aa9b",
+    "domain": "semanticscholar.org"
+  },
+  {
+    "id": 125,
+    "url": "https://www.researchgate.net/publication/395656964_ANTHEM_20_Automated_Reasoning_for_Answer_Set_Programming",
+    "domain": "researchgate.net"
+  },
+  {
+    "id": 126,
+    "url": "https://arxiv.org/html/2008.02025v6",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 127,
+    "url": "https://www.researchgate.net/publication/345263492_Verifying_Tight_Logic_Programs_with_anthem_and_vampire",
+    "domain": "researchgate.net"
+  },
+  {
+    "id": 128,
+    "url": "https://www.cambridge.org/core/journals/theory-and-practice-of-logic-programming/article/direct-encoding-of-declare-constraints-in-asp/0D0D0DF3F7E74A1634B0EE97DADD4CF2",
+    "domain": "cambridge.org"
+  },
+  {
+    "id": 129,
+    "url": "https://github.com/ZachJHansen/anthem-p2p",
+    "domain": "github.com"
+  },
+  {
+    "id": 130,
+    "url": "https://ceur-ws.org/Vol-3203/paper11.pdf",
+    "domain": "ceur-ws.org"
+  },
+  {
+    "id": 131,
+    "url": "https://www.semanticscholar.org/paper/Extending-and-implementing-the-stable-model-Simons-Niemel%C3%A4/01e70dec1012327589b166ca5832c1dc50288194",
+    "domain": "semanticscholar.org"
+  },
+  {
+    "id": 132,
+    "url": "https://dl.acm.org/doi/abs/10.1145/3437992.3439922",
+    "domain": "acm.org"
+  },
+  {
+    "id": 133,
+    "url": "https://en.wikipedia.org/wiki/Answer_set_programming",
+    "domain": "wikipedia.org"
+  },
+  {
+    "id": 134,
+    "url": "https://arxiv.org/abs/1008.3879",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 135,
+    "url": "https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/2671/2573",
+    "domain": "aaai.org"
+  },
+  {
+    "id": 136,
+    "url": "https://scispace.com/pdf/answer-sets-and-the-language-of-answer-set-programming-l2xr3wu7q5.pdf",
+    "domain": "scispace.com"
+  },
+  {
+    "id": 137,
+    "url": "https://arxiv.org/html/2512.05437v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 138,
+    "url": "https://scispace.com/pdf/semantics-of-mizar-as-an-isabelle-object-logic-1scn7x0ewt.pdf",
+    "domain": "scispace.com"
+  },
+  {
+    "id": 139,
+    "url": "https://ntrs.nasa.gov/api/citations/19990046202/downloads/19990046202.pdf",
+    "domain": "nasa.gov"
+  },
+  {
+    "id": 140,
+    "url": "https://arxiv.org/html/2507.14722v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 141,
+    "url": "https://medium.com/@adnanmasood/getting-started-with-lean-4-proofs-as-code-for-real-developers-475affcf3f30",
+    "domain": "medium.com"
+  },
+  {
+    "id": 142,
+    "url": "https://github.com/DeMaCS-UNICAL/I-DLV",
+    "domain": "github.com"
+  },
+  {
+    "id": 143,
+    "url": "https://arxiv.org/pdf/2504.21230",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 144,
+    "url": "https://leandojo.org/leandojo.html",
+    "domain": "leandojo.org"
+  },
+  {
+    "id": 145,
+    "url": "https://www.semanticscholar.org/paper/The-Coq-Proof-Assistant-A-Tutorial-Huet-Kahn/d301437f2db2523bdfea904166bc6cc02fe65085",
+    "domain": "semanticscholar.org"
+  },
+  {
+    "id": 146,
+    "url": "https://arxiv.org/abs/1310.0794",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 147,
+    "url": "https://arxiv.org/abs/cs/0509024",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 148,
+    "url": "https://arxiv.org/html/0904.4727v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 149,
+    "url": "https://www.youtube.com/watch?v=5e4igPZEPu0",
+    "domain": "youtube.com"
+  },
+  {
+    "id": 150,
+    "url": "https://arxiv.org/html/2005.12876v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 151,
+    "url": "https://arxiv.org/html/2607.17352v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 152,
+    "url": "https://arxiv.org/html/2404.12534v3",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 153,
+    "url": "https://www.di.ens.fr/~rival/semverif-2016/sem-07-coq.pdf",
+    "domain": "ens.fr"
+  },
+  {
+    "id": 154,
+    "url": "https://aclanthology.org/W17-6801",
+    "domain": "aclanthology.org"
+  },
+  {
+    "id": 155,
+    "url": "https://rocq-prover.org/doc/V8.2pl3/refman/Reference-Manual014.html",
+    "domain": "rocq-prover.org"
+  },
+  {
+    "id": 156,
+    "url": "https://www.researchgate.net/publication/335480228_Answer_Set_Programming",
+    "domain": "researchgate.net"
+  },
+  {
+    "id": 157,
+    "url": "https://arxiv.org/pdf/1401.3898",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 158,
+    "url": "https://dl.acm.org/doi/10.1145/3649819",
+    "domain": "acm.org"
+  },
+  {
+    "id": 159,
+    "url": "https://arxiv.org/abs/2505.04528",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 160,
+    "url": "https://logicprogramming.org/phd-theses/phdtheses/paracoherent-answer-set-programming",
+    "domain": "logicprogramming.org"
+  },
+  {
+    "id": 161,
+    "url": "https://arxiv.org/abs/2505.14929",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 162,
+    "url": "https://pp.ipd.kit.edu/uploads/publikationen/demoura21lean4.pdf",
+    "domain": "kit.edu"
+  },
+  {
+    "id": 163,
+    "url": "https://publikationen.bibliothek.kit.edu/1000142109",
+    "domain": "kit.edu"
+  },
+  {
+    "id": 164,
+    "url": "https://arxiv.org/html/2602.18307",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 165,
+    "url": "https://dl.acm.org/doi/abs/10.1007/978-3-030-79876-5_37",
+    "domain": "acm.org"
+  },
+  {
+    "id": 166,
+    "url": "https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation?highlight=propext",
+    "domain": "lean-lang.org"
+  },
+  {
+    "id": 167,
+    "url": "https://lean-lang.org/theorem_proving_in_lean4",
+    "domain": "lean-lang.org"
+  },
+  {
+    "id": 168,
+    "url": "https://leanprover-community.github.io/papers.html",
+    "domain": "github.io"
+  },
+  {
+    "id": 169,
+    "url": "https://www.semanticscholar.org/paper/VeriSoftBench:-Repository-Scale-Formal-Verification-Xin-Chen/c2f7a5082b5fd1770e0ad93b6b6b777b7f03fa70",
+    "domain": "semanticscholar.org"
+  },
+  {
+    "id": 170,
+    "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.TYPES.2025.2",
+    "domain": "dagstuhl.de"
+  },
+  {
+    "id": 171,
+    "url": "https://arxiv.org/html/2605.13137v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 172,
+    "url": "https://www.researchgate.net/publication/353088178_The_Lean_4_Theorem_Prover_and_Programming_Language",
+    "domain": "researchgate.net"
+  },
+  {
+    "id": 173,
+    "url": "https://arxiv.org/pdf/2602.18307",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 174,
+    "url": "https://proofassistants.stackexchange.com/questions/6517/is-there-a-way-to-guarantee-that-lean-4-proofs-cannot-be-adversarially-tricked",
+    "domain": "stackexchange.com"
+  },
+  {
+    "id": 175,
+    "url": "https://lean-lang.org/doc/reference/latest/ValidatingProofs",
+    "domain": "lean-lang.org"
+  },
+  {
+    "id": 176,
+    "url": "https://proceedings.kr.org/2024/30/kr2024-0030-dodaro-et-al.pdf",
+    "domain": "kr.org"
+  },
+  {
+    "id": 177,
+    "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITP.2025.36",
+    "domain": "dagstuhl.de"
+  },
+  {
+    "id": 178,
+    "url": "https://github.com/xgrommx/agda-ecosystem",
+    "domain": "github.com"
+  },
+  {
+    "id": 179,
+    "url": "https://wiki.portal.chalmers.se/agda/Main/PapersUsingAgda",
+    "domain": "chalmers.se"
+  },
+  {
+    "id": 180,
+    "url": "https://github.com/agda/agda-stdlib",
+    "domain": "github.com"
+  },
+  {
+    "id": 181,
+    "url": "https://drops.dagstuhl.de/entities/document/10.4230/OASIcs.SLATE.2025.3",
+    "domain": "dagstuhl.de"
+  },
+  {
+    "id": 182,
+    "url": "https://afm.episciences.org/16046/pdf",
+    "domain": "episciences.org"
+  },
+  {
+    "id": 183,
+    "url": "https://arxiv.org/abs/1709.04714",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 184,
+    "url": "https://arxiv.org/abs/1005.4592",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 185,
+    "url": "https://isabelle.in.tum.de/~blanchet/afp_mining.pdf",
+    "domain": "tum.de"
+  },
+  {
+    "id": 186,
+    "url": "https://arxiv.org/abs/2608.01965",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 187,
+    "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITP.2024.12",
+    "domain": "dagstuhl.de"
+  },
+  {
+    "id": 188,
+    "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITP.2023.34",
+    "domain": "dagstuhl.de"
+  },
+  {
+    "id": 189,
+    "url": "https://www.cs.utexas.edu/~ai-lab?erd01=",
+    "domain": "utexas.edu"
+  },
+  {
+    "id": 190,
+    "url": "https://arxiv.org/html/1703.06133v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 191,
+    "url": "https://dl.acm.org/doi/10.1145/3426425.3426940",
+    "domain": "acm.org"
+  },
+  {
+    "id": 192,
+    "url": "https://arxiv.org/abs/1010.5582",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 193,
+    "url": "https://xavierleroy.org/CdF/2019-2020",
+    "domain": "xavierleroy.org"
+  },
+  {
+    "id": 194,
+    "url": "https://www.semanticscholar.org/paper/Machine-proving-system-for-mathematical-theorems-in-Sun-Yu/e76248eb69e693d534f7d269e4174c72bfc97961",
+    "domain": "semanticscholar.org"
+  },
+  {
+    "id": 195,
+    "url": "https://arxiv.org/html/2607.28459v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 196,
+    "url": "https://github.com/lambdaclass/optisat_lean",
+    "domain": "github.com"
+  },
+  {
+    "id": 197,
+    "url": "https://www.youtube.com/watch?v=XZ0DqlnJuHs",
+    "domain": "youtube.com"
+  },
+  {
+    "id": 198,
+    "url": "https://aclanthology.org/W19-5704.pdf",
+    "domain": "aclanthology.org"
+  },
+  {
+    "id": 199,
+    "url": "https://arxiv.org/html/2501.05463v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 200,
+    "url": "https://asu.elsevierpure.com/en/publications/stable-models-and-circumscription",
+    "domain": "elsevierpure.com"
+  },
+  {
+    "id": 201,
+    "url": "https://arxiv.org/abs/cs/0412105",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 202,
+    "url": "https://academic.oup.com/jigpal/article/22/5/758/752886",
+    "domain": "oup.com"
+  },
+  {
+    "id": 203,
+    "url": "https://arxiv.org/abs/cs/0506104",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 204,
+    "url": "https://www.researchgate.net/publication/369142115_On_Exams_with_the_Isabelle_Proof_Assistant",
+    "domain": "researchgate.net"
+  },
+  {
+    "id": 205,
+    "url": "https://www.semanticscholar.org/paper/Formalisation-vs.-Understanding-A-Case-Study-in-Thompson/f4cd80cee8e6fd1d9a8b0a2fb142aaf7377c0503",
+    "domain": "semanticscholar.org"
+  },
+  {
+    "id": 206,
+    "url": "https://arxiv.org/pdf/2512.10317",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 207,
+    "url": "https://en.wikipedia.org/wiki/Isabelle_(proof_assistant)",
+    "domain": "wikipedia.org"
+  },
+  {
+    "id": 208,
+    "url": "https://dl.acm.org/doi/abs/10.1007/s10817-015-9322-8",
+    "domain": "acm.org"
+  },
+  {
+    "id": 209,
+    "url": "https://proofassistants.stackexchange.com/questions/tagged/isabelle?tab=Newest",
+    "domain": "stackexchange.com"
+  },
+  {
+    "id": 210,
+    "url": "https://arxiv.org/html/2505.15740v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 211,
+    "url": "https://isabelle.in.tum.de/coursematerial/PSV2009-1",
+    "domain": "tum.de"
+  },
+  {
+    "id": 212,
+    "url": "https://ojs.aaai.org/index.php/AAAI/article/download/28917/29745",
+    "domain": "aaai.org"
+  },
+  {
+    "id": 213,
+    "url": "https://arxiv.org/html/2602.08692v2",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 214,
+    "url": "https://github.com/TwoFX/Http.lean",
+    "domain": "github.com"
+  },
+  {
+    "id": 215,
+    "url": "https://venturebeat.com/technology/lean4-how-the-theorem-prover-works-and-why-its-the-new-competitive-edge-in",
+    "domain": "venturebeat.com"
+  },
+  {
+    "id": 216,
+    "url": "https://ui.adsabs.harvard.edu/abs/arXiv:cs%2F0207032",
+    "domain": "harvard.edu"
+  },
+  {
+    "id": 217,
+    "url": "https://www.semanticscholar.org/paper/A-Characterization-of-Strong-Equivalence-for-Logic-Lifschitz-Pearce/5254dc57b8537921487478e9359b65cf029b68c4",
+    "domain": "semanticscholar.org"
+  },
+  {
+    "id": 218,
+    "url": "https://www.cs.utexas.edu/~ai-lab?lif07a=",
+    "domain": "utexas.edu"
+  },
+  {
+    "id": 219,
+    "url": "https://dl.acm.org/doi/10.1145/383779.383783",
+    "domain": "acm.org"
+  },
+  {
+    "id": 220,
+    "url": "https://arxiv.org/abs/cs/0312029",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 221,
+    "url": "https://search.proquest.com/openview/310480e084c11319003cef4f3f99e020/1?pq-origsite=gscholar&cbl=43613",
+    "domain": "proquest.com"
+  },
+  {
+    "id": 222,
+    "url": "https://www.researchgate.net/publication/221306770_A_Characterization_of_Strong_Equivalence_for_Logic_Programs_with_Variables",
+    "domain": "researchgate.net"
+  },
+  {
+    "id": 223,
+    "url": "https://cacm.acm.org/research/answer-set-programming-at-a-glance",
+    "domain": "acm.org"
+  },
+  {
+    "id": 224,
+    "url": "https://www3.cs.stonybrook.edu/~pfodor/courses/CSE505/L08_Stable_Models.pdf",
+    "domain": "stonybrook.edu"
+  },
+  {
+    "id": 225,
+    "url": "https://link.springer.com/article/10.1023/A%3A1018930122475",
+    "domain": "springer.com"
+  },
+  {
+    "id": 226,
+    "url": "https://arxiv.org/abs/cs/0207086v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 227,
+    "url": "https://aclanthology.org/2024.findings-acl.866",
+    "domain": "aclanthology.org"
+  }
+]

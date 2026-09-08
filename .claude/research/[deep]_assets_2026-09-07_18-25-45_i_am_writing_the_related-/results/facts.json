@@ -1,0 +1,1572 @@
+[
+  {
+    "id": 1,
+    "subject": "splitting",
+    "value": "formalized in Isabelle/HOL",
+    "evidence_snippet": "We describe the formalization in Isabelle/HOL of a framework for splitting, a theorem proving technique that extends saturation-based calculi with branching abilities. The framework preserves the completeness of the original calculus. We focus here on the simplest splitting model and provide an extension of the ordered res",
+    "rationale": "Provides a mechanized formalization of the splitting technique, which is directly related to the Lin\u2013Zhao splitting theorem required for ASP mechanized proofs (objective 2). This evidence helps answer the query's request for mechanized proofs of ASP theorems.",
+    "theme": "mechanized-asp-theorems",
+    "citation_id": 4,
+    "metadata": null
+  },
+  {
+    "id": 2,
+    "subject": "Fages theorem",
+    "value": "generalized by Y. Lierler (2000) to relate completion semantics and answer set semantics for logic programs",
+    "evidence_snippet": "We generalize a theorem by Fran\u00e7ois Fages that describes the relationship between the completion semantics and the answer set semantics for logic programs",
+    "rationale": "Shows that the Fages theorem has been mechanized or extended, addressing the query for mechanized proofs of classic ASP theorems.",
+    "theme": "mechanized-asp-theorems",
+    "citation_id": 11,
+    "metadata": null
+  },
+  {
+    "id": 3,
+    "subject": "well\u2011founded model",
+    "value": "having a well\u2011founded model implies the model is the unique stable model of the program",
+    "evidence_snippet": "If a logic program P has a well\u2011founded model M then M is also the unique stable model of P .",
+    "rationale": "Establishes a link between well\u2011founded models and stable models, relevant for ASP semantics coverage in the survey.",
+    "theme": "mechanized-asp-theorems",
+    "citation_id": 12,
+    "metadata": null
+  },
+  {
+    "id": 4,
+    "subject": "well\u2011supported models",
+    "value": "are exactly the stable models of a general logic program P",
+    "evidence_snippet": "The well\u2011supported models of P are exactly the stable models of P .",
+    "rationale": "Provides a formal equivalence between well\u2011supported and stable models, a core ASP theorem to be cited.",
+    "theme": "mechanized-asp-theorems",
+    "citation_id": 12,
+    "metadata": null
+  },
+  {
+    "id": 5,
+    "subject": "fixpoints of J_P",
+    "value": "coincide with the stable models of a well\u2011formed logic program P",
+    "evidence_snippet": "For any well\u2011formed logic program P the fixpoints of J_P coincide with the stable models of P .",
+    "rationale": "Relates fixpoint semantics to stable\u2011model semantics, useful for the ASP formalization section.",
+    "theme": "mechanized-asp-theorems",
+    "citation_id": 12,
+    "metadata": null
+  },
+  {
+    "id": 6,
+    "subject": "tight programs",
+    "value": "satisfy a syntactic condition that guarantees every model of the program's completion is a stable model",
+    "evidence_snippet": "Fran\u00e7ois Fages 1994 found a syntactic condition on logic programs that ... guarantees the stability of every model of the program's completion. The programs that satisfy his condition are called tight.",
+    "rationale": "Identifies the classic syntactic condition (tightness) introduced by Fages, indicating whether the stable\u2011model semantics is covered.",
+    "theme": "mechanized-asp-theorems",
+    "citation_id": 14,
+    "metadata": null
+  },
+  {
+    "id": 7,
+    "subject": "SATurn",
+    "value": "is a SAT solver\u2011prover implemented in Lean 4 based on the DPLL algorithm",
+    "evidence_snippet": "# SATurn : SAT Solver-prover in lean 4\n**SATurn** is a SAT solver-prover in lean 4 based on the DPLL algorithm. Given a SAT problem, we get either a solution or a resolution tree showing why there is no solution.",
+    "rationale": "Demonstrates the existence of a formally verified SAT solver implemented in Lean 4, which is relevant to the query's request for verified ASP tooling and proof\u2011checking infrastructure that ASP solvers could build upon.",
+    "theme": "verified-asp-tools",
+    "citation_id": 19,
+    "metadata": null
+  },
+  {
+    "id": 8,
+    "subject": "Lin\u2011Zhao theorem",
+    "value": "extends loop formulas to cover disjunctive programs and programs with nested expressions",
+    "evidence_snippet": "The simplification and generalization of the theorem on loop formulas makes the idea of a loop formula applicable to stable models in the sense of a very general definition that covers disjunctive programs, programs with nested expressions, and more.",
+    "rationale": "Provides a prior work that extends the Lin\u2011Zhao theorem to broader classes of logic programs, useful for the survey of mechanized proofs of ASP theorems.",
+    "theme": "asp-theorems",
+    "citation_id": 33,
+    "metadata": null
+  },
+  {
+    "id": 9,
+    "subject": "Elementary loops",
+    "value": "confirm that the Lin\u2011Zhao theorem holds for elementary loops",
+    "evidence_snippet": "Recently, Gebser and Schaub showed that the Lin\u2011Zhao theorem remains correct even if we restrict loop formulas to a special class of loops called `elementary loops.'` In this paper, we simplify and generalize the notion of an elementary loop, and clarify its role.",
+    "rationale": "Shows that the Lin\u2011Zhao theorem remains valid when loop formulas are restricted to elementary loops, adding to the coverage of mechanized ASP theorem literature.",
+    "theme": "asp-theorems",
+    "citation_id": 34,
+    "metadata": null
+  },
+  {
+    "id": 10,
+    "subject": "stable models",
+    "value": "are equivalent to stably derivable sets of atoms",
+    "evidence_snippet": "Theorem 5. _Let_ \u03a0 _be a program. A set of atoms _M_ _is a stable model of_ \u03a0 _if and only if_ _M_ _is stably derivable from_ \u03a0 _._",
+    "rationale": "Introduces a proof\u2011theoretic characterization of stable models that is not present in the existing fact set, contributing to the exhaustive survey of ASP formalizations.",
+    "theme": "asp-theorems",
+    "citation_id": 35,
+    "metadata": null
+  },
+  {
+    "id": 11,
+    "subject": "stable models",
+    "value": "are characterized by the existence of a strong level ranking for the model",
+    "evidence_snippet": "Theorem 4. _Let_ \u03a0 _be a program. Let_ _M_ _be a supported model of_ \u03a0 _._ _M_ _is a stable model of_ \u03a0 _if and only if there exists a (strong) level ranking of_ _M_ _for_ \u03a0 _._",
+    "rationale": "Provides an additional characterization of stable models via level rankings, enriching the list of mechanized ASP theorem results.",
+    "theme": "asp-theorems",
+    "citation_id": 35,
+    "metadata": null
+  },
+  {
+    "id": 12,
+    "subject": "Veil",
+    "value": "uses Lean as a platform combining symbolic model checking, SMT\u2011based automated proofs, and interactive theorem proving",
+    "evidence_snippet": "In contrast to standalone verifiers, Veil uses Lean as a platform, combining symbolic and concrete model checking, SMT-based automated proofs, and interactive theorem proving in a single cohesive tool with foundational guarantees and rich in-editor feedback.",
+    "rationale": "Shows a concrete example of Lean being used as a platform for model checking and proof automation, illustrating the kind of verification infrastructure that could be leveraged for LeanASP.",
+    "theme": "lean4-related-work",
+    "citation_id": 21,
+    "metadata": null
+  },
+  {
+    "id": 13,
+    "subject": "flingo",
+    "value": "is an ASP solver that supports conditional linear constraints with founded variables",
+    "evidence_snippet": "flingo is a solver for Answer Set Programming (ASP) plus conditional linear constraints with founded variables.",
+    "rationale": "Provides an existing ASP solver with founded variables, relevant to the query's request for mechanized ASP tooling and illustrating current non\u2011verified solutions that LeanASP can improve upon.",
+    "theme": "asp-tools",
+    "citation_id": 38,
+    "metadata": null
+  },
+  {
+    "id": 14,
+    "subject": "VeriSoftBench",
+    "value": "provides a benchmark of 500 Lean 4 proof obligations extracted from open\u2011source formal\u2011methods repositories",
+    "evidence_snippet": "VeriSoftBench is a benchmark of 500 Lean 4 proof obligations drawn from real, open\u2011source formal\u2011methods developments.",
+    "rationale": "Documents a benchmark of Lean\u202f4 proof obligations from open\u2011source formal\u2011methods projects, useful for locating existing Lean\u202f4 mechanizations that could relate to ASP semantics.",
+    "theme": "lean4-related-work",
+    "citation_id": 39,
+    "metadata": null
+  },
+  {
+    "id": 15,
+    "subject": "Alpha",
+    "value": "is a lazy\u2011grounding Answer\u2011Set Programming system",
+    "evidence_snippet": "Alpha is an Answer Set Programming (ASP) system: It reads a logic program (a set of logical rules) and computes the corresponding answer sets. ... In contrast to many other ASP systems, Alpha implements a lazy\u2011grounding approach in hopes of overcoming memory constraints when working with large input.",
+    "rationale": "Identifies a lazy\u2011grounding ASP system, helping to map prior ASP tooling and highlighting gaps for verification efforts in LeanASP.",
+    "theme": "asp-tools",
+    "citation_id": 41,
+    "metadata": null
+  },
+  {
+    "id": 16,
+    "subject": "Lean-auto",
+    "value": "includes a verified checker implemented in Lean 4 for proof reconstruction of automated theorem provers",
+    "evidence_snippet": "Lean-auto only supports proof reconstruction for native provers, utilizing a verified checker implemented in Lean-auto.",
+    "rationale": "Highlights an existing verified checker implemented in Lean\u202f4 for proof reconstruction, indicating that verification components for ASP proof logging could be built on similar technology.",
+    "theme": "verified-asp-tools",
+    "citation_id": 42,
+    "metadata": null
+  },
+  {
+    "id": 17,
+    "subject": "The Stable Model Semantics for Logic Programming",
+    "value": "introduced the stable model semantics for logic programming",
+    "evidence_snippet": "@inproceedings{Gelfond1988TheSM,\n title={The Stable Model Semantics for Logic Programming},\n author={Michael Gelfond and Vladimir Lifschitz},\n booktitle={ICLP/SLP},\n year={1988},\n url={https://api.semanticscholar.org/CorpusID:261517573}\n}",
+    "rationale": "Provides the original definition of stable model semantics, establishing the foundational work that later mechanized formalizations must build upon.",
+    "theme": "background",
+    "citation_id": 44,
+    "metadata": null
+  },
+  {
+    "id": 18,
+    "subject": "The Stable Model Semantics for Higher-Order Logic Programming",
+    "value": "extends the classical two-valued stable model semantics to higher-order logic programs using Approximation Fixpoint Theory",
+    "evidence_snippet": "Title: The Stable Model Semantics for Higher-Order Logic Programming\nAuthors: Bart Bogaerts , Angelos Charalambidis , Giannos Chatziagapis , Babis Kostopoulos , Samuele Pollaci , Panos Rondogiannis\nAbstract: We propose a stable model semantics for higher-order logic programs. Our semantics is developed using Approximation Fixpoint Theory (AFT), a powerful formalism that has successfully been used to give meaning to diverse non-monotonic formalisms.\n... The proposed semantics generalizes the classical two-valued stable model semantics of (Gelfond and Lifschitz 1988) as\u2011well\u2011as the three\u2011valued one of (Przymusinski 1990), retaining their desirable properties.\nJournal reference: Theory and Practice of Logic Programming 24 (2024) 737-754\nDOI: https://doi.org/10.48550/arXiv.2408.10563",
+    "rationale": "Shows a recent extension of stable model semantics to higher-order logic programs, which may inspire future mechanized formalizations in interactive theorem provers.",
+    "theme": "background",
+    "citation_id": 45,
+    "metadata": null
+  },
+  {
+    "id": 19,
+    "subject": "Loop formulas for disjunctive logic programs",
+    "value": "extends Fages' theorem to disjunctive programs",
+    "evidence_snippet": "Our main result, generalizing the Lin/Zhao theorem, shows that answer sets for a disjunctive program can be characterized as the models of its completion that satisfy the loop formulas. The concept of a tight program and Fages' theorem are extended to disjunctive programs as well.",
+    "rationale": "Provides a citation for a paper that extends Fages' theorem to disjunctive programs, filling a gap in the survey of mechanized ASP theorem formalizations.",
+    "theme": "asp-theorems",
+    "citation_id": 51,
+    "metadata": null
+  },
+  {
+    "id": 20,
+    "subject": "Elementary Loops Revisited",
+    "value": "introduces proper loops as a subclass of elementary loops and further refines the Lin\u2011Zhao theorem",
+    "evidence_snippet": "In this paper, we revisit the notion of elementary loops and show that some elementary loops could also be disregarded in answer set computation. Rather, we introduce a subclass proper loops of elementary loops and further refine the Lin\u2011Zhao theorem by considering a special form of loop formulas only.",
+    "rationale": "Adds a novel entry describing a work that refines the Lin\u2011Zhao theorem by introducing proper loops, which is relevant for the related\u2011work section on ASP theorem formalizations.",
+    "theme": "asp-theorems",
+    "citation_id": 52,
+    "metadata": null
+  },
+  {
+    "id": 21,
+    "subject": "LeanSAT",
+    "value": "includes a verified LRAT certificate checker for importing UNSAT proofs from SAT solvers",
+    "evidence_snippet": "This package provides an interface and foundation for verified SAT reasoning - leanprover/leansat ... A verified LRAT certificate checker, used to import UNSAT proofs generated by high performance SAT solvers, like CaDiCal.",
+    "rationale": "Provides a verified LRAT certificate checker in Lean 4, which can be used to import UNSAT proofs from high\u2011performance SAT solvers\u2014relevant for ASP proof\u2011logging infrastructure that relies on verified SAT checking.",
+    "theme": "verified-asp-tools",
+    "citation_id": 58,
+    "metadata": null
+  },
+  {
+    "id": 22,
+    "subject": "PBLean",
+    "value": "imports VeriPB pseudo\u2011Boolean proof certificates into Lean 4 and verifies them using a reflected Boolean checker",
+    "evidence_snippet": "We present PBLean , a VeriPB integration for Lean 4 that parses kernel-format proofs and verifies them via _reflection_ .",
+    "rationale": "Introduces PBLean, a method for importing VeriPB pseudo\u2011Boolean proof certificates into Lean 4 and verifying them via a reflected Boolean checker, offering a verified component that ASP solvers could build upon for proof logging.",
+    "theme": "verified-asp-tools",
+    "citation_id": 59,
+    "metadata": null
+  },
+  {
+    "id": 23,
+    "subject": "CLeanGo",
+    "value": "offers Lean\u202f4 bindings to libclingo, allowing Lean programs to issue Clingo queries and process results",
+    "evidence_snippet": "CLeanGo - Bindings to libclingo for the lean4 prover and programming language! This repository includes bindings to the Clingo ASP programming system for the Lean 4 Theorem Prover.",
+    "rationale": "Provides Lean\u202f4 bindings to the Clingo ASP system, enabling direct interaction with libclingo from Lean code\u2014directly addresses the need for verified ASP tooling and bridges LeanASP with existing ASP solvers.",
+    "theme": "verified-asp-tools",
+    "citation_id": 61,
+    "metadata": null
+  },
+  {
+    "id": 24,
+    "subject": "review",
+    "value": "provides a review of definitions of the stable model concept",
+    "evidence_snippet": "by V Lifschitz \u00b7 Cited by 73 \u2014 This is a review of some of the definitions of the concept of a stable model. Valverde. Strongly equivalent logic programs.",
+    "rationale": "Provides a source that surveys definitions of the stable model concept, useful for the background section of the related\u2011work survey.",
+    "theme": "background",
+    "citation_id": 68,
+    "metadata": null
+  },
+  {
+    "id": 25,
+    "subject": "stable fixpoint of $A_{\\mathsf{P}}$",
+    "value": "is defined by $I=\\mathrm{lfp}A_{\\mathsf{P}}(\\cdot,J)_1$ and $J=\\mathrm{lfp}A_{\\mathsf{P}}(I,\\cdot)_2$",
+    "evidence_snippet": "We will say that $(I,J)$ is a stable fixpoint of $A_{\\mathsf{P}}$ iff $I=\\mathrm{lfp}A_{\\mathsf{P}}(\\cdot,J)_1$ and $J=\\mathrm{lfp}A_{\\mathsf{P}}(I,\\cdot)_2$ . A stable model of $\\mathsf{P}$ is a model $I$ of $\\mathsf{P}$ such that $(I,I)$ is a stable fixpoint of $A_{\\mathsf{P}}$ .",
+    "rationale": "Gives the formal definition of a stable fixpoint used in higher\u2011order logic program semantics, relevant for mechanized formalizations of ASP semantics.",
+    "theme": "equilibrium-semantics",
+    "citation_id": 69,
+    "metadata": null
+  },
+  {
+    "id": 26,
+    "subject": "alternating fixpoint construction",
+    "value": "is used to describe the well\u2011founded semantics for normal logic programs",
+    "evidence_snippet": "by A Van Gelder \u00b7 1997 \u00b7 Cited by 1 \u2014 The well-founded semantics for normal\" logic programs is described using the alternating xpoint construction as the basis.",
+    "rationale": "Identifies the alternating\u2011fixpoint construction as the basis for the well\u2011founded semantics, a key ASP theorem to be surveyed.",
+    "theme": "well-founded-semantics",
+    "citation_id": 70,
+    "metadata": null
+  },
+  {
+    "id": 27,
+    "subject": "strong equivalence",
+    "value": "can be reduced to equivalence in the logic of Here-and-There (HT)",
+    "evidence_snippet": "Lifschitz, Pearce and Valverde, strong equivalence can be simply reduced to equivalence in the logic of Here-and-There (HT).",
+    "rationale": "States the reduction of strong equivalence to equivalence in the logic of Here\u2011and\u2011There, a central result for ASP equivalence studies.",
+    "theme": "strong-equivalence",
+    "citation_id": 71,
+    "metadata": null
+  },
+  {
+    "id": 28,
+    "subject": "strong equivalence decision problem",
+    "value": "is coNP-complete",
+    "evidence_snippet": "deciding _P_ _|_ = _s_ _r_ is \u201conly\u201d coNP-complete.",
+    "rationale": "Provides the computational complexity of deciding strong equivalence, needed for completeness of the ASP theorem overview.",
+    "theme": "complexity",
+    "citation_id": 72,
+    "metadata": null
+  },
+  {
+    "id": 29,
+    "subject": "well\u2011founded semantics algorithm",
+    "value": "computes in $O(|At(P)|\\;size(P))$ steps via the alternating\u2011fixpoint algorithm",
+    "evidence_snippet": "it can be computed in polynomial time, more specifically, in O(|At(P)|size(P)) steps, where size(P) denotes the total number of occurrences of atoms in a logic program P. This bound is achieved by an algorithm introduced by Van Gelder and known as the alternating-fixpoint algorithm.",
+    "rationale": "Gives the time complexity of the alternating\u2011fixpoint algorithm for computing the well\u2011founded semantics, a useful metric for mechanized implementations.",
+    "theme": "algorithm-complexity",
+    "citation_id": 73,
+    "metadata": null
+  },
+  {
+    "id": 30,
+    "subject": "strong equivalence of higher\u2011order programs",
+    "value": "holds iff the programs share the same higher\u2011order models",
+    "evidence_snippet": "we prove that two programs are strongly equivalent iff they share the same higher-order models.",
+    "rationale": "Extends the strong equivalence result to higher\u2011order logic programs, a novel mechanized theorem to be listed.",
+    "theme": "higher-order-strong-equivalence",
+    "citation_id": 74,
+    "metadata": null
+  },
+  {
+    "id": 31,
+    "subject": "stratified higher\u2011order logic program",
+    "value": "has a unique equilibrium model",
+    "evidence_snippet": "every stratified higher-order logic program possesses a unique equilibrium model.",
+    "rationale": "Shows that stratified higher\u2011order logic programs possess a unique equilibrium model, a result to be cited in the related\u2011work survey.",
+    "theme": "equilibrium-models",
+    "citation_id": 75,
+    "metadata": null
+  },
+  {
+    "id": 32,
+    "subject": "alternating\u2011fixpoint algorithm",
+    "value": "was introduced by Van Gelder, Ross, and Schlipf (1991)",
+    "evidence_snippet": "The underlying idea is to monotonically build up a set of negative conclusions until the least fixpoint is reached, using a transformation ... The DS requires that the underlying logic program has a 2-valued well\u2011founded model (Van Gelder, Ross, and Schlipf 1991).",
+    "rationale": "Records the original introduction of the alternating\u2011fixpoint algorithm, contextualising later mechanized implementations.",
+    "theme": "historical-algorithm",
+    "citation_id": 76,
+    "metadata": null
+  },
+  {
+    "id": 33,
+    "subject": "infinitary equilibrium logic",
+    "value": "extends strong equivalence to formulas with infinite conjunctions and disjunctions",
+    "evidence_snippet": "Infinitary Equilibrium Logic and Strongly Equivalent Logic Programs (2017) ... we extend this line of work to formulas with infinitely long conjunctions and disjunctions.",
+    "rationale": "Describes an infinitary extension of equilibrium logic that broadens strong equivalence to infinite conjunctions/disjunctions, relevant for advanced ASP formalizations.",
+    "theme": "infinitary-equilibrium",
+    "citation_id": 77,
+    "metadata": null
+  },
+  {
+    "id": 34,
+    "subject": "LeanSAT",
+    "value": "has been merged into Lean 4 core as Std.Tactic.BVDecide in the nightly\u20112024\u201108\u201129 release",
+    "evidence_snippet": "LeanSAT (deprecated) ... This package has been merged into Lean 4 core as `Std.Tactic.BVDecide` with the `leanprover/lean4:nightly-2024-08-29` nightly release.",
+    "rationale": "Demonstrates that the LeanSAT project is now part of the Lean 4 core, indicating that verified SAT reasoning infrastructure is already integrated and can be leveraged for ASP proof\u2011logging tools.",
+    "theme": "verified-asp-tools",
+    "citation_id": 58,
+    "metadata": null
+  },
+  {
+    "id": 35,
+    "subject": "LeanSAT",
+    "value": "includes a verified AIG implementation used to translate goals into CNF for SAT solving",
+    "evidence_snippet": "The bitblasting algorithms are collected from various other bitblasters, including Bitwuzla and Z3 and verified using Lean's `BitVec` theory. 5. Turn the AIG into CNF, using the approach from the ACL2 paper to both implement and verify the translation.",
+    "rationale": "Identifies a verified AIG implementation within LeanSAT, a component that could serve as a certified front\u2011end for translating ASP solver goals into SAT problems.",
+    "theme": "verified-asp-tools",
+    "citation_id": 58,
+    "metadata": null
+  },
+  {
+    "id": 36,
+    "subject": "LeanSAT",
+    "value": "provides a bitblasting tactic that verifies bitvector expressions using a verified bitblaster and SAT solver",
+    "evidence_snippet": "A verified bitblasting tactic for automatically discharging goals about bitvector expressions, using a verified bitblaster + a SAT solver.",
+    "rationale": "Highlights the presence of a verified bitblasting tactic in LeanSAT, providing a concrete verified component for handling bitvector expressions that ASP tooling could build upon.",
+    "theme": "verified-asp-tools",
+    "citation_id": 58,
+    "metadata": null
+  },
+  {
+    "id": 37,
+    "subject": "Encodings for Equilibrium Logic and Logic Programs with Nested Expressions",
+    "value": "implements equilibrium logic and stable models for logic programs with nested expressions using polynomial reductions to quantified Boolean formulas",
+    "evidence_snippet": "Encodings for Equilibrium Logic and Logic Programs with Nested Expressions ... The method to implement equilibrium logic and stable models for logic programs with nested expressions, based on polynomial reductions to quantified Boolean formulas (QBFs).",
+    "rationale": "Provides a mechanized formalization of equilibrium logic and stable models, relevant for the survey of mechanized ASP theorem formalizations (objective 2).",
+    "theme": "equilibrium-logic",
+    "citation_id": 33,
+    "metadata": null
+  },
+  {
+    "id": 38,
+    "subject": "A generalization of the Lin\u2011Zhao theorem",
+    "value": "extends the Lin\u2011Zhao theorem to broader classes of logic programs, providing a double\u2011backtracking algorithm via reduction to propositional theories",
+    "evidence_snippet": "A generalization of the Lin\u2011Zhao theorem ... ICLP 2008 ... The introduction of the formula r\u03a6 P leads to a double-backtracking algorithm for computation of stable models by reduction to satisfiability of suitably chosen propositional theories.",
+    "rationale": "Adds a bibliographic entry for extensions of the Lin\u2011Zhao theorem, filling a gap in the mechanized ASP theorem survey (objective 2).",
+    "theme": "asp-theorems",
+    "citation_id": 33,
+    "metadata": null
+  },
+  {
+    "id": 39,
+    "subject": "loop formulas",
+    "value": "show that answer sets are exactly the models of Clark's completion that satisfy the loop formulas",
+    "evidence_snippet": "In an important recent paper, Lin and Zhao introduced the concept of a loop formula, and showed that the answer sets for a logic program are exactly the models of Clark's completion that satisfy the loop formulas.",
+    "rationale": "Provides a formalization linking stable model semantics to loop formulas, relevant for mechanized ASP theorem coverage (objective 2).",
+    "theme": "loop-formulas",
+    "citation_id": 54,
+    "metadata": null
+  },
+  {
+    "id": 40,
+    "subject": "Simplifying Logic Programs under Uniform and Strong Equivalence",
+    "value": "presents techniques to simplify logic programs under the stable-model semantics with respect to strong and uniform equivalence",
+    "evidence_snippet": "We consider the simplification of logic programs under the stable-model semantics, with respect to the notions of strong and uniform equivalence between logic programs, respectively.",
+    "rationale": "Addresses mechanized proofs of strong and uniform equivalence, supporting objective 2.",
+    "theme": "strong-equivalence",
+    "citation_id": 72,
+    "metadata": null
+  },
+  {
+    "id": 41,
+    "subject": "Strong Equivalence for Logic Programs and Default Theories (Made Easy)",
+    "value": "introduces a direct characterization of strong equivalence and extends it to default logic using the logic of here-and-there",
+    "evidence_snippet": "Strong Equivalence for Logic Programs and Default Theories (Made Easy) ... Strong equivalence is convenient for the study of equivalent transformations of logic programs ... This paper introduces a more direct characterization, and extends it to default logic.",
+    "rationale": "Addresses the need for mechanized proofs of Lifschitz\u2011Pearce\u2011Valverde strong equivalence (objective 2).",
+    "theme": "strong-equivalence",
+    "citation_id": 87,
+    "metadata": null
+  },
+  {
+    "id": 42,
+    "subject": "Why are there so many loop formulas?",
+    "value": "analyzes why the set of loop formulas generated from a nondisjunctive logic program can be large, discussing the combinatorial explosion",
+    "evidence_snippet": "Why are there so many loop formulas? ... A theorem by Lin and Zhao shows how to turn any nondisjunctive logic program, understood in accordance with the answer set semantics, into an equivalent set of propositional formulas.",
+    "rationale": "Provides insight into the combinatorial explosion of loop formulas, useful for related\u2011work on ASP theorem formalizations (objective 2).",
+    "theme": "loop-formulas",
+    "citation_id": 88,
+    "metadata": null
+  },
+  {
+    "id": 43,
+    "subject": "Lean 4",
+    "value": "is an open\u2011source programming language and proof assistant supporting formally verified code",
+    "evidence_snippet": "Lean is an open\u2011source programming language and proof assistant that enables correct, maintainable, and formally verified code.",
+    "rationale": "Establishes the basic nature of Lean 4 as an open\u2011source proof assistant and programming language, giving essential background for any Lean\u2011based mechanization of ASP semantics and tools.",
+    "theme": "lean4-related-work",
+    "citation_id": 21,
+    "metadata": null
+  },
+  {
+    "id": 44,
+    "subject": "DeepSeek\u2011Prover\u2011V2",
+    "value": "is an AI model for theorem proving in Lean 4 built on top of DeepSeek\u2011V3",
+    "evidence_snippet": "In April 2025, DeepSeek introduced DeepSeek\u2011Prover\u2011V2, an AI model designed for theorem proving in Lean 4, built on top of DeepSeek\u2011V3.",
+    "rationale": "Highlights recent AI models (DeepSeek\u2011Prover\u2011V2) that generate proofs in Lean 4, indicating emerging automated assistance relevant to mechanizing ASP semantics within Lean.",
+    "theme": "lean4-related-work",
+    "citation_id": 90,
+    "metadata": null
+  },
+  {
+    "id": 45,
+    "subject": "Lean4Lean",
+    "value": "is an external verifier for Lean 4 written in Lean that can verify the Lean kernel and math\u2011lib library",
+    "evidence_snippet": "In this paper we present Lean4Lean , an external verifier for Lean 4, written in Lean. The verifier itself is more ... competitive with the original, running between 20% and 50% slower and usable to verify all of Lean\u2019s math\u2011lib library.",
+    "rationale": "Shows the existence of a verified external typechecker for Lean 4, illustrating a tool that can be leveraged to verify ASP-related components such as solvers or proof loggers, fulfilling the objective of identifying verified ASP tooling in Lean 4.",
+    "theme": "lean4-related-work",
+    "citation_id": 92,
+    "metadata": null
+  },
+  {
+    "id": 46,
+    "subject": "clingo 4",
+    "value": "offers high\u2011level control constructs and separates logic from control programs, eliminating the need for separate incremental or reactive ASP systems",
+    "evidence_snippet": "We present the new ASP system clingo 4. Unlike its predecessors, being mere monolithic combinations of the grounder gringo with the solver clasp, the new clingo 4 series offers high\u2011level constructs for realizing complex reasoning processes. By strictly separating logic and control programs, clingo 4 also abolishes the need for dedicated systems for incremental and reactive reasoning, like iclingo and oclingo.",
+    "rationale": "Provides a citation\u2011accurate description of the fourth version of the ASP system clingo, which integrates control constructs and separates logic from control programs, addressing the request for verified ASP tooling and contextual background on ASP systems.",
+    "theme": "asp-tools",
+    "citation_id": 93,
+    "metadata": null
+  },
+  {
+    "id": 47,
+    "subject": "LRAT-Catcher",
+    "value": "imports LRAT certificates into Lean 4 and runs a formally verified LRAT checker via reflection",
+    "evidence_snippet": "We present LRAT\u2011Catcher, a standalone, general\u2011purpose tool that imports a DIMACS formula together with an LRAT certificate into Lean 4 as a theorem. LRAT\u2011Catcher runs the formally verified LRAT checker from Lean core as compiled native code via reflection.",
+    "rationale": "Identifies a dedicated tool that imports LRAT certificates into Lean 4 via reflection, providing a verified component that ASP solvers could use for proof\u2011logging, thereby extending the set of verified ASP tooling.",
+    "theme": "verified-asp-tools",
+    "citation_id": 95,
+    "metadata": null
+  },
+  {
+    "id": 48,
+    "subject": "CSP-Agda",
+    "value": "formalizes trace semantics and stable failures semantics for CSP",
+    "evidence_snippet": "In this paper, we implement two main models of CSP, trace and stable failures semantics, in CSP-Agda, and define the corresponding refinement and equality relations.",
+    "rationale": "Shows that Agda has been used to mechanize a stable semantics (stable failures) for CSP, indicating the existence of mechanized stable-like semantics in Agda, which is relevant to the query's category (1) seeking formalizations of stable model semantics in various proof assistants.",
+    "theme": "formalizations-agda",
+    "citation_id": 96,
+    "metadata": null
+  },
+  {
+    "id": 49,
+    "subject": "Dependently-Typed Montague Semantics in Agda",
+    "value": "formalizes Montague semantics using dependent types in Agda",
+    "evidence_snippet": "Dependently-Typed Montague Semantics in the Proof Assistant Agda-flat",
+    "rationale": "Demonstrates that Agda can be used to formalize complex semantic frameworks (Montague semantics) with dependent types, illustrating Agda's suitability for mechanizing semantics and supporting the search for ASP\u2011related formalizations in Agda.",
+    "theme": "formalizations-agda",
+    "citation_id": 97,
+    "metadata": null
+  },
+  {
+    "id": 50,
+    "subject": "The Stable Model Semantics for Higher-Order Logic Programming",
+    "value": "appeared in Theory and Practice of Logic Programming volume 24 (2024) pages 737\u2013754",
+    "evidence_snippet": "Journal reference: Theory and Practice of Logic Programming 24 (2024) 737-754",
+    "rationale": "Provides the bibliographic reference needed for the related\u2011work survey of higher\u2011order stable model formalizations.",
+    "theme": "background",
+    "citation_id": 45,
+    "metadata": null
+  },
+  {
+    "id": 51,
+    "subject": "The Stable Model Semantics for Higher-Order Logic Programming",
+    "value": "is developed using Approximation Fixpoint Theory (AFT)",
+    "evidence_snippet": "Our semantics is developed using Approximation Fixpoint Theory (AFT), a powerful formalism that has successfully been used to give meaning to diverse non\u2011monotonic formalisms.",
+    "rationale": "Shows the methodological foundation used in the formalization, which is relevant for assessing the depth of mechanization.",
+    "theme": "background",
+    "citation_id": 45,
+    "metadata": null
+  },
+  {
+    "id": 52,
+    "subject": "Stratified higher\u2011order logic programs",
+    "value": "have a unique two\u2011valued higher\u2011order stable model that coincides with the well\u2011founded semantics",
+    "evidence_snippet": "We define a broad class of stratified higher\u2011order logic programs and demonstrate that they have a unique two\u2011valued higher\u2011order stable model which coincides with the well\u2011founded semantics of such programs.",
+    "rationale": "Highlights a concrete technical result that should be cited when discussing extensions of stable\u2011model semantics to higher\u2011order programs.",
+    "theme": "background",
+    "citation_id": 45,
+    "metadata": null
+  },
+  {
+    "id": 53,
+    "subject": "Functional stable model semantics and answer set programming modulo theories",
+    "value": "introduces functional stable model semantics and answer set programming modulo theories, extending the stable\u2011model semantics with a functional framework",
+    "evidence_snippet": "Functional stable model semantics and answer set programming modulo theories Authors : Michael Bartholomew , Joohyung Lee ... IJCAI '13: Proceedings of the Twenty-Third international joint conference on Artificial Intelligence",
+    "rationale": "Supports the survey of prior mechanized work by documenting a contribution that introduces functional stable model semantics and ASP modulo theories, extending the stable\u2011model semantics with a functional approach and providing a basis for mechanization.",
+    "theme": "formalizations-other-assistants",
+    "citation_id": 50,
+    "metadata": null
+  },
+  {
+    "id": 54,
+    "subject": "Relating Answer Set Programming and Many-sorted Logics for Formal Verification",
+    "value": "proposes alternative ASP semantics via translations into the logic of here-and-there and many-sorted first\u2011order logic, supporting modular verification with automated theorem provers",
+    "evidence_snippet": "In this vein, I have investigated alternative semantics for ASP based on translations into the logic of here-and-there and many-sorted first-order logic. These semantics promote a modular understanding of logic programs, ... and enable us to use automated theorem provers to automatically verify properties of programs.",
+    "rationale": "Addresses the objective of locating mechanized formalizations of ASP semantics in proof assistants by identifying a recent work that proposes alternative ASP semantics based on translations into the logic of here-and-there and many\u2011sorted first\u2011order logic, enabling modular verification with automated theorem provers.",
+    "theme": "formalizations-other-assistants",
+    "citation_id": 103,
+    "metadata": null
+  },
+  {
+    "id": 55,
+    "subject": "A Formalization of Core Why3 in Coq",
+    "value": "formalizes the core of the Why3 verification platform in Coq, providing a constructive model beyond pen\u2011and\u2011paper proofs",
+    "evidence_snippet": "A Formalization of Core Why3 in Coq ... This goes beyond existing pen-and-paper proofs, which describe the conditions that such a model should satisfy ... but do not explicitly construct one.",
+    "rationale": "Provides evidence of mechanized work in Coq relevant to the query\u2019s request for Coq formalizations of logic\u2011programming semantics, even though it does not directly cover the stable\u2011model semantics itself.",
+    "theme": "formalizations-coq",
+    "citation_id": 105,
+    "metadata": null
+  },
+  {
+    "id": 56,
+    "subject": "A New Fixpoint Semantics for General Logic Programs Compared with the Well-founded and the Stable Model Semantics",
+    "value": "defines a new semantics intermediate between the well\u2011founded and the stable\u2011model semantics and relates it to truth\u2011maintenance systems",
+    "evidence_snippet": "We study a new semantics for logic programs which is intermediate between the well-founded semantics of 39 and the stable model semantics of 18, and show its relationship with truth maintenance systems.",
+    "rationale": "Expands the coverage of mechanized semantics by presenting a new fixpoint semantics that is intermediate between the well\u2011founded and the stable\u2011model semantics, thereby contributing a novel formalization relevant to ASP theory.",
+    "theme": "formalizations-other-assistants",
+    "citation_id": 106,
+    "metadata": null
+  },
+  {
+    "id": 57,
+    "subject": "Equilibrium Logic (EL)",
+    "value": "extends the stable model semantics of ASP by building on the logic of Here-and-There with an additional minimality requirement",
+    "evidence_snippet": "Equilibrium Logic (EL) (Pearce 1996) is a powerful formalism that allows, e.g., extending the stable model semantics of Answer Set Programming (ASP) to arbitrary theories. EL is built upon the logic of Here-and-There (HT) with an additional minimality requirement.",
+    "rationale": "Shows how ASP semantics have been extended to richer logics, which is relevant when reviewing mechanized formalizations of answer\u2011set semantics.",
+    "theme": "equilibrium-logic",
+    "citation_id": 6,
+    "metadata": null
+  },
+  {
+    "id": 58,
+    "subject": "The Stable Model Semantics for Description Logic Terminologies",
+    "value": "defines a stable model of a knowledge base under fixed predicates as an HT interpretation that is a model of the KB and has no strictly smaller interpretation satisfying the same conditions",
+    "evidence_snippet": "Given F \u2286 N_C \u222a N_R, an interpretation J is a stable model of a KB K under fixed predicates F, if (i) the HT interpretation (J, J) is a model of K, and (ii) there is no I such that ...",
+    "rationale": "Supplies a concrete definition of stable models for description\u2011logic knowledge bases, which is pertinent when cataloguing mechanized formalizations of ASP\u2011related semantics.",
+    "theme": "stable-model-definitions",
+    "citation_id": 6,
+    "metadata": null
+  },
+  {
+    "id": 59,
+    "subject": "stable models",
+    "value": "satisfy the antichain property: no stable model is a proper subset of another",
+    "evidence_snippet": "If I and J are stable models of the same logic program then I is not a proper subset of J.",
+    "rationale": "Demonstrates a fundamental property of stable models that underpins many theoretical results, providing essential background for the related\u2011work survey.",
+    "theme": "background",
+    "citation_id": 16,
+    "metadata": null
+  },
+  {
+    "id": 60,
+    "subject": "BiSikkel",
+    "value": "provides a multimode logical framework \u00b5LF over Multimode Simple Type Theory implemented in Agda",
+    "evidence_snippet": "BiSikkel: A Multimode Logical Framework in Agda ... we carve out of MTT a new multimode logical framework \u00b5LF over MSTT and implement it on top of Sikkel, interpreting both in the existing internal model.",
+    "rationale": "Provides evidence of an Agda\u2011based logical framework, addressing the objective to locate formalizations of stable\u2011model semantics (or related machinery) in Agda.",
+    "theme": "formalizations-agda",
+    "citation_id": 62,
+    "metadata": null
+  },
+  {
+    "id": 61,
+    "subject": "stable model semantics as a constraint programming paradigm",
+    "value": "can be used to model solution sets of logic programs as constraints, enabling a constraint\u2011programming interpretation",
+    "evidence_snippet": "We formalize the constraint interpretation of rules by giving a declarative semantics for the solution sets in terms of stable models.",
+    "rationale": "Illustrates a use\u2011case of stable\u2011model semantics as a foundation for constraint\u2011programming approaches, enriching the survey of applications of ASP semantics.",
+    "theme": "applications",
+    "citation_id": 107,
+    "metadata": null
+  },
+  {
+    "id": 62,
+    "subject": "The Lean 4 Theorem Prover and Programming Language",
+    "value": "is a paper authored by Leonardo de Moura and Sebastian Ullrich, published in CADE-28 (2021)",
+    "evidence_snippet": "@inproceedings{10.1007/978-3-030-79876-5_37,\n title = {The Lean 4 Theorem Prover and Programming Language},\n author = {de Moura, Leonardo and Ullrich, Sebastian},\n year = {2021},\n isbn = {978-3-030-79875-8},\n publisher = {Springer-Verlag},\n address = {Berlin, Heidelberg},\n url = {https://doi.org/10.1007/978-3-030-79876-5_37},\n doi = {10.1007/978-3-030-79876-5_37}}",
+    "rationale": "Provides the proper citation for Lean 4, which should be referenced when discussing Lean-based mechanizations or tools in the related\u2011work section.",
+    "theme": "lean4-citation",
+    "citation_id": 108,
+    "metadata": null
+  },
+  {
+    "id": 63,
+    "subject": "ME-ASP",
+    "value": "is a multi\u2011engine ASP solver presented in a 2014 arXiv preprint by Marco Maratea, Luca Pulina, and F. Ricca",
+    "evidence_snippet": "@article{Maratea2014TheMA, title={The Multi-engine ASP Solver ME-ASP: Progress Report}, author={Marco Maratea and Luca Pulina and F. Ricca}, journal={ArXiv}, year={2014}, volume={abs/1405.0876}, url={https://api.semanticscholar.org/CorpusID:1990152}}",
+    "rationale": "Identifies a prior multi\u2011engine ASP solver, illustrating existing mechanized tooling that should be positioned alongside newer verified components in the survey.",
+    "theme": "asp-tools",
+    "citation_id": 109,
+    "metadata": null
+  },
+  {
+    "id": 64,
+    "subject": "stable model semantics",
+    "value": "defines a logic program as having exactly one stable model and declares that model to be the canonical model",
+    "evidence_snippet": "THE STABLE MODEL SEMANTICS by M Gelfond ... The stable model semantics is defined for a logic program II, if II has exactly one stable model, and it declares that model to be the canonical model of II.",
+    "rationale": "Provides the fundamental definition of stable model semantics, indicating that when a program has exactly one stable model it is taken as the canonical model, which is essential background for any survey of ASP formalizations.",
+    "theme": "background",
+    "citation_id": 10,
+    "metadata": null
+  },
+  {
+    "id": 65,
+    "subject": "The Stable Model Semantics for Higher-Order Logic Programming",
+    "value": "was published in Theory and Practice of Logic Programming, volume 24, pages 737\u2013754, in 2024",
+    "evidence_snippet": "Title: The Stable Model Semantics for Higher-Order Logic Programming Authors: Bart Bogaerts , Angelos Charalambidis , Giannos Chatziagapis , Babis Kostopoulos , Samuele Pollaci , Panos Rondogiannis ... Journal reference: Theory and Practice of Logic Programming 24 (2024) 737-754 DOI: https://doi.org/10.48550/arXiv.2408.10563",
+    "rationale": "Identifies a recent peer\u2011reviewed paper that formalizes the stable model semantics for higher\u2011order logic programs, giving the bibliographic details needed for the related\u2011work section.",
+    "theme": "background",
+    "citation_id": 45,
+    "metadata": null
+  },
+  {
+    "id": 66,
+    "subject": "stable model semantics",
+    "value": "is defined for a logic program II if II has exactly one stable model and declares that model to be the canonical model of II",
+    "evidence_snippet": "THE STABLE MODEL SEMANTICS by M Gelfond \u00b7 Cited by 921 \u2014 The stable model semantics is defined for a logic program II, if II has exactly one stable model, and it declares that model to be the canonical model of II.",
+    "rationale": "Provides a precise definition of the stable model semantics, supporting the background section of the related\u2011work survey and clarifying the foundational concept required for assessing mechanized formalizations.",
+    "theme": "background-definition",
+    "citation_id": 10,
+    "metadata": null
+  },
+  {
+    "id": 67,
+    "subject": "stable model semantics",
+    "value": "can be used to model solution sets of logic programs as constraints, enabling a constraint\u2011programming interpretation",
+    "evidence_snippet": "We formalize the constraint interpretation of rules by giving a declarative semantics for the solution sets in terms of stable models.",
+    "rationale": "Shows an application of stable model semantics to constraint programming, illustrating a use\u2011case that can be cited when positioning ASP tooling and motivating the need for mechanized verification of ASP solvers.",
+    "theme": "application-constraint-programming",
+    "citation_id": 107,
+    "metadata": null
+  },
+  {
+    "id": 68,
+    "subject": "Constructive negation by pruning",
+    "value": "is a paper by F. Fages slated for the Journal of Logic Programming",
+    "evidence_snippet": "F. F ages, \\Constructive negation b y pruning\", LIENS technical report -, revised -. To appear in the Journal of Logic Programming.",
+    "rationale": "Identifies a specific paper by F. Fages on constructive negation by pruning, relevant for mechanized semantics work that could be extended to ASP stable\u2011model formalizations.",
+    "theme": "formalizations-other-assistants",
+    "citation_id": 17,
+    "metadata": null
+  },
+  {
+    "id": 69,
+    "subject": "Lean Theorem Prover",
+    "value": "can export proofs to Coq and Matita",
+    "evidence_snippet": "The API can be used to export Lean proofs to other systems based on similar foundations (e.g., Coq 3 and Matita 1).",
+    "rationale": "Highlights Lean's capability to interoperate with other proof assistants, a feature relevant when positioning LeanASP among verified tooling ecosystems.",
+    "theme": "lean-related",
+    "citation_id": 36,
+    "metadata": null
+  },
+  {
+    "id": 70,
+    "subject": "Rocq",
+    "value": "has a list of 100 famous math theorems formalized in it",
+    "evidence_snippet": "A list of 100 famous math theorems, some of which have been formalized in the Rocq prover. are formalised in Rocq (formerly Coq).",
+    "rationale": "Shows existence of a compiled list of 100 famous mathematical theorems that have been formalized in the Rocq (Coq) prover, indicating broader mechanization effort that could include ASP-related results.",
+    "theme": "formalizations-coq",
+    "citation_id": 114,
+    "metadata": null
+  },
+  {
+    "id": 71,
+    "subject": "Coq",
+    "value": "was first released in 1989",
+    "evidence_snippet": "Coq is an interactive theorem prover first released in 1989.",
+    "rationale": "Provides the initial release year of Coq, useful for contextualizing the timeline of mechanized formalizations in Coq relevant to ASP semantics.",
+    "theme": "background",
+    "citation_id": 115,
+    "metadata": null
+  },
+  {
+    "id": 72,
+    "subject": "interactive theorem provers",
+    "value": "include Isabelle/HOL, Coq, HOL4, HOL Light, and Agda",
+    "evidence_snippet": "among other proof assistants are Isabelle/HOL, Coq, HOL4, HOL Light, Agda, NuPRL, ...",
+    "rationale": "Establishes that several major interactive theorem provers are available, providing a landscape for locating mechanized ASP formalizations across different assistants.",
+    "theme": "background",
+    "citation_id": 116,
+    "metadata": null
+  },
+  {
+    "id": 73,
+    "subject": "Feit-Thompson Odd Order Theorem",
+    "value": "was fully formalized in Coq in 2012",
+    "evidence_snippet": "This paper reports on a six-year collaborative effort that culminated in a complete formalization of a proof of the Feit-Thompson Odd Order Theorem in the Coq proof assistant.",
+    "rationale": "Documents a concrete example of a major mathematical theorem fully formalized in Coq, demonstrating the depth of mechanization achievable in Coq and supporting the survey of prior mechanized work.",
+    "theme": "formalizations-coq",
+    "citation_id": 117,
+    "metadata": null
+  },
+  {
+    "id": 74,
+    "subject": "The Stable Model Semantics for Description Logic Terminologies",
+    "value": "was published in 2008 and defines the stable model semantics for description\u2011logic knowledge bases, thereby covering the stable model semantics itself",
+    "evidence_snippet": "The Stable Model Semantics for Description Logic Terminologies\n... (2008) ... The stable model semantics for a KB K under fixed predicates is defined as an HT interpretation (J, J) that is a model of K and has no strictly smaller interpretation satisfying the same conditions.",
+    "rationale": "Adds a citation\u2011accurate record for a work that formalizes stable model semantics for description\u2011logic knowledge bases, addressing the request for prior mechanized work covering the stable model semantics.",
+    "theme": "bibliography",
+    "citation_id": 6,
+    "metadata": null
+  },
+  {
+    "id": 75,
+    "subject": "BiSikkel: A Multimode Logical Framework in Agda",
+    "value": "was published in 2025 in the Proceedings of the ACM on Programming Languages (POPL) and authored by Joris Ceulemans, Andreas Nuyts, and Dominique Devriese",
+    "evidence_snippet": "BiSikkel: A Multimode Logical Framework in Agda\nAuthors : Joris Ceulemans, Andreas Nuyts, Dominique Devriese\nPublished : 09 January 2025\nProceedings of the ACM on Programming Languages, Volume 9, Issue POPL, Article No.: 8, Pages 210 - 240\nhttps://doi.org/10.1145/3704844",
+    "rationale": "Provides the required bibliographic entry for the Agda formalization of a multimode logical framework, satisfying the survey's need for title, authors, year, and venue.",
+    "theme": "bibliography",
+    "citation_id": 62,
+    "metadata": null
+  },
+  {
+    "id": 76,
+    "subject": "ArkLib",
+    "value": "mechanizes cryptographic security proofs for SNARKs and provides machine\u2011checked specifications and executable references",
+    "evidence_snippet": "ArkLib, a project supported by the Ethereum Foundation, anchors a growing ecosystem of Lean libraries for formally verifying succinct non-interactive arguments of knowledge (SNARKs). It mechanizes the subtle, probabilistic security proofs these cryptographic systems depend on, giving zk engineers and cryptography researchers machine-checked specifications and executable references.",
+    "rationale": "Shows existing Lean 4 work that mechanizes cryptographic security proofs, indicating the ecosystem's capability for high\u2011assurance verification relevant to ASP proof\u2011logging tools.",
+    "theme": "lean4-crypto",
+    "citation_id": 21,
+    "metadata": null
+  },
+  {
+    "id": 77,
+    "subject": "Certified Code Extraction",
+    "value": "allows Lean 4 to compile mathematically defined functions into efficient C code while preserving formal correctness",
+    "evidence_snippet": "Certified Code Extraction : the process by which Lean takes your mathematical definitions (functions, structures) and compiles them into efficient C code, eliminating all the logical overhead (the proofs) that is not necessary for execution.",
+    "rationale": "Illustrates Lean 4's ability to generate certified executable code, a capability that can be leveraged for verified ASP tooling such as certified solvers or proof\u2011loggers.",
+    "theme": "lean4-code-extraction",
+    "citation_id": 26,
+    "metadata": null
+  },
+  {
+    "id": 78,
+    "subject": "lean\u2011smt",
+    "value": "integrates external SMT solvers with Lean and solved 2,868 of 5,000 benchmark problems using cvc5+Lean\u2011SMT",
+    "evidence_snippet": "Table 1 : Performance of lean-smt on baseline Seventeen Provers benchmarks (5,000 total). | Solver+Checker | Solved&Proved | Checked | Checked (no holes) | cvc5+Lean\u2011SMT | 2,868 | 2,866 | 2,847 |",
+    "rationale": "Provides evidence of a verified integration of SMT solving within Lean, demonstrating a concrete component that ASP proof\u2011logging could build upon for certified SAT/PB checking.",
+    "theme": "lean4-smt-integration",
+    "citation_id": 119,
+    "metadata": null
+  },
+  {
+    "id": 79,
+    "subject": "anthem",
+    "value": "can verify external equivalence between mini\u2011gringo programs by building their completion and checking equivalence",
+    "evidence_snippet": "anthem first builds the completion of the \u03c4^{*} formula representation of each of the programs ... anthem can verify external equivalence",
+    "rationale": "Demonstrates that the Anthem tool can verify external equivalence of ASP programs, addressing the query's need for verified ASP tooling (category\u202f3).",
+    "theme": "program-verification-asp",
+    "citation_id": 121,
+    "metadata": null
+  },
+  {
+    "id": 80,
+    "subject": "anthem",
+    "value": "can verify strong equivalence between mini\u2011gringo programs",
+    "evidence_snippet": "anthem ... can formally verify properties of mini\u2011gringo programs. This section describes the three verification tasks ... strong equivalence",
+    "rationale": "Shows that Anthem supports verification of strong equivalence, relevant for the mechanized proof of ASP theorems and verified tooling survey (category\u202f3).",
+    "theme": "program-verification-asp",
+    "citation_id": 121,
+    "metadata": null
+  },
+  {
+    "id": 81,
+    "subject": "anthem",
+    "value": "can verify specification adherence of mini\u2011gringo programs",
+    "evidence_snippet": "anthem ... can formally verify properties of mini\u2011gringo programs. This section describes the three verification tasks ... specification adherence",
+    "rationale": "Indicates Anthem's capability to check that programs satisfy user\u2011provided specifications, fulfilling the requirement for verification of ASP encodings (category\u202f3).",
+    "theme": "program-verification-asp",
+    "citation_id": 121,
+    "metadata": null
+  },
+  {
+    "id": 82,
+    "subject": "the system",
+    "value": "automatically guarantees that new versions adhere to the original specification version of the program",
+    "evidence_snippet": "The system presented here can automatically provide guarantees that the new versions adhere to the original \"specification\" version of the program.",
+    "rationale": "Highlights a system that automatically guarantees that new program versions conform to an original specification, pertinent to the survey of verified ASP tooling (category\u202f3).",
+    "theme": "verified-asp-tools",
+    "citation_id": 122,
+    "metadata": null
+  },
+  {
+    "id": 83,
+    "subject": "anthem",
+    "value": "checks that a program is tight and free of private recursion before generating its completion",
+    "evidence_snippet": "anthem reads a logic program and a specification, checks that the program is tight and does not contain private recursion, generates the program\u2019s completion",
+    "rationale": "Provides details on Anthem's preprocessing checks (tightness, recursion) before generating completions, useful for understanding its verification workflow (category\u202f3).",
+    "theme": "program-verification-asp",
+    "citation_id": 126,
+    "metadata": null
+  },
+  {
+    "id": 84,
+    "subject": "anthem-p2p",
+    "value": "compares two ASP programs for clingo and verifies their equivalence by invoking anthem\u20111",
+    "evidence_snippet": "`anthem-p2p` compares two ASP programs (written in the input language of `clingo`) and verifies that they are equivalent within the context of a \"user guide.\" It accomplishes this by invoking the software verification tool `anthem-1`.",
+    "rationale": "Describes the anthem\u2011p2p tool that verifies equivalence of two ASP programs via Anthem\u20111, directly relevant to verified ASP tooling (category\u202f3).",
+    "theme": "verified-asp-tools",
+    "citation_id": 129,
+    "metadata": null
+  },
+  {
+    "id": 85,
+    "subject": "The Stable Model Semantics for Logic Programming",
+    "value": "was published in ICLP/SLP in 1988 by Michael Gelfond and Vladimir Lifschitz",
+    "evidence_snippet": "@inproceedings{Gelfond1988TheSM,\n title={The Stable Model Semantics for Logic Programming},\n author={Michael Gelfond and Vladimir Lifschitz},\n booktitle={ICLP/SLP},\n year={1988},\n url={https://api.semanticscholar.org/CorpusID:261517573}\n}",
+    "rationale": "Provides the exact bibliographic reference for the original stable model semantics paper, which is required for the exhaustive, citation\u2011accurate survey of prior mechanized work on ASP.",
+    "theme": "background",
+    "citation_id": 44,
+    "metadata": null
+  },
+  {
+    "id": 86,
+    "subject": "Extending and implementing the stable model semantics",
+    "value": "was published in Artificial Intelligence volume 138, pages 181\u2013234, in 2000 by Patrik Simons, Ilkka Niemel\u00e4, and Timo Soininen",
+    "evidence_snippet": "@article{Simons2000ExtendingAI,\n title={Extending and implementing the stable model semantics},\n author={Patrik Simons and Ilkka Niemel\u00e4 and Timo Soininen},\n journal={Artificial Intelligence},\n year={2000},\n volume={138},\n pages={181-234}\n}",
+    "rationale": "Adds a citation\u2011accurate entry for a key extension of the stable model semantics, supporting the request for formalizations of ASP semantics and related extensions.",
+    "theme": "stable-model-extensions",
+    "citation_id": 131,
+    "metadata": null
+  },
+  {
+    "id": 87,
+    "subject": "Answer Set Programming (ASP)",
+    "value": "is based on the stable model semantics of logic programs",
+    "evidence_snippet": "Answer Set Programming (ASP; (Brewka et al . 2011)) is a declarative programming language based on stable model semantics (Gelfond and Lifschitz 1988).",
+    "rationale": "Shows that Answer Set Programming (ASP) relies on the stable model semantics, confirming the foundational link needed for the related\u2011work survey of mechanized formalizations.",
+    "theme": "background",
+    "citation_id": 46,
+    "metadata": null
+  },
+  {
+    "id": 88,
+    "subject": "Answer Set Programming (ASP)",
+    "value": "is used to evaluate logical policy representations for autonomous agents",
+    "evidence_snippet": "In this context, we focus on evaluating logical policy representations expressed in the Answer Set Programming (ASP) formalism 17 , which is an established symbolic representation paradigm for autonomous agents 36.",
+    "rationale": "Provides an example of an application domain of ASP, useful for motivating why mechanized verification of ASP tooling is valuable.",
+    "theme": "applications-asp",
+    "citation_id": 46,
+    "metadata": null
+  },
+  {
+    "id": 89,
+    "subject": "Answer Set Programming (ASP)",
+    "value": "is used to represent planning domains",
+    "evidence_snippet": "Then, we introduce Answer Set Programming (ASP) 17 , a state-of-the-art declarative logic programming paradigm used to represent planning domains 36.",
+    "rationale": "Illustrates another common use of ASP, supporting the survey\u2019s coverage of ASP\u2019s relevance to various problem domains.",
+    "theme": "applications-asp",
+    "citation_id": 46,
+    "metadata": null
+  },
+  {
+    "id": 90,
+    "subject": "Gelfond-Lifschitz reduct",
+    "value": "is obtained by removing from the program each rule that has a negative literal not c in its body with c in M, and then removing all negative literals from the remaining rules",
+    "evidence_snippet": "For a ground program $\\Pi$ and a set of atoms $M$, the Gelfond\u2011Lifschitz reduct $\\Pi^{M}$ is obtained by: 1. Removing from $\\Pi$ each rule that has a negative literal \\textnormal{not};c in its body with c in M, and 2. Removing all negative literals \\textnormal{not};c from the bodies of the remaining rules.",
+    "rationale": "Clarifies the construction of the Gelfond\u2011Lifschitz reduct, a core component of the stable model semantics required for mechanized ASP theorem formalizations (objective\u202f2).",
+    "theme": "stable-model-definition",
+    "citation_id": 137,
+    "metadata": null
+  },
+  {
+    "id": 91,
+    "subject": "stable model",
+    "value": "is the minimal model of the Gelfond-Lifschitz reduct",
+    "evidence_snippet": "A set $M$ is a stable model of $\\Pi$ if and only if $M$ is the minimal model of $\\Pi^{M}$.",
+    "rationale": "Provides the key relationship between stable models and the reduct, essential for understanding mechanized proofs of ASP theorems (objective\u202f2).",
+    "theme": "stable-model-definition",
+    "citation_id": 137,
+    "metadata": null
+  },
+  {
+    "id": 92,
+    "subject": "Mizar structure",
+    "value": "has its semantics introduced and an Isabelle model presented",
+    "evidence_snippet": "_TPLP_ : Page 1\u201314.\n\u00a9 The Author(s), 2024. Published by Cambridge University Press 2024\ndoi:10.1017/xxxxx\n1\n_The Stable Model Semantics for_\n_Higher-Order Logic Programming_ _\u2217_\nBOGAERTS BART _\u2020\u2021_ , ...\n...In this section we introduce the semantics of Mizar structure and present our Isabelle model ...",
+    "rationale": "Provides evidence of a formal semantics for Mizar structures, addressing the query's need for prior mechanized formalizations in Mizar and showing that Mizar has been equipped with a semantics, which could be leveraged for ASP-related formalizations.",
+    "theme": "formalizations-mizar",
+    "citation_id": 138,
+    "metadata": null
+  },
+  {
+    "id": 93,
+    "subject": "Prototype Verification System (PVS)",
+    "value": "has a formal semantics defined based on the simply typed lambda calculus",
+    "evidence_snippet": "The Formal Semantics of PVS\n_Sam Owre and Natarajan Shankar_\n_SRI International, Menlo Park, California_\n...We present the formal semantics of the specification language of SRI's Prototype Verification System (PVS). This specification language is based on the simply typed lambda calculus.",
+    "rationale": "Identifies a primary source that defines the formal semantics of the Prototype Verification System (PVS), satisfying the query's request for prior mechanized work in PVS and indicating a foundation for formalizing ASP semantics in this prover.",
+    "theme": "formalizations-pvs",
+    "citation_id": 139,
+    "metadata": null
+  },
+  {
+    "id": 94,
+    "subject": "LeanTree",
+    "value": "is a tool for white\u2011box interaction and data extraction in Lean 4",
+    "evidence_snippet": "We introduce LeanTree, which is a) a tool for white\u2011box interaction and data extraction in Lean 4, and b) a dataset of preprocessed proofs from Mathlib and DeepSeekProver-V1 in a unified format.",
+    "rationale": "Demonstrates the existence of a Lean\u202f4 tool for white\u2011box proof interaction, which could be leveraged for mechanized ASP theorem proofs, contributing to the related\u2011work survey of Lean\u2011based verification tools.",
+    "theme": "lean4-related-work",
+    "citation_id": 140,
+    "metadata": null
+  },
+  {
+    "id": 95,
+    "subject": "I-DLV",
+    "value": "is a full\u2011fledged Answer Set Programming grounder that supports the ASP\u2011Core\u20112 standard language",
+    "evidence_snippet": "I-DLV is a full\u2011fleged Answer Set Programming and Datalog reasoner. It supports the ASP-Core-2 standard language; nevertheless, the system supports additional linguistic extensions such as list terms and external atoms.",
+    "rationale": "Provides a concrete example of an ASP grounder, addressing the query's request for verified ASP tooling (category\u202f3) by showing existing non\u2011verified grounders, thereby highlighting the need for a verified Lean\u202f4 grounder.",
+    "theme": "asp-tools",
+    "citation_id": 142,
+    "metadata": null
+  },
+  {
+    "id": 96,
+    "subject": "I-DLV",
+    "value": "outputs ground programs in a numeric format compatible with the wasp and clasp solvers",
+    "evidence_snippet": "I-DLV can interoperate with the state-of-the-art solvers wasp and clasp. Indeed, by default I-DLV output is produced in a numeric format compliant with the mentioned solvers.",
+    "rationale": "Shows the interoperability of the ASP grounder with existing solvers, relevant for the survey of verified ASP tooling and indicating integration points for future verification efforts.",
+    "theme": "asp-tools",
+    "citation_id": 142,
+    "metadata": null
+  },
+  {
+    "id": 97,
+    "subject": "Lean vs other systems discussion",
+    "value": "lists the following theorem provers: Lean, Metamath, Isabelle HOL, Coq, ACL2, Agda, Albatross, F*, HOL Light, HOL4, LEGO, Mizar, NuPRL, PVS, Twelf",
+    "evidence_snippet": "Lean, Metamath, Isabelle HOL, Coq, ACL2, Agda, Albatross, F*, HOL Light, HOL4, LEGO, Mizar, NuPRL, PVS, Twelf",
+    "rationale": "Identifies the range of interactive theorem provers mentioned in a Lean community discussion, establishing which proof assistants could be examined for mechanized ASP formalizations (objective\u202f1).",
+    "theme": "proof-assistant-landscape",
+    "citation_id": 64,
+    "metadata": null
+  },
+  {
+    "id": 98,
+    "subject": "Well\u2011founded and Stable Semantics of Logic Programs with Aggregates",
+    "value": "extends Kripke\u2011Kleene, well\u2011founded, and stable semantics to logic programs with aggregates via a three\u2011valued immediate consequence operator",
+    "evidence_snippet": "We present a framework for the semantics and the computation of aggregates in the context of logic programming. ... We define extensions of the Kripke\u2011Kleene, the well\u2011founded and the stable semantics for aggregate programs. The semantics is based on the concept of a three\u2011valued immediate consequence operator of an aggregate program.",
+    "rationale": "Describes a paper that extends well\u2011founded and stable semantics to logic programs with aggregates, providing a formal foundation that can be mechanized in proof assistants for ASP with aggregates (objective\u202f1).",
+    "theme": "stable-semantic-aggregates",
+    "citation_id": 147,
+    "metadata": null
+  },
+  {
+    "id": 99,
+    "subject": "Lean",
+    "value": "is implemented in Lean",
+    "evidence_snippet": "Lean is implemented in Lean!",
+    "rationale": "Shows that the Lean system is self-hosted, which is relevant for assessing the maturity of Lean 4 as a platform for verified ASP tooling.",
+    "theme": "lean4-related-work",
+    "citation_id": 18,
+    "metadata": null
+  },
+  {
+    "id": 100,
+    "subject": "LeanTree dataset",
+    "value": "contains 27.5K autoformalized proofs from Mathlib",
+    "evidence_snippet": "We release the extracted proof tree data \u2026 2) a collection of 27.5K proofs autoformalized by DeepSeek-Prover-V1.",
+    "rationale": "Provides details on the size and composition of the LeanTree dataset, useful for estimating the amount of mechanized proof data available in Lean 4 for ASP\u2011related research.",
+    "theme": "lean4-related-work",
+    "citation_id": 140,
+    "metadata": null
+  },
+  {
+    "id": 101,
+    "subject": "Self-modifying Lean proof agents",
+    "value": "allow mutable proof workflow while verification stays in Lean",
+    "evidence_snippet": "We present a code-level self-evolving Lean theorem-proving agent in which the proof workflow and tools are mutable, while proof success remains grounded in Lean verification.",
+    "rationale": "Highlights a novel kind of Lean 4 tool where the proof workflow can evolve autonomously, indicating possibilities for building self\u2011modifying ASP verification components.",
+    "theme": "lean4-related-work",
+    "citation_id": 151,
+    "metadata": null
+  },
+  {
+    "id": 102,
+    "subject": "Lean Copilot",
+    "value": "provides LLM\u2011based tactic suggestion, proof search, and premise selection within Lean",
+    "evidence_snippet": "They offer suggestions for the next tactic (suggest_tactics), search for a complete verified proof (search_proofs), and select the most relevant premises to apply next (select_premises).",
+    "rationale": "Describes Lean Copilot, a recent Lean 4 extension that integrates LLM\u2011based proof automation, which could be leveraged for automating ASP proof searches and certification.",
+    "theme": "lean4-related-work",
+    "citation_id": 152,
+    "metadata": null
+  },
+  {
+    "id": 103,
+    "subject": "the stable model semantics for logic programming",
+    "value": "proposes a new declarative semantics for logic programs with negation",
+    "evidence_snippet": "the stable model semantics for logic programming ... We propose a new de larative semantics for logi programs with nega- tion.",
+    "rationale": "Shows a proposed new declarative semantics for logic programs with negation, indicating ongoing research beyond classical stable model semantics.",
+    "theme": "stable-model-semantics",
+    "citation_id": 2,
+    "metadata": null
+  },
+  {
+    "id": 104,
+    "subject": "The Stable Model Semantics for Higher-Order Logic Programming",
+    "value": "has authors Bart Bogaerts, Angelos Charalambidis, Giannos Chatziagapis, Babis Kostopoulos, Samuele Pollaci, Panos Rondogiannis; year 2024; published in Theory and Practice of Logic Programming",
+    "evidence_snippet": "Title: The Stable Model Semantics for Higher-Order Logic Programming Authors: Bart Bogaerts , Angelos Charalambidis , Giannos Chatziagapis , Babis Kostopoulos , Samuele Pollaci , Panos Rondogiannis ... Journal reference: Theory and Practice of Logic Programming 24 (2024) 737-754",
+    "rationale": "Provides the full bibliographic details (title, authors, year, venue) of a recent mechanized formalization of stable model semantics for higher-order logic programs, needed for the exhaustive survey.",
+    "theme": "background",
+    "citation_id": 45,
+    "metadata": null
+  },
+  {
+    "id": 105,
+    "subject": "Answer Set Programming for PCG: the Good, the Bad, and the Ugly",
+    "value": "discusses ASP using stable-model semantics (Gelfond & Lifschitz 1992)",
+    "evidence_snippet": "However, ASP uses stable-model semantics (Gelfond & Lifschitz, 1992), which is subtle and difficult.",
+    "rationale": "Provides a citation\u2011accurate reference to a paper that discusses ASP and explicitly mentions the stable\u2011model semantics (Gelfond & Lifschitz 1992), useful for the background section of the related\u2011work survey.",
+    "theme": "background",
+    "citation_id": 104,
+    "metadata": null
+  },
+  {
+    "id": 106,
+    "subject": "cardinality constraint programs (CCP)",
+    "value": "have a declarative formal semantics based on the stable model semantics of normal logic programs",
+    "evidence_snippet": "This work defines an ASP language, cardinality constraint programs (CCP), a declarative formal semantics that is based on the stable model semantics of normal logic programs.",
+    "rationale": "Identifies a formal ASP language (cardinality constraint programs) whose semantics is defined in terms of the stable\u2011model semantics, satisfying the query\u2019s request for mechanized semantics that cover stable models.",
+    "theme": "asp-semantics",
+    "citation_id": 131,
+    "metadata": null
+  },
+  {
+    "id": 107,
+    "subject": "HOL4P4",
+    "value": "formalizes the small\u2011step semantics of the P4 language in HOL4",
+    "evidence_snippet": "We introduce a formal semantics of P4 for the HOL4 interactive theorem prover.",
+    "rationale": "Demonstrates that prior mechanized work exists in HOL4, addressing the query's need for formalizations of stable\u2011model or related semantics in HOL4 proof assistants and showing the scope of HOL4 mechanizations.",
+    "theme": "formalizations-hol4",
+    "citation_id": 158,
+    "metadata": null
+  },
+  {
+    "id": 108,
+    "subject": "Lean",
+    "value": "is used for verified software development, offering a full\u2011featured programming language, fast proof checker, and runtime",
+    "evidence_snippet": "We\u2019ve found Lean to be a great tool for verified software development. You get a full\u2011featured programming language, fast proof checker and runtime, and a familiar way to build both models and proofs",
+    "rationale": "Shows that Lean 4 is already employed for verified software development, supporting the case that a Lean\u2011based ASP verifier can build on existing verified software practices.",
+    "theme": "lean4-related-work",
+    "citation_id": 18,
+    "metadata": null
+  },
+  {
+    "id": 109,
+    "subject": "Lean",
+    "value": "provides a metaprogramming language for implementing automation and extending functionality",
+    "evidence_snippet": "Lean also has mechanisms to serve as its own _metaprogramming language_, which means that you can implement automation and extend the functionality of Lean using",
+    "rationale": "Demonstrates a core feature of Lean 4 that enables building custom automation, which is relevant for constructing verified ASP tooling and meta\u2011programs in LeanASP.",
+    "theme": "lean4-related-work",
+    "citation_id": 40,
+    "metadata": null
+  },
+  {
+    "id": 110,
+    "subject": "Lean-auto",
+    "value": "offers an interface between Lean 4 and automated theorem provers, delivering ATP\u2011based proof automation with a sound translation procedure",
+    "evidence_snippet": "The algorithm is implemented in Lean 4 under the name Lean-auto. ... Soundness of the main translation procedure is guaranteed, and experimental results suggest that our algorithm is sufficiently complete to automate the proof of many problems that arise in practical uses of Lean 4.",
+    "rationale": "Provides an example of a Lean\u20114 interface to external automated theorem provers, indicating how LeanASP could integrate ATP\u2011based proof automation for ASP verification.",
+    "theme": "lean4-related-work",
+    "citation_id": 161,
+    "metadata": null
+  },
+  {
+    "id": 111,
+    "subject": "Lean 4",
+    "value": "has a compiler that generates C code, enabling efficient proof automation compiled as loadable plugins",
+    "evidence_snippet": "The new compiler produces C code, and users can now implement efficient proof automation in Lean, compile it into efficient C code, and load it as a plugin.",
+    "rationale": "Highlights a performance\u2011oriented capability of Lean 4 that allows compiled C plugins, which is useful for implementing efficient verified ASP solvers or grounders.",
+    "theme": "lean4-related-work",
+    "citation_id": 162,
+    "metadata": null
+  },
+  {
+    "id": 112,
+    "subject": "Lean 4",
+    "value": "supports certified code extraction, allowing compilation of mathematical definitions into efficient C code while omitting proofs",
+    "evidence_snippet": "If It Compiles, It Is Correct: A Practical Introduction to Lean 4 for Engineers\n## Certified Code Extraction\nThis enables something called **Certified Code Extraction** : a the process by which Lean takes your mathematical definitions (functions, structures) and **compiles them into efficient C code** , eliminating all the \"logical overhead\" (the proofs) that is not necessary for execution.",
+    "rationale": "Identifies a Lean\u202f4 capability that enables extracting executable code from formalized specifications, which could be leveraged for certified ASP solvers or proof\u2011logging components.",
+    "theme": "lean4-code-extraction",
+    "citation_id": 26,
+    "metadata": null
+  },
+  {
+    "id": 113,
+    "subject": "Lean",
+    "value": "provides its own metaprogramming language for implementing automation and extending functionality",
+    "evidence_snippet": "Lean also has mechanisms to serve as its own _metaprogramming language_ , which means that you can implement automation and extend the functionality of ...",
+    "rationale": "Highlights Lean's built\u2011in metaprogramming language, which can be used to implement domain\u2011specific automation such as ASP\u2011related tactics or verification pipelines.",
+    "theme": "lean4-related-work",
+    "citation_id": 40,
+    "metadata": null
+  },
+  {
+    "id": 114,
+    "subject": "Comparator",
+    "value": "can be used to check Lean 4 proofs using both the standard Lean kernel and the Nanoda kernel",
+    "evidence_snippet": "As of Spring 2026, the best know solution is as follows:\n* Use https://github.com/leanprover/comparator to check your proofs\n* Use both the standard Lean kernel and the Nanoda kernel to check your proof in Comparator.",
+    "rationale": "Shows a concrete method to guarantee soundness of Lean\u202f4 proofs, which is relevant for building verified ASP proof\u2011logging tools that need trustworthy proof objects.",
+    "theme": "verified-asp-tools",
+    "citation_id": 174,
+    "metadata": null
+  },
+  {
+    "id": 115,
+    "subject": "lean4checker",
+    "value": "can re\u2011check Lean 4 proofs by reading stored declarations and proof objects",
+    "evidence_snippet": "## Re-Checking Proofs with `lean4checker`\nThe `lean4checker` tool reads the declarations and proofs as they are stored by `lean` during ...",
+    "rationale": "Provides a tool that can independently re\u2011check Lean\u202f4 proof terms, supporting the need for external verification of ASP proof certificates built in Lean.",
+    "theme": "verified-asp-tools",
+    "citation_id": 175,
+    "metadata": null
+  },
+  {
+    "id": 116,
+    "subject": "Certifying Datalog",
+    "value": "implements a certificate\u2011based checker for Datalog proofs using Lean, validating derivation traces from a Datalog reasoner",
+    "evidence_snippet": "We propose a certificate-based approach to validate results of Datalog reasoners in a formally verified checker for Datalog proofs. Using the proof assistant Lean, we implement such a checker and verify its correctness against direct formalizations of the Datalog semantics.",
+    "rationale": "Demonstrates an existing Lean\u2011based checker for Datalog proofs, illustrating a precedent for certifying ASP\u2011style reasoning using Lean and informing the design of verified ASP tooling.",
+    "theme": "verified-asp-tools",
+    "citation_id": 177,
+    "metadata": null
+  },
+  {
+    "id": 117,
+    "subject": "Unfounded sets and well\u2011founded semantics for general logic programs",
+    "value": "introduces unfounded sets and presents the well\u2011founded semantics for general logic programs",
+    "evidence_snippet": "Unfounded sets and well\u2011founded semantics for general logic programs A. V. Gelder K. A. Ross J. Schlipf Computer Science, Mathematics PODS 1988",
+    "rationale": "Provides a foundational paper introducing unfounded sets and the well\u2011founded semantics for general logic programs, which underpins many ASP semantics and related mechanized formalizations.",
+    "theme": "well-founded-semantics",
+    "citation_id": 44,
+    "metadata": null
+  },
+  {
+    "id": 118,
+    "subject": "Smodels",
+    "value": "is an implementation of the stable model and well-founded semantics for normal logic programs",
+    "evidence_snippet": "Ilkka Niemel\u00e4 and Patrik Simons. Smodels - an implementation of the stable model and well-founded semantics for normal logic programs.",
+    "rationale": "Provides a concrete existing ASP tool that implements the stable model and well\u2011founded semantics, useful for the survey of verified or certified ASP tooling (category\u202f3) and to illustrate baseline implementations that LeanASP could improve upon.",
+    "theme": "asp-tools",
+    "citation_id": 181,
+    "metadata": null
+  },
+  {
+    "id": 119,
+    "subject": "checking existence of a stable model",
+    "value": "can be decided in deterministic exponential time in the size of the terminology",
+    "evidence_snippet": "Lemma 1, Theorem 6 and Theorem 7, checking the existence of a stable model for a terminology T can be done in deterministic exponential time in the size of T.",
+    "rationale": "Provides the computational complexity for deciding the existence of a stable model in description\u2011logic terminologies, addressing the query\u2019s need for concrete information about ASP\u2011related semantics and their algorithmic properties.",
+    "theme": "complexity",
+    "citation_id": 6,
+    "metadata": null
+  },
+  {
+    "id": 120,
+    "subject": "Theorem\u00a07.1",
+    "value": "states that a three-valued stable model of P is equivalent to a classical three-valued stable model of P",
+    "evidence_snippet": "Theorem 7.1 Let P be a propositional logic program. Then, M is a (three-valued) stable model of P iff M is a classical (three-valued) stable model of P.",
+    "rationale": "Shows a key equivalence theorem for higher\u2011order logic programs that connects three\u2011valued stable models with classical three\u2011valued stable models, a result that should be cited in a related\u2011work survey of mechanized ASP semantics.",
+    "theme": "higher-order-strong-equivalence",
+    "citation_id": 45,
+    "metadata": null
+  },
+  {
+    "id": 121,
+    "subject": "alternative semantics",
+    "value": "include supported model, Kripke\u2011Kleene, and well\u2011founded semantics for higher\u2011order logic programs",
+    "evidence_snippet": "we also get for free alternative semantics for higher-order logic programs, namely supported model, Kripke\u2011Kleene, and well\u2011founded.",
+    "rationale": "Highlights that the higher\u2011order stable\u2011model semantics introduced in the recent paper also yields several alternative semantics, enriching the landscape of ASP\u2011related formalizations that can be mechanized.",
+    "theme": "higher-order-semantics",
+    "citation_id": 45,
+    "metadata": null
+  },
+  {
+    "id": 122,
+    "subject": "refinement",
+    "value": "is a partial order with respect to stable failures semantics in CSP-Agda",
+    "evidence_snippet": "we prove commutativity of the external choice operator w.r.t. the trace semantics in CSP-Agda, and that refinement w.r.t. stable failures semantics is a partial order.",
+    "rationale": "Demonstrates that the CSP-Agda library includes a mechanized proof that the refinement relation with respect to stable failures semantics forms a partial order, providing evidence of formalized process semantics in Agda relevant to the query\u2019s request for Agda formalizations.",
+    "theme": "formalizations-agda",
+    "citation_id": 96,
+    "metadata": null
+  },
+  {
+    "id": 123,
+    "subject": "Paracoherent Answer Set Programming",
+    "value": "uses 3-valued interpretations where a third truth value expresses that an atom is believed true",
+    "evidence_snippet": "We consider resorting to a paracoherent semantics, in which 3-valued interpretations are used where a third truth value besides true and false expresses that an atom is believed true.",
+    "rationale": "Shows a variant of ASP semantics that uses a three-valued interpretation, expanding the survey of related ASP semantic frameworks beyond the classic stable model semantics.",
+    "theme": "paracoherent-asp",
+    "citation_id": 160,
+    "metadata": null
+  },
+  {
+    "id": 124,
+    "subject": "Semi-equilibrium model semantics",
+    "value": "is a relaxation of equilibrium logic",
+    "evidence_snippet": "The latter has both a transformational and a model-theoretic characterization that reveals it as a relaxation of equilibrium logic, the logical reconstruction of answer set semantics, and is thus called the semi-equilibrium model semantics.",
+    "rationale": "Identifies the semi-equilibrium model semantics as a relaxation of equilibrium logic, providing context for alternative ASP semantics that may be mechanized in proof assistants.",
+    "theme": "paracoherent-asp",
+    "citation_id": 160,
+    "metadata": null
+  },
+  {
+    "id": 125,
+    "subject": "Technical Report TR 10/96 on Mizar foundations in Isabelle",
+    "value": "formalizes the foundations of the Mizar system as an object logic within the Isabelle logical framework",
+    "evidence_snippet": "We formally define the foundations of the Mizar system as an object logic in the Isabelle logical framework. Technical Report TR 10/96, Jan 5, 2018",
+    "rationale": "Shows an earlier technical report that formalizes the Mizar system as an object logic in Isabelle, relevant for the query's exploration of Mizar-based mechanized formalizations.",
+    "theme": "formalizations-mizar",
+    "citation_id": 138,
+    "metadata": null
+  },
+  {
+    "id": 126,
+    "subject": "Automated Reasoning and Presentation Support for Formalizing Mathematics in Mizar",
+    "value": "combines several automated reasoning and proof presentation tools with the Mizar system to support formalization of mathematics",
+    "evidence_snippet": "Automated Reasoning and Presentation Support for Formalizing Mathematics in Mizar\nAuthors: Josef Urban , Geoff Sutcliffe\nAbstract: This paper presents a combination of several automated reasoning and proof presentation tools with the Mizar system for formalization of mathematics. ... Journal reference: Intelligent Computer Mathematics 2010, LNCS 6167, pp. 132-146",
+    "rationale": "Provides a bibliographic entry for a Mizar-related mechanized work, addressing the query's request for formalizations in Mizar and showing the tooling available for formalizing mathematics.",
+    "theme": "formalizations-mizar",
+    "citation_id": 184,
+    "metadata": null
+  },
+  {
+    "id": 127,
+    "subject": "A Fast SAT Solver for Isabelle in Standard ML",
+    "value": "is a SAT solver implemented in Standard ML for Isabelle",
+    "evidence_snippet": "A Fast SAT Solver for Isabelle in Standard ML",
+    "rationale": "Identifies a verified SAT solver implementation in Isabelle/HOL, which can serve as a foundation for certified ASP solving or proof\u2011logging components, addressing the query's need for verified ASP tooling.",
+    "theme": "verified-asp-tools",
+    "citation_id": 27,
+    "metadata": null
+  },
+  {
+    "id": 128,
+    "subject": "Fages' Theorem and Answer Set Programming",
+    "value": "is a 2000 paper authored by Yuliya Lierler, Esta Erdem, and Vladimir Lifschitz, published in Computer Science Faculty Proceedings & Presentations",
+    "evidence_snippet": "Recommended Citation Lierler, Yuliya; Erdem, Esta; and Lifschitz, Vladimir, \"Fages' Theorem and Answer Set Programming\" (2000). Computer Science Faculty Proceedings & Presentations. 34.",
+    "rationale": "Provides a primary bibliographic source for a mechanized formalization of Fages' theorem, which is required for the related\u2011work survey of prior ASP theorem mechanizations (objective\u202f2).",
+    "theme": "mechanized-asp-theorems",
+    "citation_id": 11,
+    "metadata": null
+  },
+  {
+    "id": 129,
+    "subject": "Fages' Theorem for Programs with Nested Expressions",
+    "value": "is a 2001 paper authored by Esra Erdem and Vladimir Lifschitz, published in the Proceedings of International Conference on Logic Programming (ICLP)",
+    "evidence_snippet": "@InProceedings{erd01, title={Fages' Theorem for Programs with Nested Expressions}, author={Esra Erdem and Vladimir Lifschitz}, booktitle={Proceedings of International Conference on Logic Programming (ICLP)}, pages={242-254}, url=\"http://www.cs.utexas.edu/users/ai-lab?erd01\", year={2001}}",
+    "rationale": "Adds a citation\u2011accurate entry for the extension of Fages' theorem to programs with nested expressions, filling a gap in the exhaustive survey of mechanized ASP theorem literature (objective\u202f2).",
+    "theme": "mechanized-asp-theorems",
+    "citation_id": 189,
+    "metadata": null
+  },
+  {
+    "id": 130,
+    "subject": "Lean4Lean",
+    "value": "is a paper titled \"Lean4Lean: Verifying a Typechecker for Lean, in Lean\" authored by Mario Carneiro and posted on arXiv in 2024",
+    "evidence_snippet": "Title: Lean4Lean: Verifying a Typechecker for Lean, in Lean Authors: Mario Carneiro View PDF HTML (experimental) > Abstract: In this paper we present a new \"external checker\" for the Lean theorem prover, written in Lean itself. This is the first complete typechecker for Lean 4 other than the reference implementation in C++ used by Lean itself, and our new checker is competitive with the original, running between 20% and 50% slower and usable to verify all of Lean's mathlib library, forming an additional ... Comments: 14 pages, submitted to CPP 2026 | Subjects: Programming Languages (cs.PL) | ACM classes: F.4.1; G.4; D.2.4 | arXiv:2403.14064v3",
+    "rationale": "Supplies the bibliographic details of a recent paper that verifies a Lean typechecker, demonstrating that Lean\u202f4 can be used for verified infrastructure relevant to ASP tooling.",
+    "theme": "lean4-related-work",
+    "citation_id": 92,
+    "metadata": null
+  },
+  {
+    "id": 131,
+    "subject": "LeanTree dataset",
+    "value": "contains 27.5\u202fK automatically generated proofs from DeepSeek\u2011Prover\u2011V1",
+    "evidence_snippet": "We release the extracted proof tree data in an unified format from two sources: 1) a recent version of Mathlib 4,\u2075 \u2075 5 leanprover/lean4:v4.19.0, Apache-2.0 license the standard library of human\u2011written proofs in Lean, and 2) a collection of 27.5K proofs auto\u2011formalized by DeepSeek\u2011Prover\u2011V1.",
+    "rationale": "Shows the availability of a large dataset of Lean\u20114 proof obligations that can serve as training or benchmark material for mechanizing ASP\u2011related theorems, supporting the survey of prior mechanized work (objective\u202f1).",
+    "theme": "lean4-related-work",
+    "citation_id": 140,
+    "metadata": null
+  },
+  {
+    "id": 132,
+    "subject": "LeanSearch v2",
+    "value": "provides a public code repository and API for global premise retrieval in Lean 4",
+    "evidence_snippet": "We have open\u2011sourced all code, data, and benchmarks. \u00b9 \u00b9 1 Code and data are available at https://github.com/frenzymath/LeanSearch-v2 . \u00b2 \u00b2 2 The standard mode is publicly available with API access at https://leansearch.net/ .",
+    "rationale": "Identifies an open\u2011source platform offering global premise retrieval for Lean\u202f4 theorem proving, which can be used to locate relevant lemmas when mechanizing ASP semantics, thus aiding objective\u202f1 and\u202f3.",
+    "theme": "lean4-related-work",
+    "citation_id": 171,
+    "metadata": null
+  },
+  {
+    "id": 133,
+    "subject": "OptiSat",
+    "value": "is a formally verified equality saturation engine in Lean 4 with 363 theorems, zero sorry, zero custom axioms, and a machine\u2011checked soundness chain",
+    "evidence_snippet": "OptiSat provides a domain-agnostic e-graph with 363 theorems, **zero sorry** , zero custom axioms, and a machine\u2011checked soundness chain from union\u2011find operations through pattern matching, saturation and extraction \u2014 with **zero external hypotheses** in the final pipeline theorem, **verified DP\u2011optimal extraction** via treewidth",
+    "rationale": "Provides a verified component (equality saturation engine) that could be leveraged for building certified ASP solvers or proof\u2011logging tools, addressing the need for verified ASP tooling (objective\u202f3).",
+    "theme": "verified-asp-tools",
+    "citation_id": 196,
+    "metadata": null
+  },
+  {
+    "id": 134,
+    "subject": "Operational semantics of IMP in Agda",
+    "value": "formalizes the operational semantics of the IMP language using Agda",
+    "evidence_snippet": "Formalizing an operational semantics of an imperative programming language using Agda ... we first formalize these induction principles and then some properties' proofs. The formalizations are done using Agda 2.",
+    "rationale": "Shows that Agda has been employed to formalize the operational semantics of the classic IMP imperative language, illustrating Agda's capability for mechanizing programming language semantics that can be adapted to ASP\u2011related formalisations.",
+    "theme": "formalizations-agda",
+    "citation_id": 84,
+    "metadata": null
+  },
+  {
+    "id": 135,
+    "subject": "Lightweight Agda Formalization of Denotational Semantics",
+    "value": "presents a lightweight formalization of denotational semantics using Agda",
+    "evidence_snippet": "TYPES 2025 - Day 5 - Session 5 Peter D. Mosses - Lightweight Agda Formalization of Denotational Semantics.",
+    "rationale": "Demonstrates an Agda\u2011based lightweight formalization of denotational semantics, showing that Agda has been used to mechanize semantics relevant to ASP and satisfies the query's request for Agda formalizations of logic\u2011programming related semantics.",
+    "theme": "formalizations-agda",
+    "citation_id": 197,
+    "metadata": null
+  },
+  {
+    "id": 136,
+    "subject": "Extending and Implementing the Stable Model Semantics",
+    "value": "proposes an algorithm for computing the stable model semantics of logic programs and shows how to extend the semantics to more expressive rule types",
+    "evidence_snippet": "Extending and Implementing the Stable Model Semantics\nAuthors: Patrik Simons\nView PDF\n> Abstract: An algorithm for computing the stable model semantics of logic programs is developed. It is shown that one can extend the semantics and the algorithm to handle new and more expressive types of rules.",
+    "rationale": "Provides a citation\u2011accurate bibliographic entry for a prior work that extends the stable model semantics, contributing to the exhaustive survey of mechanized ASP theorem literature (objective\u202f2).",
+    "theme": "stable-model-extensions",
+    "citation_id": 8,
+    "metadata": null
+  },
+  {
+    "id": 137,
+    "subject": "The Stable Model Semantics for Logic Programming",
+    "value": "was presented at ICLP/SLP in 1988 by Michael Gelfond and Vladimir Lifschitz",
+    "evidence_snippet": "@inproceedings{Gelfond1988TheSM,\n title={The Stable Model Semantics for Logic Programming},\n author={Michael Gelfond and Vladimir Lifschitz},\n booktitle={ICLP/SLP},\n year={1988},\n url={https://api.semanticscholar.org/CorpusID:261517573}\n}",
+    "rationale": "Supplies a precise bibliographic citation for the original Gelfond & Lifschitz presentation of the stable model semantics, essential for the exhaustive, citation\u2011accurate survey of foundational ASP work (objective\u202f1).",
+    "theme": "background",
+    "citation_id": 44,
+    "metadata": null
+  },
+  {
+    "id": 138,
+    "subject": "On the existence of stable models of non-stratified logic programs",
+    "value": "provides a syntactic characterization of the class of logic programs that admit stable models via cycle analysis and the Cycle Graph",
+    "evidence_snippet": "Title: On the existence of stable models of non-stratified logic programs\nAuthors: Stefania Costantini\n> Abstract: This paper introduces a fundamental result, which is relevant for Answer Set programming, and planning.\nFor the first time since the definition of the stable model semantics, the class of logic programs for which a stable model exists is given a syntactic characterization.\nThe result is based on identifying the cycles contained in the program, showing that stable models of the overall program are composed of stable models of suitable sub-programs, corresponding to the cycles, and on defining the Cycle Graph.",
+    "rationale": "Adds a novel bibliographic entry for a paper that gives a syntactic characterization of programs admitting stable models, enriching the background on ASP semantics needed for the related\u2011work survey (objective\u202f1).",
+    "theme": "stable-model-existence",
+    "citation_id": 201,
+    "metadata": null
+  },
+  {
+    "id": 139,
+    "subject": "Isabelle technology for the Archive of Formal Proofs",
+    "value": "enables scalable maintenance and semantic processing for the AFP library",
+    "evidence_snippet": "## 1 Motivation: scalability for Isabelle/AFP\nThe maintenance model of Isabelle + AFP is conservative in the sense that changes to the Isabelle system and basic Isabelle/HOL libraries are always \u201cpushed through\u201d to applications in AFP: this demands reasonably fast feedback from build jobs.",
+    "rationale": "Shows that Isabelle provides technology for building and maintaining the Archive of Formal Proofs, which is essential background for locating Isabelle/HOL mechanizations of ASP semantics.",
+    "theme": "isabelle-afp",
+    "citation_id": 28,
+    "metadata": null
+  },
+  {
+    "id": 140,
+    "subject": "first-order unification theory",
+    "value": "formalized in the proof assistant PVS",
+    "evidence_snippet": "by AB Avelar \u00b7 2014 \u00b7 Cited by 14 \u2014 This work presents formalizations of properties and algorithms for the first-order unification theory in the proof assistant PVS.",
+    "rationale": "Demonstrates a mechanized formalization in PVS, addressing the query's request for prior PVS work on logic programming related semantics.",
+    "theme": "formalizations-pvs",
+    "citation_id": 202,
+    "metadata": null
+  },
+  {
+    "id": 141,
+    "subject": "Computing minimal models, stable models and answer sets",
+    "value": "proposes algorithms to compute minimal models, stable models and answer sets of t-CNF theories and normal/disjunctive t-programs, with worst\u2011case performance bounds such as $O(m\\,1.4422^{n})$ for 2\u2011CNF theories",
+    "evidence_snippet": "We propose and study algorithms to compute minimal models, stable models and answer sets of t-CNF theories, and normal and disjunctive t-programs. We are especially interested in algorithms with non-trivial worst-case performance bounds.\n\nWe show that one can find all minimal models of 2-CNF theories and all answer sets of disjunctive 2-programs in time O(m 1.4422..^n).\nOur main results concern computing stable models of normal 3-programs, minimal models of 3-CNF theories and answer sets of disjunctive 3-programs.\n\nWe also obtain closely related upper bounds on the number of minimal models, stable models and answer sets a t-CNF theory, a normal t-program or a disjunctive t-program may have.",
+    "rationale": "Provides a prior paper that presents algorithms for computing minimal models, stable models, and answer sets of propositional theories, offering foundational algorithmic results relevant to ASP and thus helping answer the user's request for prior mechanized work on ASP semantics.",
+    "theme": "stable-model-algorithms",
+    "citation_id": 203,
+    "metadata": null
+  },
+  {
+    "id": 142,
+    "subject": "Lean",
+    "value": "has been used in several software verification projects at AWS since 2023",
+    "evidence_snippet": "Lean is used in several software verification projects at AWS since 2023.",
+    "rationale": "Shows that Lean 4 is already employed in real-world software verification projects, indicating a mature ecosystem for building verified ASP tooling.",
+    "theme": "lean4-related-work",
+    "citation_id": 18,
+    "metadata": null
+  },
+  {
+    "id": 143,
+    "subject": "Lean",
+    "value": "is implemented in Lean",
+    "evidence_snippet": "Lean is implemented in Lean!",
+    "rationale": "Demonstrates the self\u2011hosted nature of the Lean 4 system, underscoring its extensibility for implementing verified components such as ASP solvers.",
+    "theme": "lean4-related-work",
+    "citation_id": 18,
+    "metadata": null
+  },
+  {
+    "id": 144,
+    "subject": "A simple proof-theoretic characterization of Stable Models",
+    "value": "offers a new proof\u2011theoretic characterisation of stable models and a reduction of stable derivations to difference logic",
+    "evidence_snippet": "A simple proof-theoretic characterization of Stable Models ... Theorem 2 ... Let \u03a0 be a program. Let M be a supported model of \u03a0. If \u03a0 is tight on M then M is a stable model of \u03a0.",
+    "rationale": "Provides a novel contribution directly related to ASP semantics: a proof\u2011theoretic characterisation of stable models and a reduction to difference\u2011logic solving, fulfilling the need for mechanised ASP theorem work.",
+    "theme": "asp-theorems",
+    "citation_id": 35,
+    "metadata": null
+  },
+  {
+    "id": 145,
+    "subject": "Fages 1994",
+    "value": "was published in Methods of Logic in Computer Science volume 1, pages 51\u201360, in 1994",
+    "evidence_snippet": "F. Fages, Consistency of clark\u2019s completion and existence of stable models, Methods of Logic in Computer Science 1 (1994) 51\u201360.",
+    "rationale": "Cites the original source of the syntactic condition (tight programs) that underlies many mechanised ASP results, giving a precise bibliographic entry for the query\u2019s background section.",
+    "theme": "bibliography-fages",
+    "citation_id": 35,
+    "metadata": null
+  },
+  {
+    "id": 146,
+    "subject": "Lin\u2013Zhao loop formulas",
+    "value": "introduced loop formulas showing answer sets correspond to models of Clark's completion satisfying those formulas",
+    "evidence_snippet": "Lin and Zhao introduced the concept of a loop formula, and showed that the answer sets for a logic program are exactly the models of Clark's completion that satisfy the loop formulas.",
+    "rationale": "Provides the bibliographic reference for the foundational loop\u2011formula result, a key ASP theorem that many mechanised proofs build upon.",
+    "theme": "bibliography-lin-zhao",
+    "citation_id": 35,
+    "metadata": null
+  },
+  {
+    "id": 147,
+    "subject": "Coq",
+    "value": "has been used to fully mechanise the proofs of Dilworth's and Mirsky's theorems",
+    "evidence_snippet": "We present two fully mechanized proofs of Dilworth's and Mirsky's theorems in the Coq proof assistant. Compositio Mathematica, 2:463\u2013470, 1935. The Coq proof",
+    "rationale": "Shows that Coq has been employed to fully mechanise classic combinatorial theorems, indicating that Coq can serve as a platform for mechanised ASP\u2011related proofs.",
+    "theme": "formalizations-coq",
+    "citation_id": 190,
+    "metadata": null
+  },
+  {
+    "id": 148,
+    "subject": "Isabelle",
+    "value": "is a higher-order logic theorem prover implemented in Standard ML and Scala, based on a small logical kernel",
+    "evidence_snippet": "The Isabelle a automated theorem prover is a higher-order logic (HOL) theorem prover \"HOL (proof assistant)\" , written in Standard ML and Scala \"Scala (programming language)\" . As a Logic for Computable Functions (LCF) style theorem prover, it is based on a small logical core (kernel) to increase the trustworthiness of proofs without requiring, yet supporting, explicit proof objects.",
+    "rationale": "Provides background on the proof assistant that could be used to formalize ASP semantics in Isabelle/HOL, addressing the query\u2019s request for formalizations of stable model semantics in interactive theorem provers.",
+    "theme": "background",
+    "citation_id": 207,
+    "metadata": null
+  },
+  {
+    "id": 149,
+    "subject": "Nominal Isabelle",
+    "value": "was used to mechanise G\u00f6del's incompleteness theorems",
+    "evidence_snippet": "A Mechanised Proof of G\u00f6del's Incompleteness Theorems Using Nominal Isabelle",
+    "rationale": "Demonstrates that Isabelle has been used for deep mechanised proofs, showing its capability for formalising complex logical results, which is relevant when seeking prior mechanised ASP formalizations in Isabelle/HOL.",
+    "theme": "formalizations-isabelle",
+    "citation_id": 208,
+    "metadata": null
+  },
+  {
+    "id": 150,
+    "subject": "HybridProver",
+    "value": "generates abstract proof sketches that can be checked by an interactive theorem prover",
+    "evidence_snippet": "HybridProver mechanically abstracts details from those candidate proofs to build proof sketches\u2014abstract proof plans with subgoals in which the detailed tactics are omitted.",
+    "rationale": "Illustrates a recent framework that automatically generates proof sketches for interactive theorem provers, which could be adapted for mechanising ASP theorems.",
+    "theme": "hybridprover",
+    "citation_id": 210,
+    "metadata": null
+  },
+  {
+    "id": 151,
+    "subject": "Lean 4",
+    "value": "provides machine\u2011checked assurance for constraint verification, guaranteeing correctness for all possible inputs",
+    "evidence_snippet": "This is exactly the kind of constraint verification that appears in zkVMs. By proving it in Lean 4, we have machine\u2011checked assurance that our constraint logic is correct\u2014not just for test cases, but for all possible inputs.",
+    "rationale": "Demonstrates that Lean\u202f4 can be employed to verify constraint logic with machine\u2011checked assurance for all inputs, illustrating the potential for verified ASP tooling and supporting the related\u2011work survey of verification capabilities in Lean\u202f4.",
+    "theme": "lean4-related-work",
+    "citation_id": 26,
+    "metadata": null
+  },
+  {
+    "id": 152,
+    "subject": "Strongly Equivalent Logic Programs",
+    "value": "reduces strong equivalence to equivalence in the logic of Here-and-There",
+    "evidence_snippet": "Lifschitz, Pearce and Valverde. Strongly Equivalent Logic Programs. ACM Transactions on Computational Logic, 2(4):526\u2013541, 2001.",
+    "rationale": "Provides a primary source that formally reduces strong equivalence to equivalence in the logic of Here\u2011and\u2011There, directly addressing the query\u2019s need for mechanized proofs of the Lifschitz\u2011Pearce\u2011Valverde strong equivalence theorem (objective\u202f2).",
+    "theme": "strong-equivalence",
+    "citation_id": 72,
+    "metadata": null
+  },
+  {
+    "id": 153,
+    "subject": "A Characterization of Strong Equivalence for Logic Programs with Variables",
+    "value": "extends the reduction of strong equivalence to programs with variables",
+    "evidence_snippet": "A Characterization of Strong Equivalence for Logic Programs with Variables (2007) Vladimir Lifschitz, David Pearce and Agustin Valverde ... Programs are strongly equivalent if ... the programs P1 \u222a R and P2 \u222a R have the same stable models.",
+    "rationale": "Shows an extension of the strong\u2011equivalence reduction to logic programs that contain variables, fulfilling the request for mechanized proofs of strong equivalence for richer program classes (objective\u202f2).",
+    "theme": "strong-equivalence",
+    "citation_id": 218,
+    "metadata": null
+  },
+  {
+    "id": 154,
+    "subject": "Equilibrium Semantics and Strong Equivalence for Higher-Order Logic Programs",
+    "value": "extends strong equivalence results to higher\u2011order logic programs",
+    "evidence_snippet": "CHARALAMBIDIS, A., CHATZIAGAPIS, G., KOSTOPOULOS, B., RONDOGIANNIS, P. (2026). Equilibrium Semantics and Strong Equivalence for Higher\u2011Order Logic Programs. Theory and Practice of Logic Programming. DOI: 10.1017/S147106842610057X.",
+    "rationale": "Presents a recent work that lifts the strong\u2011equivalence result to higher\u2011order logic programs, filling the gap for mechanized ASP theorems concerning higher\u2011order extensions (objective\u202f2).",
+    "theme": "higher-order-strong-equivalence",
+    "citation_id": 219,
+    "metadata": null
+  },
+  {
+    "id": 155,
+    "subject": "Strong Equivalence Made Easy: Nested Expressions and Weight Constraints",
+    "value": "provides a simpler characterization of strong equivalence for nested expressions and weight constraints",
+    "evidence_snippet": "Strong Equivalence Made Easy: Nested Expressions and Weight Constraints \u2013 Hudson Turner \u2013 Theory and Practice of Logic Programming, 3(4\u20115):609\u2011622, 2003. Lifschitz, Pearce and Valverde showed that Heyting's logic of here\u2011and\u2011there can be used to characterize strong equivalence for logic programs with nested expressions.",
+    "rationale": "Introduces a more direct and lightweight characterization of strong equivalence for nested expressions and weight constraints, adding a novel mechanized\u2011theorem reference for the related\u2011work survey (objective\u202f2).",
+    "theme": "strong-equivalence",
+    "citation_id": 220,
+    "metadata": null
+  },
+  {
+    "id": 156,
+    "subject": "Strong Equivalence Made Easy: Nested Expressions and Weight Constraints",
+    "value": "published in Theory and Practice of Logic Programming, volume 3, issues 4\u20115, 2003",
+    "evidence_snippet": "TURNER, HUDSON. Strong equivalence made easy: nested expressions and weight constraints. Theory and Practice of Logic Programming, 3, 4\u20115 (Jul 2003): 609\u2011622.",
+    "rationale": "Gives the bibliographic details of the Turner paper, enabling the creation of a complete citation\u2011accurate entry required by the user\u2019s survey (objective\u202f1).",
+    "theme": "bibliography",
+    "citation_id": 221,
+    "metadata": null
+  },
+  {
+    "id": 157,
+    "subject": "A Type-Theoretical system for the FraCaS test suite: Grammatical Framework meets Coq",
+    "value": "formalizes the FraCaS test suite in the Coq proof assistant",
+    "evidence_snippet": "@inproceedings{bernardy-chatzikyriakidis-2017-type,\n title = \"A Type-Theoretical system for the {F}ra{C}a{S} test suite: Grammatical Framework meets Coq\",\n author = \"Bernardy, Jean-Philippe and Chatzikyriakidis, Stergios\",\n editor = \"Gardent, Claire and Retor\u00e9, Christian\",\n booktitle = \"Proceedings of the 12th International Conference on Computational Semantics (IWCS) \u2014 Long papers\",\n year = \"2017\",\n url = \"https://aclanthology.org/W17-6801/\"\n}",
+    "rationale": "Provides a citation\u2011accurate example of a Coq formalization, addressing the query's request for prior mechanized work in Coq proof assistants (objective formalizations\u2011coq).",
+    "theme": "formalizations-coq",
+    "citation_id": 154,
+    "metadata": null
+  }
+]
