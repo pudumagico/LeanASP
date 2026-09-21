@@ -98,6 +98,22 @@ the answer sets with `clingo`.
       `Puzzles.lean`; solutions checked in Lean, counts confirmed by clingo.
 - [x] Comparison section — `docs/comparison.md` (citations still to add).
 
+### Benchmarks and the cross-check harness
+- [x] Five ASP Competition domains in the competition's encoding/instance
+      split — `Benchmarks.lean`: graph colouring, independent set,
+      reachability, Hamiltonian cycle, 3-SAT, as `FOProgram` plus ground facts
+      plus a per-variable domain, grounded by `Benchmark.program`.
+- [x] Budget-driven harness — `scripts/crosscheck.{lean,sh}`: one code path
+      for propositional and ground first-order programs (atoms printed to
+      `String`), reporting `|wfOpen|` and elapsed time per program, and
+      skipping anything whose window exceeds the budget instead of hanging.
+      Default budget 14; the whole run is about 25 seconds.
+- [x] 12 of 15 programs enumerated and identical to clingo atom for atom;
+      `queens4` (window 17), `blocks` (19) and `ham-chord4` (15) are over the
+      default budget and reported from clingo alone. Raising the budget does
+      run them, and they still agree: at budget 15 `ham-chord4` enumerates its
+      one answer set in 84 s, identical to clingo.
+
 ## Pending
 
 ### Blocking a submission
@@ -120,9 +136,24 @@ the answer sets with `clingo`.
 - [ ] The search is still subset enumeration over the well-founded window. A
       verified DPLL/CDNL-style search — unit propagation *during* search,
       unfounded-set checks, learning — is the natural next step, and is a
-      project in itself. 4-queens (2^17 candidates) takes about a minute.
+      project in itself. Measured: about 10⁴ candidates per second, so
+      4-queens (2^17) takes 12 s and the ceiling is a window of roughly
+      twenty atoms. This is the one thing standing between `Benchmarks.lean`
+      and real ASP Competition instances, which ground to 10⁴–10⁷ atoms.
 - [ ] Replace `List` membership with a hash- or bitset-backed `Interp` behind
       the same interface, transported along `stable_mapAtoms`.
+
+### Benchmarks
+- [ ] No parser. Competition encodings have to be transcribed into
+      `FOProgram` by hand; `Clingo.lean` only prints. A reader for the
+      ASP-Core-2 fragment this development covers would let the benchmark
+      corpus grow without transcription.
+- [ ] The fragment itself is the other limit: no arithmetic, no intervals, no
+      function symbols, no aggregates in first-order rules, one head atom per
+      rule. Most competition encodings use several of these on the first line.
+- [ ] Disjunctive domains (strategic companies, minimal diagnosis) need the
+      `Disjunctive` enumerator wired into the harness; it is a separate entry
+      point from `stableModelsWF`.
 
 ### Ergonomics
 - [ ] A pretty-printer for `Program`, so `#eval` output reads like ASP source

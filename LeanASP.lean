@@ -18,3 +18,4 @@ import LeanASP.Notation        -- surface syntax for rules
 import LeanASP.Clingo          -- export to clingo
 import LeanASP.Examples        -- worked examples
 import LeanASP.Puzzles         -- queens, Hamiltonian path, blocks world
+import LeanASP.Benchmarks     -- competition-style encodings, miniature instances

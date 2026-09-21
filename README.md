@@ -9,8 +9,9 @@ every semantics in the chain
 is proved to agree with the others.
 
 ```sh
-lake build              # builds and runs the whole test suite (#guard/example)
-./scripts/crosscheck.sh # compares the answer sets with clingo
+lake build                     # builds and runs the whole test suite (#guard/example)
+./scripts/crosscheck.sh        # compares the answer sets with clingo (~25s)
+./scripts/crosscheck.sh /tmp 17  # …with a larger search budget
 ```
 
 Requires `elan` + Lean 4 (`leanprover/lean4:v4.14.0`). `clingo` is optional
@@ -38,6 +39,7 @@ and only used by the cross-check.
 | `Notation` | `"a" ⟵ ["b"] ∣ not ["c"]` surface syntax |
 | `Clingo` | export to clingo syntax |
 | `Examples`, `Puzzles` | 12 worked examples; 4-queens, Hamiltonian path, blocks world |
+| `Benchmarks` | competition-style encodings (colouring, independent set, reachability, Hamiltonian cycle, 3-SAT) on miniature instances |
 
 ## Headline theorems
 
@@ -152,25 +154,61 @@ matching clingo atom for atom.
 
 ## Cross-checking against clingo
 
-`scripts/crosscheck.sh` exports every example and compares the answer sets
-with `clingo` **element by element**, not just by count:
+`scripts/crosscheck.sh [dir] [budget]` exports every program of the suite and
+compares the answer sets with `clingo` **element by element**, not just by
+count. `window` is `|wfOpen|`, the atoms the well-founded approximation leaves
+undecided; the search costs `2^window` candidates, so a program whose window
+exceeds `budget` (default 14) is handed to `clingo` alone rather than hanging
+the run.
 
 ```
-choice       lean=2 clingo=2  answer sets identical
-cycle        lean=1 clingo=1  answer sets identical
-loop         lean=1 clingo=1  answer sets identical
-constraint   lean=1 clingo=1  answer sets identical
-split        lean=2 clingo=2  answer sets identical
-queens4      lean=(not enumerated) clingo=2
-hamiltonian  lean=1 clingo=1  answer sets identical
-blocks       lean=(not enumerated) clingo=23
-reach        lean=1 clingo=1  answer sets identical
-colour       lean=18 clingo=18  answer sets identical
+choice       window=2   lean=2    clingo=2         0ms  answer sets identical
+cycle        window=0   lean=1    clingo=1         1ms  answer sets identical
+loop         window=0   lean=1    clingo=1         0ms  answer sets identical
+constraint   window=3   lean=1    clingo=1         0ms  answer sets identical
+split        window=4   lean=2    clingo=2         1ms  answer sets identical
+queens4      window=17  lean=(over budget 14) clingo=2
+hamiltonian  window=14  lean=1    clingo=1      4308ms  answer sets identical
+blocks       window=19  lean=(over budget 14) clingo=23
+colour-c4    window=13  lean=18   clingo=18     4756ms  answer sets identical
+colour-p4    window=13  lean=24   clingo=24     4514ms  answer sets identical
+indset-c4    window=9   lean=7    clingo=7       162ms  answer sets identical
+reach-p4     window=0   lean=1    clingo=1         8ms  answer sets identical
+ham-tri      window=12  lean=1    clingo=1      4396ms  answer sets identical
+ham-chord4   window=15  lean=(over budget 14) clingo=1
+sat3         window=10  lean=4    clingo=4       472ms  answer sets identical
 ```
 
-Programs marked "not enumerated" are checked in Lean on specific
-interpretations instead: the search is `2^{|open atoms|}` after propagation,
-which is 2^17 for 4-queens (about a minute) and 2^19 for the blocks world.
+Programs over budget are still checked in Lean on specific interpretations
+(`IsStableModelFast` on one candidate is cheap); only the enumeration is left
+to `clingo`.
+
+## Benchmarks
+
+`LeanASP/Benchmarks.lean` carries five ASP Competition domains in the
+competition's own encoding/instance split: a `FOProgram` with variables, a set
+of ground facts, and the domain each variable ranges over. `Benchmark.program`
+grounds the pair.
+
+| Domain | What it exercises | Window |
+| --- | --- | --- |
+| `colour` | choice by mutual negation, a constraint over an edge relation | 3·nodes + 1 |
+| `indset` | in/out choice, a binary constraint | 2·nodes + 1 |
+| `reach` | negation-free, so the well-founded model decides everything | 0 |
+| `ham` | reachability recursing through a choice: **not tight**, so loop formulas are what justify it | 2·edges + nodes + 1 |
+| `sat` | guess-and-check, derived `sat/1`, a constraint under negation | 2·vars + clauses + 1 |
+
+The instances are tiny on purpose. `stableModelsWF` searches `2^window`
+candidates at roughly 10⁴ per second, so the ceiling is around twenty
+undecided atoms, while a real competition instance grounds to 10⁴–10⁷ atoms.
+These benchmarks test the **semantics** against `clingo` on real encodings;
+they do not test the search on real instances, and cannot until the enumerator
+is replaced by a verified CDNL search.
+
+Everything here stays inside the fragment the development covers: no
+arithmetic, no intervals, no function symbols, no aggregates, one head atom
+per rule. Inequality is supplied as `neq/2` facts, since the fragment has no
+built-in comparison.
 
 ## Roadmap
 
