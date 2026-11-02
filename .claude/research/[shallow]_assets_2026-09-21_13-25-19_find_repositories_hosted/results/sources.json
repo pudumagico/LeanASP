@@ -1,0 +1,197 @@
+[
+  {
+    "id": 1,
+    "url": "https://gitlab.com/wireshark/wireshark/-/issues/11053",
+    "domain": "gitlab.com"
+  },
+  {
+    "id": 2,
+    "url": "https://gitlab.com/kalilinux/packages/seclists/blob/f8146198d2359eaaabd0bd18b4afa880965449e8/Discovery/DNS/bitquark-subdomains-top100000.txt",
+    "domain": "gitlab.com"
+  },
+  {
+    "id": 3,
+    "url": "https://gitlab.com/kalilinux/packages/dirbuster/blob/c89ce3752a4b7b217915d454c730cae176356efc/directories.jbrofuzz",
+    "domain": "gitlab.com"
+  },
+  {
+    "id": 4,
+    "url": "https://github.com/potassco/asp-planning-benchmarks",
+    "domain": "github.com"
+  },
+  {
+    "id": 5,
+    "url": "https://github.com/szeider/asp-bench",
+    "domain": "github.com"
+  },
+  {
+    "id": 6,
+    "url": "https://github.com/ASC-Competition",
+    "domain": "github.com"
+  },
+  {
+    "id": 7,
+    "url": "https://gitlab.com/kalilinux/packages/seclists/-/blob/28b60dd2d80f06922a64cfb6e205de0024b3d5f7/Discovery/Web-Content/big.txt",
+    "domain": "gitlab.com"
+  },
+  {
+    "id": 8,
+    "url": "https://github.com/asplang/asp-test",
+    "domain": "github.com"
+  },
+  {
+    "id": 9,
+    "url": "https://gitlab.com/kalilinux/packages/dirbuster/blob/c89ce3752a4b7b217915d454c730cae176356efc/directory-list-2.3-small.txt",
+    "domain": "gitlab.com"
+  },
+  {
+    "id": 10,
+    "url": "https://gitlab.com/kalilinux/packages/dirbuster/-/blob/kali/master/directory-list-lowercase-2.3-small.txt",
+    "domain": "gitlab.com"
+  },
+  {
+    "id": 11,
+    "url": "https://github.com/aspnet/Benchmarks",
+    "domain": "github.com"
+  },
+  {
+    "id": 12,
+    "url": "http://142.249.174.17/i-vm-v5bKCEXyO1t90SSDw",
+    "domain": ""
+  },
+  {
+    "id": 13,
+    "url": "https://cdn.akaere.online/https://github.com/aspnet/Benchmarks",
+    "domain": "akaere.online"
+  },
+  {
+    "id": 14,
+    "url": "https://dock-it.dev/Idea-Studios/libgit2/src/branch/main/tests/resources/testrepo2",
+    "domain": "dock-it.dev"
+  },
+  {
+    "id": 15,
+    "url": "https://github.com/asptools/benchmarks",
+    "domain": "github.com"
+  },
+  {
+    "id": 16,
+    "url": "https://mailman.zih.tu-dresden.de/groups/public/dl/2012/002299.html",
+    "domain": "tu-dresden.de"
+  },
+  {
+    "id": 17,
+    "url": "https://www.mat.unical.it/aspcomp2013",
+    "domain": "unical.it"
+  },
+  {
+    "id": 18,
+    "url": "https://www.mat.unical.it/aspcomp2013/OfficialProblemSuite",
+    "domain": "unical.it"
+  },
+  {
+    "id": 19,
+    "url": "https://gitlab.purrweb.net/serpalnik/gstack/-/tree/main/benchmark",
+    "domain": "purrweb.net"
+  },
+  {
+    "id": 20,
+    "url": "https://bitbucket.org/hlplab/workspace/repositories",
+    "domain": "bitbucket.org"
+  },
+  {
+    "id": 21,
+    "url": "https://www.mat.unical.it/aspcomp2014",
+    "domain": "unical.it"
+  },
+  {
+    "id": 22,
+    "url": "https://github.com/asptools",
+    "domain": "github.com"
+  },
+  {
+    "id": 23,
+    "url": "https://github.com/potassco/benchmark-tool",
+    "domain": "github.com"
+  },
+  {
+    "id": 24,
+    "url": "https://potassco.org/systems",
+    "domain": "potassco.org"
+  },
+  {
+    "id": 25,
+    "url": "https://github.com/potassco/benchmark-collection",
+    "domain": "github.com"
+  },
+  {
+    "id": 26,
+    "url": "https://exploreds.xyz/potassco",
+    "domain": "exploreds.xyz"
+  },
+  {
+    "id": 27,
+    "url": "https://github.com/potassco/flingo",
+    "domain": "github.com"
+  },
+  {
+    "id": 28,
+    "url": "https://teaching.potassco.org/",
+    "domain": "potassco.org"
+  },
+  {
+    "id": 29,
+    "url": "https://github.com/potassco/asprin",
+    "domain": "github.com"
+  },
+  {
+    "id": 30,
+    "url": "https://github.com/topics/benchmark",
+    "domain": "github.com"
+  },
+  {
+    "id": 31,
+    "url": "https://github.com/potassco/asprilo",
+    "domain": "github.com"
+  },
+  {
+    "id": 32,
+    "url": "https://github.com/",
+    "domain": "github.com"
+  },
+  {
+    "id": 33,
+    "url": "https://potassco.org/",
+    "domain": "potassco.org"
+  },
+  {
+    "id": 34,
+    "url": "https://arxiv.org/",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 35,
+    "url": "https://github.com/HarvardPL/ASPSynth-Clingo",
+    "domain": "github.com"
+  },
+  {
+    "id": 36,
+    "url": "https://github.com/meelgroup/ApproxASP",
+    "domain": "github.com"
+  },
+  {
+    "id": 37,
+    "url": "https://github.com/potassco/clingo",
+    "domain": "github.com"
+  },
+  {
+    "id": 38,
+    "url": "https://github.com/potassco/clingo/blob/master/README.md",
+    "domain": "github.com"
+  },
+  {
+    "id": 39,
+    "url": "https://pypi.org/project/clingo",
+    "domain": "pypi.org"
+  }
+]

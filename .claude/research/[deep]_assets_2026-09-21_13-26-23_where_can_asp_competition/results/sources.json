@@ -1,0 +1,1237 @@
+[
+  {
+    "id": 1,
+    "url": "https://www.mat.unical.it/aspcomp2013/OfficialProblemSuite",
+    "domain": "unical.it"
+  },
+  {
+    "id": 2,
+    "url": "https://www.mat.unical.it/aspcomp2013",
+    "domain": "unical.it"
+  },
+  {
+    "id": 3,
+    "url": "https://www.academia.edu/128237449/The_Design_of_the_Sixth_Answer_Set_Programming_Competition_Report",
+    "domain": "academia.edu"
+  },
+  {
+    "id": 4,
+    "url": "https://www.mat.unical.it/aspcomp2013/BenchmarkSubmission",
+    "domain": "unical.it"
+  },
+  {
+    "id": 5,
+    "url": "https://www.mat.unical.it/aspcomp2014",
+    "domain": "unical.it"
+  },
+  {
+    "id": 6,
+    "url": "https://dtai.cs.kuleuven.be/events/ASP-competition/encodings.shtml",
+    "domain": "kuleuven.be"
+  },
+  {
+    "id": 7,
+    "url": "https://dtai.cs.kuleuven.be/events/ASP-competition/FormatOfCompetition.shtml",
+    "domain": "kuleuven.be"
+  },
+  {
+    "id": 8,
+    "url": "https://www.mat.unical.it/aspcomp2013/FrontPage",
+    "domain": "unical.it"
+  },
+  {
+    "id": 9,
+    "url": "https://www.mat.unical.it/aspcomp2013/CallforParticipation",
+    "domain": "unical.it"
+  },
+  {
+    "id": 10,
+    "url": "https://www.mat.unical.it/aspcomp2013/ParticipationRules",
+    "domain": "unical.it"
+  },
+  {
+    "id": 11,
+    "url": "https://zenodo.org/records/15300472",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 12,
+    "url": "https://zenodo.org/records/4692552",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 13,
+    "url": "https://scispace.com/pdf/the-sixth-answer-set-programming-competition-2tw3teuh74.pdf",
+    "domain": "scispace.com"
+  },
+  {
+    "id": 14,
+    "url": "https://zenodo.org/records/15125952",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 15,
+    "url": "https://zenodo.org/records/8179111",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 16,
+    "url": "https://arxiv.org/html/2602.01171v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 17,
+    "url": "https://zenodo.org/records/21361367",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 18,
+    "url": "https://allapi.io/platforms/zenodo.html",
+    "domain": "allapi.io"
+  },
+  {
+    "id": 19,
+    "url": "https://jair.org/",
+    "domain": "jair.org"
+  },
+  {
+    "id": 20,
+    "url": "https://figshare.com/collections/Data_used_in_Benchmark/7252324",
+    "domain": "figshare.com"
+  },
+  {
+    "id": 21,
+    "url": "https://www.alphaxiv.org/",
+    "domain": "alphaxiv.org"
+  },
+  {
+    "id": 22,
+    "url": "https://figshare.com/s/c74652d1fcb79fa853dd",
+    "domain": "figshare.com"
+  },
+  {
+    "id": 23,
+    "url": "https://www.alphaxiv.org/abs/1206.3111",
+    "domain": "alphaxiv.org"
+  },
+  {
+    "id": 24,
+    "url": "https://team.figshare.com/collections/Figshare_API/4404725",
+    "domain": "figshare.com"
+  },
+  {
+    "id": 25,
+    "url": "https://dtai.cs.kuleuven.be/events/ASP-competition/SubmittedBenchmarks.shtml",
+    "domain": "kuleuven.be"
+  },
+  {
+    "id": 26,
+    "url": "https://www.researchgate.net/publication/262416631_The_Design_of_the_Sixth_Answer_Set_Programming_Competition_-_Report_-",
+    "domain": "researchgate.net"
+  },
+  {
+    "id": 27,
+    "url": "https://github.com/potassco/asp-planning-benchmarks",
+    "domain": "github.com"
+  },
+  {
+    "id": 28,
+    "url": "https://jair.org/index.php/jair/article/download/11081/26266/20609",
+    "domain": "jair.org"
+  },
+  {
+    "id": 29,
+    "url": "https://github.com/szeider/asp-bench",
+    "domain": "github.com"
+  },
+  {
+    "id": 30,
+    "url": "https://github.com/wulfdewolf/lp2pb_benchmarks",
+    "domain": "github.com"
+  },
+  {
+    "id": 31,
+    "url": "https://repositories.lib.utexas.edu/bitstreams/425717d9-e0c6-4289-8ed8-e0c5624dde14/download",
+    "domain": "utexas.edu"
+  },
+  {
+    "id": 32,
+    "url": "https://jair.org/index.php/jair/article/view/11081",
+    "domain": "jair.org"
+  },
+  {
+    "id": 33,
+    "url": "https://stackoverflow.com/questions/75508282/how-to-download-all-files-related-to-a-publication-from-figshare-based-on-the-d",
+    "domain": "stackoverflow.com"
+  },
+  {
+    "id": 34,
+    "url": "https://utils.icg.kfa-juelich.de/hg/eskp-app/annotate/810993a4d6ea/templates/competition.html",
+    "domain": "kfa-juelich.de"
+  },
+  {
+    "id": 35,
+    "url": "https://utils.icg.kfa-juelich.de/hg/eskp-app/annotate/b1bf2c60aaf4/templates/competition.html",
+    "domain": "kfa-juelich.de"
+  },
+  {
+    "id": 36,
+    "url": "https://utils.icg.kfa-juelich.de/hg/eskp-app/annotate/a24b150674bf/templates/competition.html",
+    "domain": "kfa-juelich.de"
+  },
+  {
+    "id": 37,
+    "url": "https://figshare.com/articles/dataset/download_data/19448408",
+    "domain": "figshare.com"
+  },
+  {
+    "id": 38,
+    "url": "https://github.com/topics/answer-set-programming?l=classic+asp&o=desc&s=",
+    "domain": "github.com"
+  },
+  {
+    "id": 39,
+    "url": "https://github.com/app-sre/github-mirror",
+    "domain": "github.com"
+  },
+  {
+    "id": 40,
+    "url": "https://github.com/mikusher/vulnerability-benchmark",
+    "domain": "github.com"
+  },
+  {
+    "id": 41,
+    "url": "https://github.com/HomuraT/ASPBench",
+    "domain": "github.com"
+  },
+  {
+    "id": 42,
+    "url": "https://github.com/topics/answer-set-programming?l=answer+set+programming&o=desc&s=stars",
+    "domain": "github.com"
+  },
+  {
+    "id": 43,
+    "url": "https://github.com/aspnet/benchmarks",
+    "domain": "github.com"
+  },
+  {
+    "id": 44,
+    "url": "https://www.mat.unical.it/aspcomp2014/OfficialProblemSuite",
+    "domain": "unical.it"
+  },
+  {
+    "id": 45,
+    "url": "https://ftp.neuralsoft.com/Download/asp/Utils",
+    "domain": "neuralsoft.com"
+  },
+  {
+    "id": 46,
+    "url": "https://satisfiability.org/competition/2014/downloads.shtml",
+    "domain": "satisfiability.org"
+  },
+  {
+    "id": 47,
+    "url": "https://arxiv.org/html/2604.22306v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 48,
+    "url": "https://test-comp.sosy-lab.org/2025/benchmarks.php",
+    "domain": "sosy-lab.org"
+  },
+  {
+    "id": 49,
+    "url": "https://zenodo.org/records/17722382",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 50,
+    "url": "https://zenodo.org/records/17674524",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 51,
+    "url": "https://zenodo.org/records/10171217",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 52,
+    "url": "http://43.133.128.175/ASPI",
+    "domain": ""
+  },
+  {
+    "id": 53,
+    "url": "https://www.sciencedirect.com/science/article/pii/S0004370215001447",
+    "domain": "sciencedirect.com"
+  },
+  {
+    "id": 54,
+    "url": "https://www.cs.uni-potsdam.de/wv/publications/DBLP_conf/lpnmr/GebserMR15.pdf",
+    "domain": "uni-potsdam.de"
+  },
+  {
+    "id": 55,
+    "url": "https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/2448/2334",
+    "domain": "aaai.org"
+  },
+  {
+    "id": 56,
+    "url": "https://www.mat.unical.it/aspcomp2013/ProblemIOSpecification",
+    "domain": "unical.it"
+  },
+  {
+    "id": 57,
+    "url": "https://arxiv.org/pdf/1405.3710",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 58,
+    "url": "https://cca.informatik.uni-freiburg.de/papers/HWMCC14-JSAT14.pdf",
+    "domain": "uni-freiburg.de"
+  },
+  {
+    "id": 59,
+    "url": "http://explore.smt-lib.org/benchmark/165271.html",
+    "domain": "smt-lib.org"
+  },
+  {
+    "id": 60,
+    "url": "https://arxiv.org/abs/1405.3710",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 61,
+    "url": "http://explore.smt-lib.org/benchmark/162044.html",
+    "domain": "smt-lib.org"
+  },
+  {
+    "id": 62,
+    "url": "https://files.rcsb.org/validation/view/1u40_full_validation.pdf",
+    "domain": "rcsb.org"
+  },
+  {
+    "id": 63,
+    "url": "https://scispace.com/",
+    "domain": "scispace.com"
+  },
+  {
+    "id": 64,
+    "url": "https://www.mat.unical.it/aspcomp2011",
+    "domain": "unical.it"
+  },
+  {
+    "id": 65,
+    "url": "https://spec.org/cpu2017/results/res2025q2/cpu2017-20250421-47759.pdf",
+    "domain": "spec.org"
+  },
+  {
+    "id": 66,
+    "url": "https://github.com/",
+    "domain": "github.com"
+  },
+  {
+    "id": 67,
+    "url": "https://www.spec.org/jbb2015/docs/userguide.pdf",
+    "domain": "spec.org"
+  },
+  {
+    "id": 68,
+    "url": "https://www.mat.unical.it/",
+    "domain": "unical.it"
+  },
+  {
+    "id": 69,
+    "url": "https://mailman.zih.tu-dresden.de/groups/public/dl/2012/002299.html",
+    "domain": "tu-dresden.de"
+  },
+  {
+    "id": 70,
+    "url": "https://mailman.zih.tu-dresden.de/",
+    "domain": "tu-dresden.de"
+  },
+  {
+    "id": 71,
+    "url": "https://zenodo.org/records/14863085",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 72,
+    "url": "https://zenodo.org/records/11430532",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 73,
+    "url": "https://www.eso.org/sci/meetings/zenodo.html",
+    "domain": "eso.org"
+  },
+  {
+    "id": 74,
+    "url": "https://zenodo.org/records/7397415",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 75,
+    "url": "https://sv-comp.sosy-lab.org/reproduce.php",
+    "domain": "sosy-lab.org"
+  },
+  {
+    "id": 76,
+    "url": "https://zenodo.org/",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 77,
+    "url": "https://github.com/asptools/benchmarks",
+    "domain": "github.com"
+  },
+  {
+    "id": 78,
+    "url": "https://www.codabench.org/competitions/public",
+    "domain": "codabench.org"
+  },
+  {
+    "id": 79,
+    "url": "https://github.com/aspnet/Benchmarks",
+    "domain": "github.com"
+  },
+  {
+    "id": 80,
+    "url": "https://gitlab.com/sosy-lab/benchmarking/competition-scripts",
+    "domain": "gitlab.com"
+  },
+  {
+    "id": 81,
+    "url": "https://github.com/potassco-asp-course/encoding",
+    "domain": "github.com"
+  },
+  {
+    "id": 82,
+    "url": "https://github.com/caaavik-msft/aspnet-Benchmarks",
+    "domain": "github.com"
+  },
+  {
+    "id": 83,
+    "url": "https://zenodo.org/records/14733925",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 84,
+    "url": "https://zenodo.org/records/291466",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 85,
+    "url": "https://zenodo.org/records/18062940",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 86,
+    "url": "https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.15104697",
+    "domain": "openaire.eu"
+  },
+  {
+    "id": 87,
+    "url": "https://figshare.com/articles/journal_contribution/Ada_Lovelace_Day_2017-GlosSTEMnet-Coding_Challenge/5434918",
+    "domain": "figshare.com"
+  },
+  {
+    "id": 88,
+    "url": "https://figshare.com/articles/dataset/Benchmarks/4708135",
+    "domain": "figshare.com"
+  },
+  {
+    "id": 89,
+    "url": "https://figshare.com/articles/dataset/_5_-_4_1_Operator_precedence_and_associativity_symbols_by_computer_language_pptx/22579246",
+    "domain": "figshare.com"
+  },
+  {
+    "id": 90,
+    "url": "https://figshare.com/s/7e0abe8a13f5306c1dfa",
+    "domain": "figshare.com"
+  },
+  {
+    "id": 91,
+    "url": "https://utils.icg.kfa-juelich.de/hg/eskp-app/annotate/6107c371f7d7/templates/competition.html",
+    "domain": "kfa-juelich.de"
+  },
+  {
+    "id": 92,
+    "url": "https://utils.icg.kfa-juelich.de/hg/eskp-app/annotate/5d8746bee588/templates/competition.html",
+    "domain": "kfa-juelich.de"
+  },
+  {
+    "id": 93,
+    "url": "https://sites.google.com/view/aspcomp2019",
+    "domain": "google.com"
+  },
+  {
+    "id": 94,
+    "url": "https://cdn.aaai.org/ojs/9348/9348-13-12876-1-2-20201228.pdf",
+    "domain": "aaai.org"
+  },
+  {
+    "id": 95,
+    "url": "https://sv-comp.sosy-lab.org/2013/benchmarks.php",
+    "domain": "sosy-lab.org"
+  },
+  {
+    "id": 96,
+    "url": "https://www.mat.unical.it/aspcomp2014/FrontPage?action=AttachFile&do=get&target=aspcomp2014-iclp-slides.pdf",
+    "domain": "unical.it"
+  },
+  {
+    "id": 97,
+    "url": "https://dtai.cs.kuleuven.be/",
+    "domain": "kuleuven.be"
+  },
+  {
+    "id": 98,
+    "url": "https://github.com/dmolina/cec2017real",
+    "domain": "github.com"
+  },
+  {
+    "id": 99,
+    "url": "https://github.com/liveans/aspnet-Benchmarks",
+    "domain": "github.com"
+  },
+  {
+    "id": 100,
+    "url": "https://github.com/bowers/speccpu2017",
+    "domain": "github.com"
+  },
+  {
+    "id": 101,
+    "url": "https://www.sciencedirect.com/science/article/pii/S2666389924003192",
+    "domain": "sciencedirect.com"
+  },
+  {
+    "id": 102,
+    "url": "https://www.sciencedirect.com/science/article/pii/S000437022500030X",
+    "domain": "sciencedirect.com"
+  },
+  {
+    "id": 103,
+    "url": "https://zenodo.org/records/11527600",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 104,
+    "url": "https://zenodo.org/records/11426992",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 105,
+    "url": "https://zenodo.org/records/21753909",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 106,
+    "url": "https://pinocchiopedia.com/wiki/Zenodo",
+    "domain": "pinocchiopedia.com"
+  },
+  {
+    "id": 107,
+    "url": "https://info.figshare.com/user-guide/figshare-policies",
+    "domain": "figshare.com"
+  },
+  {
+    "id": 108,
+    "url": "https://info.figshare.com/user-guide/us-funder-user-guide",
+    "domain": "figshare.com"
+  },
+  {
+    "id": 109,
+    "url": "https://info.figshare.com/user-guide-category/figshare-policies",
+    "domain": "figshare.com"
+  },
+  {
+    "id": 110,
+    "url": "https://info.figshare.com/user-guide/embargoes-and-restricted-access-publishing",
+    "domain": "figshare.com"
+  },
+  {
+    "id": 111,
+    "url": "https://info-figshare-com.g1.nodequa.net/",
+    "domain": "nodequa.net"
+  },
+  {
+    "id": 112,
+    "url": "https://arxiv.org/html/2505.08903v4",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 113,
+    "url": "https://cdn.akaere.online/https://github.com/aspnet/Benchmarks/forks",
+    "domain": "akaere.online"
+  },
+  {
+    "id": 114,
+    "url": "http://45.136.13.115:8083/orgs/benchmarks/repositories",
+    "domain": ""
+  },
+  {
+    "id": 115,
+    "url": "https://github.xubaoge.com/aspnet/Benchmarks",
+    "domain": "xubaoge.com"
+  },
+  {
+    "id": 116,
+    "url": "https://a-sp.org.zsitestatus.com/",
+    "domain": "zsitestatus.com"
+  },
+  {
+    "id": 117,
+    "url": "https://dl.acm.org/doi/abs/10.5555/3207692.3207694",
+    "domain": "acm.org"
+  },
+  {
+    "id": 118,
+    "url": "https://dtai.cs.kuleuven.be/projects/ALP/newsletter/aug04/nav/articles/dagstuhl/dagstuhl.html",
+    "domain": "kuleuven.be"
+  },
+  {
+    "id": 119,
+    "url": "https://www.cs.uni-potsdam.de/wv/publications/DBLP_conf/lpnmr/DeneckerVBGT09.pdf",
+    "domain": "uni-potsdam.de"
+  },
+  {
+    "id": 120,
+    "url": "https://arxiv.org/pdf/1405.1183",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 121,
+    "url": "https://www.cs.uni-potsdam.de/wv/publications",
+    "domain": "uni-potsdam.de"
+  },
+  {
+    "id": 122,
+    "url": "https://www.cs.uni-potsdam.de/wv",
+    "domain": "uni-potsdam.de"
+  },
+  {
+    "id": 123,
+    "url": "https://mrshu.github.io/github-statuses",
+    "domain": "github.io"
+  },
+  {
+    "id": 124,
+    "url": "https://github.com/benchmark-action/github-action-benchmark/issues",
+    "domain": "github.com"
+  },
+  {
+    "id": 125,
+    "url": "http://45.136.13.115:8083/aspnet/Benchmarks/pulls",
+    "domain": ""
+  },
+  {
+    "id": 126,
+    "url": "https://satcompetition.github.io/2025/index.html",
+    "domain": "github.io"
+  },
+  {
+    "id": 127,
+    "url": "https://www.researchgate.net/publication/283159071_The_Answer_Set_Programming_Competition",
+    "domain": "researchgate.net"
+  },
+  {
+    "id": 128,
+    "url": "https://zenodo.org/records/15221567",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 129,
+    "url": "https://arxiv.org/html/2508.07468v2",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 130,
+    "url": "https://zenodo.org/records/16887742",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 131,
+    "url": "https://zenodo.org/records/15112402",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 132,
+    "url": "https://zenodo.org/records/13169827",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 133,
+    "url": "https://zenodo.org/records/15382959",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 134,
+    "url": "https://github.com/asptools",
+    "domain": "github.com"
+  },
+  {
+    "id": 135,
+    "url": "https://115.175.65.104:8004/pascalbetz/benchmarks",
+    "domain": ""
+  },
+  {
+    "id": 136,
+    "url": "http://download.spinetix.com/",
+    "domain": "spinetix.com"
+  },
+  {
+    "id": 137,
+    "url": "https://sv-comp.sosy-lab.org/",
+    "domain": "sosy-lab.org"
+  },
+  {
+    "id": 138,
+    "url": "https://zenodo.org/records/14969231",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 139,
+    "url": "https://www.sciencedirect.com/science/article/pii/S0004370226001311",
+    "domain": "sciencedirect.com"
+  },
+  {
+    "id": 140,
+    "url": "https://zenodo.org/records/17735224",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 141,
+    "url": "https://zenodo.org/records/8217867",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 142,
+    "url": "http://45.136.13.115:8083/aspnet/Benchmarks",
+    "domain": ""
+  },
+  {
+    "id": 143,
+    "url": "http://github.toolset.workers.dev/aspnet",
+    "domain": "workers.dev"
+  },
+  {
+    "id": 144,
+    "url": "http://45.136.13.115:8083/aspnet/Benchmarks/issues/views",
+    "domain": ""
+  },
+  {
+    "id": 145,
+    "url": "https://zenodo.org/records/15034433",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 146,
+    "url": "https://zenodo.org/records/17087349",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 147,
+    "url": "https://zenodo.org/records/15012077",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 148,
+    "url": "https://zenodo.org/records/11561225",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 149,
+    "url": "https://zenodo.org/records/18650772",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 150,
+    "url": "https://digitalscience.figshare.com/",
+    "domain": "figshare.com"
+  },
+  {
+    "id": 151,
+    "url": "https://sv-comp.sosy-lab.org/2026/submission.php",
+    "domain": "sosy-lab.org"
+  },
+  {
+    "id": 152,
+    "url": "https://figshare.com.esitestatus.com/",
+    "domain": "esitestatus.com"
+  },
+  {
+    "id": 153,
+    "url": "https://figshare.com/articles/dataset/2689-XPJ/33190818",
+    "domain": "figshare.com"
+  },
+  {
+    "id": 154,
+    "url": "https://figshare.com/articles/software/Reproducible_Survival_Analysis_Code_for_One-Year_Outcomes_After_Acute-Care_Hospitalization_in_Uterine_Tubo-Ovarian_and_Cervical_Malignancies/33326619",
+    "domain": "figshare.com"
+  },
+  {
+    "id": 155,
+    "url": "https://github.com/asu-trans-ai-lab/RAS2026-PSC",
+    "domain": "github.com"
+  },
+  {
+    "id": 156,
+    "url": "https://github.com/orgs/aspnet/repositories",
+    "domain": "github.com"
+  },
+  {
+    "id": 157,
+    "url": "https://git.832008.xyz/aspnet",
+    "domain": "832008.xyz"
+  },
+  {
+    "id": 158,
+    "url": "http://download.5cedu.cn/",
+    "domain": "5cedu.cn"
+  },
+  {
+    "id": 159,
+    "url": "https://help.zenodo.org/guides/nih/element5",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 160,
+    "url": "https://blog.dataumbrella.org/esther-zenodo",
+    "domain": "dataumbrella.org"
+  },
+  {
+    "id": 161,
+    "url": "https://curation.clarin.eu/linkchecker",
+    "domain": "clarin.eu"
+  },
+  {
+    "id": 162,
+    "url": "https://figshare.com/articles/dataset/Test_Instances/14999907",
+    "domain": "figshare.com"
+  },
+  {
+    "id": 163,
+    "url": "https://figshare.com/articles/dataset/benchmark_tar_gz/25567482",
+    "domain": "figshare.com"
+  },
+  {
+    "id": 164,
+    "url": "https://figshare.com/articles/dataset/Benchmark_data/24884001",
+    "domain": "figshare.com"
+  },
+  {
+    "id": 165,
+    "url": "https://potassco.org/",
+    "domain": "potassco.org"
+  },
+  {
+    "id": 166,
+    "url": "https://github.com/orgs/community/discussions/171457",
+    "domain": "github.com"
+  },
+  {
+    "id": 167,
+    "url": "https://potassco.sourceforge.net/",
+    "domain": "sourceforge.net"
+  },
+  {
+    "id": 168,
+    "url": "https://www.rv-competition.org/benchmarks",
+    "domain": "rv-competition.org"
+  },
+  {
+    "id": 169,
+    "url": "https://dl.acm.org/doi/10.1145/3764386.3779616",
+    "domain": "acm.org"
+  },
+  {
+    "id": 170,
+    "url": "https://satcompetition.github.io/2020/downloads.html",
+    "domain": "github.io"
+  },
+  {
+    "id": 171,
+    "url": "https://aclanthology.org/2026.findings-acl.1268",
+    "domain": "aclanthology.org"
+  },
+  {
+    "id": 172,
+    "url": "https://benchmark.com.csitestatus.com/",
+    "domain": "csitestatus.com"
+  },
+  {
+    "id": 173,
+    "url": "https://www.sosy-lab.org/research/bib/All/index.html",
+    "domain": "sosy-lab.org"
+  },
+  {
+    "id": 174,
+    "url": "https://zenodo.org/records/15034421",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 175,
+    "url": "https://docs.catalyst.coop/pudl/en/latest/_modules/pudl/scripts/update_zenodo_dois.html",
+    "domain": "catalyst.coop"
+  },
+  {
+    "id": 176,
+    "url": "http://128.254.224.85/XZcFZGnZTYDZtHTToIhsiQ",
+    "domain": ""
+  },
+  {
+    "id": 177,
+    "url": "https://zenodo.org/records/21231425",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 178,
+    "url": "https://zenodo.org/records/13379892",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 179,
+    "url": "https://github.com/dotnet/aspnetcore/blob/main/docs/Benchmarks.md",
+    "domain": "github.com"
+  },
+  {
+    "id": 180,
+    "url": "https://github.com/asc-community/dotnet-benchmarks",
+    "domain": "github.com"
+  },
+  {
+    "id": 181,
+    "url": "https://github.com/microsoft/STATE-Bench/releases",
+    "domain": "github.com"
+  },
+  {
+    "id": 182,
+    "url": "https://github.com/github-community-projects/private-mirrors/releases",
+    "domain": "github.com"
+  },
+  {
+    "id": 183,
+    "url": "https://sv-comp.sosy-lab.org/2014/benchmarks.php",
+    "domain": "sosy-lab.org"
+  },
+  {
+    "id": 184,
+    "url": "https://www.spec.org/sfs2014/docs/usersguide.pdf",
+    "domain": "spec.org"
+  },
+  {
+    "id": 185,
+    "url": "https://logicprogramming.org/2011/06/bpsolvers-solutions-to-the-third-asp-competition-problems",
+    "domain": "logicprogramming.org"
+  },
+  {
+    "id": 186,
+    "url": "https://publikationen.bibliothek.kit.edu/1000151962/149528996",
+    "domain": "kit.edu"
+  },
+  {
+    "id": 187,
+    "url": "https://www.mat.unical.it/aspcomp2013/BenchmarkProblems",
+    "domain": "unical.it"
+  },
+  {
+    "id": 188,
+    "url": "http://www.zone-h.org/archive",
+    "domain": "zone-h.org"
+  },
+  {
+    "id": 189,
+    "url": "https://www.similarweb.com/website/annas-archive.org/competitors",
+    "domain": "similarweb.com"
+  },
+  {
+    "id": 190,
+    "url": "https://arxiv.org/",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 191,
+    "url": "https://ia801903.us.archive.org/13/items",
+    "domain": "archive.org"
+  },
+  {
+    "id": 192,
+    "url": "https://arxiv.org/pdf/1810.00041",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 193,
+    "url": "https://github.com/mikeagn/cec2013",
+    "domain": "github.com"
+  },
+  {
+    "id": 194,
+    "url": "https://github.com/rdehaan",
+    "domain": "github.com"
+  },
+  {
+    "id": 195,
+    "url": "https://scholar.archive.org/work/5ol43um2mfeybbtojhnwbrpr3i/access/wayback/https://core.ac.uk/download/pdf/30730901.pdf",
+    "domain": "archive.org"
+  },
+  {
+    "id": 196,
+    "url": "http://www.ispd.cc/contests/13/ispd2013_contest.html",
+    "domain": "ispd.cc"
+  },
+  {
+    "id": 197,
+    "url": "http://wayback.archive.org/",
+    "domain": "archive.org"
+  },
+  {
+    "id": 198,
+    "url": "https://www.reddit.com/r/DataHoarder/comments/1jp2fab/how_to_download_an_asp_browser_game_waybackmachine",
+    "domain": "reddit.com"
+  },
+  {
+    "id": 199,
+    "url": "https://gist.github.com/mildred/7a33bb9c263f025b59e6?permalink_comment_id=1910777",
+    "domain": "github.com"
+  },
+  {
+    "id": 200,
+    "url": "https://scholar.archive.org/work/dfcjplhqijhzlna7tsbqi7pmfy/access/wayback/https://iris.unige.it/retrieve/handle/11567/934453/252800/ijcaiASPsurvey18.pdf",
+    "domain": "archive.org"
+  },
+  {
+    "id": 201,
+    "url": "https://scholar.archive.org/work/vo64ugsqkva4vktvhic3b42ycu/access/wayback/http://www.dbai.tuwien.ac.at/research/project/dflat/papers/aspocp2014.pdf",
+    "domain": "archive.org"
+  },
+  {
+    "id": 202,
+    "url": "https://scholar.archive.org/work/k2itrujeozg2tac6qdsvuihp6i/access/wayback/https://ojs.aaai.org/index.php/AAAI/article/download/10682/10541",
+    "domain": "archive.org"
+  },
+  {
+    "id": 203,
+    "url": "https://github.com/abbodi1406/vcredist/blob/master/source_links/README.md",
+    "domain": "github.com"
+  },
+  {
+    "id": 204,
+    "url": "https://github.com/topics/answer-set-programming?l=answer+set+programming&o=asc&s=updated",
+    "domain": "github.com"
+  },
+  {
+    "id": 205,
+    "url": "https://arxiv.org/abs/1904.09134",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 206,
+    "url": "https://satcompetition.github.io/",
+    "domain": "github.io"
+  },
+  {
+    "id": 207,
+    "url": "https://satcompetition.github.io/2025/satcomp25slides.pdf",
+    "domain": "github.io"
+  },
+  {
+    "id": 208,
+    "url": "https://sv-comp.sosy-lab.org/2025/benchmarks.php",
+    "domain": "sosy-lab.org"
+  },
+  {
+    "id": 209,
+    "url": "https://github.com/satcompetition/2026",
+    "domain": "github.com"
+  },
+  {
+    "id": 210,
+    "url": "https://smt-comp.github.io/2026/benchmark_submission",
+    "domain": "github.io"
+  },
+  {
+    "id": 211,
+    "url": "https://test-comp.sosy-lab.org/2026/benchmarks.php",
+    "domain": "sosy-lab.org"
+  },
+  {
+    "id": 212,
+    "url": "https://sv-comp.sosy-lab.org/2026",
+    "domain": "sosy-lab.org"
+  },
+  {
+    "id": 213,
+    "url": "https://asponline.com/awards/submit-your-site",
+    "domain": "asponline.com"
+  },
+  {
+    "id": 214,
+    "url": "http://45.136.13.115:8083/aspnet/Benchmarks/issues",
+    "domain": ""
+  },
+  {
+    "id": 215,
+    "url": "https://asponline.com/top-ten-reports-available",
+    "domain": "asponline.com"
+  },
+  {
+    "id": 216,
+    "url": "https://asponline.com/awards",
+    "domain": "asponline.com"
+  },
+  {
+    "id": 217,
+    "url": "https://archive.org/download/old_benchmarks",
+    "domain": "archive.org"
+  },
+  {
+    "id": 218,
+    "url": "https://dl.acm.org/",
+    "domain": "acm.org"
+  },
+  {
+    "id": 219,
+    "url": "https://github.com/alpha-asp/Alpha",
+    "domain": "github.com"
+  },
+  {
+    "id": 220,
+    "url": "https://scholar.archive.org/work/dfcjplhqijhzlna7tsbqi7pmfy/access/wayback/https%3A//iris.unige.it/retrieve/handle/11567/934453/252800/ijcaiASPsurvey18.pdf",
+    "domain": "archive.org"
+  },
+  {
+    "id": 221,
+    "url": "https://gitlab.com/sosy-lab/benchmarking/competition-scripts/tree/svcomp26",
+    "domain": "gitlab.com"
+  },
+  {
+    "id": 222,
+    "url": "https://gitlab.com/sosy-lab/benchmarking/competition-scripts/-/tree/svcomp22",
+    "domain": "gitlab.com"
+  },
+  {
+    "id": 223,
+    "url": "https://gitlab.com/sosy-lab/test-comp/bench-defs",
+    "domain": "gitlab.com"
+  },
+  {
+    "id": 224,
+    "url": "https://scholar.archive.org/work/5ol43um2mfeybbtojhnwbrpr3i/access/wayback/https%3A//core.ac.uk/download/pdf/30730901.pdf",
+    "domain": "archive.org"
+  },
+  {
+    "id": 225,
+    "url": "https://data-repository-finder.ll.mit.edu/repositories/24",
+    "domain": "mit.edu"
+  },
+  {
+    "id": 226,
+    "url": "https://zenodo.org/records/18268331",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 227,
+    "url": "https://zenodo.org/records/17355839",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 228,
+    "url": "https://zenodo.org/records/16684054",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 229,
+    "url": "https://zenodo.org/?ref=content.1729.com",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 230,
+    "url": "https://zenodo.org/records/14211838",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 231,
+    "url": "https://zenodo.org/records/15825325",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 232,
+    "url": "https://zenodo.org/records/17566522",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 233,
+    "url": "https://zenodo.org/records/15827289",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 234,
+    "url": "https://zenodo.org/records/51902",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 235,
+    "url": "https://zenodo.org/records/15546909",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 236,
+    "url": "https://github.com/zenodo/zenodo",
+    "domain": "github.com"
+  },
+  {
+    "id": 237,
+    "url": "http://www.openaire.eu/zenodo-guide",
+    "domain": "openaire.eu"
+  },
+  {
+    "id": 238,
+    "url": "https://shipapis.dev/api/zenodo",
+    "domain": "shipapis.dev"
+  },
+  {
+    "id": 239,
+    "url": "https://figshare.com/",
+    "domain": "figshare.com"
+  },
+  {
+    "id": 240,
+    "url": "https://dblp.org/db/conf/asplos/asplos2026-2.html",
+    "domain": "dblp.org"
+  },
+  {
+    "id": 241,
+    "url": "https://figshare.com/articles/dataset/Source_data_and_processed_data/19243722",
+    "domain": "figshare.com"
+  },
+  {
+    "id": 242,
+    "url": "https://pypi.org/project/figshare-get",
+    "domain": "pypi.org"
+  },
+  {
+    "id": 243,
+    "url": "https://zenodo.org/records/15758501",
+    "domain": "zenodo.org"
+  },
+  {
+    "id": 244,
+    "url": "https://github.com/nismod/figshare_get",
+    "domain": "github.com"
+  },
+  {
+    "id": 245,
+    "url": "https://figshare.com/articles/software/Code_and_Data_for_Hard-Constrained_Semi-Analytical_Kolmogorov_Arnold_Networks_for_Strongly_Nonlinear_Dispersive_PDEs_and_Inverse_Parameter_Identification/33870463",
+    "domain": "figshare.com"
+  },
+  {
+    "id": 246,
+    "url": "https://www.cambridge.org/core/journals/theory-and-practice-of-logic-programming/article/direct-encoding-of-declare-constraints-in-asp/0D0D0DF3F7E74A1634B0EE97DADD4CF2",
+    "domain": "cambridge.org"
+  },
+  {
+    "id": 247,
+    "url": "https://github.xubaoge.com/aspnet",
+    "domain": "xubaoge.com"
+  }
+]

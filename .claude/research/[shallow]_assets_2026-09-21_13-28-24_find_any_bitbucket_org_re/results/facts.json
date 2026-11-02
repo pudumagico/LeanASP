@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "subject": "knowlp/asp-coreference-benchmark",
+    "value": "is hosted at bitbucket.org/knowlp/asp-coreference-benchmark",
+    "evidence_snippet": "bitbucket.org knowlp / asp-coreference-benchmark asp-coreference-benchmark Pull requests Clone Repository actions source:master Filter files Files Having trouble showing that directory",
+    "rationale": "Provides an exact Bitbucket repository URL for an ASP benchmark, fulfilling the objective to locate Bitbucket repositories referenced in scholarly or technical sources.",
+    "theme": "asp-benchmarks-repos",
+    "citation_id": 15,
+    "metadata": null
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "subject": "Official Problem Suite",
+    "value": "provides the ASPCOMP 2013 encodings, samples and checkers as a .tar.gz file of approx. 256 MB",
+    "evidence_snippet": "# Official Problem Suite\nPlease note that this is an old page. ... For your convenience, please find the whole benchmark suite (i.e., encodings, samples and checkers) HERE:\n* ASPCOMP 2013: encodings, samples, checkers (.tar.gz file, approx. 256MB)",
+    "rationale": "Identifies a source for the ASP Competition 2013 benchmark suite, showing that the official encodings are hosted on the university site rather than on gitlab.com or bitbucket.org, highlighting the need to locate alternative repository hosts as required by the query.",
+    "theme": "asp-benchmark-source",
+    "citation_id": 18,
+    "metadata": null
+  },
+  {
+    "id": 2,
+    "subject": "potassco/asp-planning-benchmarks",
+    "value": "contains ASP planning benchmarks from ASP Competitions",
+    "evidence_snippet": "This repository contains ASP Planning problems.\nSo far, all of them are from ASP Competitions.",
+    "rationale": "Indicates that the repository \"potassco/asp-planning-benchmarks\" contains ASP competition benchmark instances, but it is also on github.com and thus not a qualifying source for the query.",
+    "theme": "asp-benchmark-repositories",
+    "citation_id": 4,
+    "metadata": null
+  },
+  {
+    "id": 3,
+    "subject": "potassco/benchmark-tool",
+    "value": "is hosted on github.com",
+    "evidence_snippet": "github.com\n\n# potassco/benchmark-tool",
+    "rationale": "Shows that the repository \"potassco/benchmark-tool\" is hosted on github.com, which does not meet the query's requirement for gitlab.com or bitbucket.org URLs.",
+    "theme": "asp-benchmark-repositories",
+    "citation_id": 23,
+    "metadata": null
+  }
+]

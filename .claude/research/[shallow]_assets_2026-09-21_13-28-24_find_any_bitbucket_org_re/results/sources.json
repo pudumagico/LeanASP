@@ -1,0 +1,177 @@
+[
+  {
+    "id": 1,
+    "url": "https://ceur-ws.org/Vol-281/26-37.pdf",
+    "domain": "ceur-ws.org"
+  },
+  {
+    "id": 2,
+    "url": "https://arxiv.org/html/1907.09402v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 3,
+    "url": "https://www.semanticscholar.org/paper/25b7f037979fece0ca4c316ff96ebbb27cb36bfc",
+    "domain": "semanticscholar.org"
+  },
+  {
+    "id": 4,
+    "url": "https://github.com/LOGO-CUHKSZ/ASP",
+    "domain": "github.com"
+  },
+  {
+    "id": 5,
+    "url": "https://ojs.aaai.org/index.php/AAAI/article/view/38975/42937",
+    "domain": "aaai.org"
+  },
+  {
+    "id": 6,
+    "url": "http://168.138.51.227:8088/mathiashofer/aspsolver",
+    "domain": ""
+  },
+  {
+    "id": 7,
+    "url": "https://www.sciencedirect.com/science/article/pii/S0957417422009101",
+    "domain": "sciencedirect.com"
+  },
+  {
+    "id": 8,
+    "url": "https://arxiv.org/abs/2202.05793",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 9,
+    "url": "https://www.researchgate.net/publication/220986037_Engineering_an_Incremental_ASP_Solver",
+    "domain": "researchgate.net"
+  },
+  {
+    "id": 10,
+    "url": "https://github.com/joshuaguerin/Answer-Set-Programming-Algorithms",
+    "domain": "github.com"
+  },
+  {
+    "id": 11,
+    "url": "https://github.com/asptools",
+    "domain": "github.com"
+  },
+  {
+    "id": 12,
+    "url": "https://github.com/OWASP/ASVS/blob/master/5.0/docs_en/en",
+    "domain": "github.com"
+  },
+  {
+    "id": 13,
+    "url": "https://bitbucket.org/AnjaPetkovic/workspace/repositories",
+    "domain": "bitbucket.org"
+  },
+  {
+    "id": 14,
+    "url": "https://bitbucket.org/rvprasad/workspace/repositories",
+    "domain": "bitbucket.org"
+  },
+  {
+    "id": 15,
+    "url": "https://bitbucket.org/knowlp/asp-coreference-benchmark",
+    "domain": "bitbucket.org"
+  },
+  {
+    "id": 16,
+    "url": "https://github.com/asptools/benchmarks",
+    "domain": "github.com"
+  },
+  {
+    "id": 17,
+    "url": "https://github.com/potassco/asp-planning-benchmarks",
+    "domain": "github.com"
+  },
+  {
+    "id": 18,
+    "url": "https://github.com/szeider/asp-bench",
+    "domain": "github.com"
+  },
+  {
+    "id": 19,
+    "url": "https://www.mat.unical.it/aspcomp2013",
+    "domain": "unical.it"
+  },
+  {
+    "id": 20,
+    "url": "https://www.mat.unical.it/aspcomp2014",
+    "domain": "unical.it"
+  },
+  {
+    "id": 21,
+    "url": "https://github.com/aspnet/benchmarks",
+    "domain": "github.com"
+  },
+  {
+    "id": 22,
+    "url": "https://bitbucket.org/product",
+    "domain": "bitbucket.org"
+  },
+  {
+    "id": 23,
+    "url": "https://dtai.cs.kuleuven.be/events/ASP-competition/encodings.shtml",
+    "domain": "kuleuven.be"
+  },
+  {
+    "id": 24,
+    "url": "https://github.com/potassco/benchmark-collection",
+    "domain": "github.com"
+  },
+  {
+    "id": 25,
+    "url": "https://www.sciencedirect.com/science/article/pii/S0004370215001447",
+    "domain": "sciencedirect.com"
+  },
+  {
+    "id": 26,
+    "url": "https://gitlab.com/sosy-lab/benchmarking/competition-scripts",
+    "domain": "gitlab.com"
+  },
+  {
+    "id": 27,
+    "url": "https://arxiv.org/html/2604.22306v1",
+    "domain": "arxiv.org"
+  },
+  {
+    "id": 28,
+    "url": "https://github.com/windperson/DemoAspNetCoreMacroBenchmark",
+    "domain": "github.com"
+  },
+  {
+    "id": 29,
+    "url": "https://github.com/potassco-asp-course/encoding",
+    "domain": "github.com"
+  },
+  {
+    "id": 30,
+    "url": "https://christianliebel.com/2017/08/aspnet-core-20-to-acr-via-bitbucket",
+    "domain": "christianliebel.com"
+  },
+  {
+    "id": 31,
+    "url": "https://par.nsf.gov/biblio/10379366",
+    "domain": "nsf.gov"
+  },
+  {
+    "id": 32,
+    "url": "https://github.com/whatwg/encoding/blob/main/encoding.bs",
+    "domain": "github.com"
+  },
+  {
+    "id": 33,
+    "url": "https://deepblue.lib.umich.edu/bitstreams/eec8906d-56a3-4bb4-9cb7-e593bcc7c808/download",
+    "domain": "umich.edu"
+  },
+  {
+    "id": 34,
+    "url": "https://asplang.bitbucket.io/",
+    "domain": "bitbucket.io"
+  },
+  {
+    "id": 35,
+    "url": "https://bitbucket.org/sulab/workspace/repositories",
+    "domain": "bitbucket.org"
+  }
+]

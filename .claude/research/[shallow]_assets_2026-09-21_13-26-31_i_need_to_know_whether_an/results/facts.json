@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "subject": "ASP Competition problem instances",
+    "value": "can be downloaded as a tar.gzip file of size 45 MB",
+    "evidence_snippet": "Encodings of Benchmarks ASP Competition Problem instances The collection of all problem instances can be downloaded now, as a tar.gzip file: Problem instances(45 Mb) Encodings of",
+    "rationale": "Provides a source indicating that benchmark problem instances for an ASP Competition are available for download, addressing the request for a download location.",
+    "theme": "asp-benchmark-download",
+    "citation_id": 2,
+    "metadata": null
+  },
+  {
+    "id": 2,
+    "subject": "The seventh Answer Set Programming Competition",
+    "value": "was held in 2020",
+    "evidence_snippet": "The seventh Answer Set Programming Competition: Design and results, Theory and Practice of Logic Programming 20 (2020) 176\u2013204.",
+    "rationale": "Confirms that an ASP Competition occurred after the 2019 event, establishing continuity of the series in 2020.",
+    "theme": "asp-competition",
+    "citation_id": 10,
+    "metadata": null
+  },
+  {
+    "id": 3,
+    "subject": "ASP Competition",
+    "value": "problem instances can be downloaded as a tar.gz file (45\u202fMB) from dtai.cs.kuleuven.be",
+    "evidence_snippet": "Encodings of Benchmarks ASP Competition Problem instances The collection of all problem instances can be downloaded now, as a tar.gzip file: Problem instances(45 Mb) Encodings of",
+    "rationale": "Provides a concrete download location for ASP Competition benchmark instances, which likely include the 2019 challenge files the user is seeking.",
+    "theme": "asp-benchmark-download",
+    "citation_id": 2,
+    "metadata": null
+  },
+  {
+    "id": 4,
+    "subject": "potassco/asp-planning-benchmarks",
+    "value": "contains ASP planning benchmarks from ASP Competitions",
+    "evidence_snippet": "# potassco/asp-planning-benchmarks\n- Page: GitHub repository\n- URL: https://github.com/potassco/asp-planning-benchmarks\n- Description: A repository of ASP planning benchmarks\n...\nThis repository contains ASP Planning problems.\nSo far, all of them are from ASP Competitions.",
+    "rationale": "Shows that a public GitHub repository hosts ASP planning benchmarks originating from ASP Competitions, offering another source for benchmark data.",
+    "theme": "asp-competition",
+    "citation_id": 12,
+    "metadata": null
+  },
+  {
+    "id": 5,
+    "subject": "ASP Challenge 2019",
+    "value": "has a dedicated Google Sites page",
+    "evidence_snippet": "ASP Challenge 2019 \u00b7 Home \u00b7 Information \u00b7 for Problem Providers \u00b7 for Participants \u00b7 Problem Domains \u00b7 Important Dates \u00b7 Rules \u00b7 WAC Workshop \u00b7 Call for papers.",
+    "rationale": "Identifies the location of the ASP Challenge 2019 information pages, helping the user locate the official site for the 2019 benchmark materials.",
+    "theme": "asp-benchmark-download",
+    "citation_id": 13,
+    "metadata": null
+  },
+  {
+    "id": 6,
+    "subject": "ASP Competition",
+    "value": "offers a tar.gz file (45\u202fMB) containing all problem instances for download",
+    "evidence_snippet": "Encodings of Benchmarks ASP Competition Problem instances The collection of all problem instances can be downloaded now, as a tar.gzip file: Problem instances(45 Mb) Encodings of",
+    "rationale": "Provides a concrete location where ASP Competition problem instances can be downloaded, addressing the need for a benchmark download URL.",
+    "theme": "asp-benchmark-download",
+    "citation_id": 2,
+    "metadata": null
+  },
+  {
+    "id": 7,
+    "subject": "ASP Challenge 2019",
+    "value": "was organized jointly by Technische Universit\u00e4t Wien (Austria) and the University of Genoa (Italy)",
+    "evidence_snippet": "The Answer Set Programming Challenge 2019 will be run jointly among the Technische Universit\u00e4t Wien (Austria) and the University of Genoa (Italy),",
+    "rationale": "Identifies the organizers of the ASP Challenge 2019, satisfying the query\u2019s request for who ran the latest known event.",
+    "theme": "asp-competition",
+    "citation_id": 11,
+    "metadata": null
+  },
+  {
+    "id": 8,
+    "subject": "ASP Challenge 2019 participant page",
+    "value": "provides a tar.gz archive with all benchmark files and solvers for participants",
+    "evidence_snippet": "ASP Challenge 2019 - for Participants This page describes how to participate in the challenge as someone who wants to solve problems. .tar or .tar.gz file. It contains all solvers, other binaries,",
+    "rationale": "Notes that the ASP Challenge 2019 participant page offers a tar.gz archive of benchmark files, helping locate the 2019 benchmark download.",
+    "theme": "asp-benchmark-download",
+    "citation_id": 14,
+    "metadata": null
+  },
+  {
+    "id": 9,
+    "subject": "Problem instances",
+    "value": "can be downloaded now as a tar.gzip file from dtai.cs.kuleuven.be",
+    "evidence_snippet": "Encodings of Benchmarks ASP Competition Problem instances The collection of all problem instances can be downloaded now, as a tar.gzip file: Problem instances(45 Mb) Encodings of",
+    "rationale": "Provides the location where the ASP Challenge 2019 benchmark problem instances can be downloaded, addressing the user's request for a concrete URL to obtain the files.",
+    "theme": "asp-benchmark-download",
+    "citation_id": 2,
+    "metadata": null
+  },
+  {
+    "id": 10,
+    "subject": "potassco/asp-planning-benchmarks repository",
+    "value": "contains benchmark problems from ASP Competitions",
+    "evidence_snippet": "This repository contains ASP Planning problems. So far, all of them are from ASP Competitions.",
+    "rationale": "Identifies an additional source that hosts benchmark files from ASP Competitions, offering an alternative download location for the user.",
+    "theme": "asp-competition",
+    "citation_id": 12,
+    "metadata": null
+  },
+  {
+    "id": 11,
+    "subject": "ASP Competition",
+    "value": "problem instances are downloadable as a tar.gz file of size 45 MB",
+    "evidence_snippet": "ASP Competition Problem instances The collection of all problem instances can be downloaded now, as a tar.gzip file: Problem instances(45 Mb)",
+    "rationale": "Provides the URL for downloading benchmark instances of the ASP Competition, addressing the user's request for a download location.",
+    "theme": "asp-benchmark-download",
+    "citation_id": 2,
+    "metadata": null
+  },
+  {
+    "id": 12,
+    "subject": "ASP Challenge 2019",
+    "value": "offers a tar or tar.gz file containing all solvers and binaries for participants",
+    "evidence_snippet": "ASP Challenge 2019 - for Participants\nThis page describes how to participate in the challenge as someone who wants to solve problems. .tar or .tar.gz file. It contains all solvers, other binaries,",
+    "rationale": "Indicates the download resource mentioned on the ASP Challenge 2019 page, helping locate the benchmark files.",
+    "theme": "asp-benchmark-download",
+    "citation_id": 14,
+    "metadata": null
+  },
+  {
+    "id": 13,
+    "subject": "ASP Competition",
+    "value": "offers a downloadable tar.gzip file of problem instances (45\u202fMB) together with their encodings",
+    "evidence_snippet": "Encodings of Benchmarks\nASP Competition Problem instances The collection of all problem instances can be downloaded now, as a tar.gzip file: Problem instances(45 Mb) Encodings of",
+    "rationale": "Provides a URL (dtai.cs.kuleuven.be) where ASP Competition problem instances and encodings can be downloaded, fulfilling the request for a location to obtain benchmark files for the competition series.",
+    "theme": "asp-benchmark-download",
+    "citation_id": 2,
+    "metadata": null
+  },
+  {
+    "id": 14,
+    "subject": "ASP Challenge 2019",
+    "value": "offers a .tar or .tar.gz file that contains all solvers and other binaries for participants",
+    "evidence_snippet": "ASP Challenge 2019 - for Participants\nThis page describes how to participate in the challenge as someone who wants to solve problems. .tar or .tar.gz file. It contains all solvers, other binaries,",
+    "rationale": "Identifies the download package available for participants of the ASP Challenge 2019, which answers the query about where the 2019 benchmark instances can be obtained.",
+    "theme": "asp-benchmark-download",
+    "citation_id": 14,
+    "metadata": null
+  }
+]

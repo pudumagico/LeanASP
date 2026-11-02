@@ -1,1 +1,14 @@
 /.lake
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+.next/
+.lake/
+.ruff_cache/
+.pytest_cache/
+.env
+.env.*
+!.env.example

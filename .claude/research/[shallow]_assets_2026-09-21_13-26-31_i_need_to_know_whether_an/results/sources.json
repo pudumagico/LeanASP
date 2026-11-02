@@ -1,0 +1,172 @@
+[
+  {
+    "id": 1,
+    "url": "https://dl.acm.org/doi/abs/10.5555/3207692.3207694",
+    "domain": "acm.org"
+  },
+  {
+    "id": 2,
+    "url": "https://dtai.cs.kuleuven.be/events/ASP-competition/encodings.shtml",
+    "domain": "kuleuven.be"
+  },
+  {
+    "id": 3,
+    "url": "https://www.mat.unical.it/aspcomp2013/OfficialProblemSuite",
+    "domain": "unical.it"
+  },
+  {
+    "id": 4,
+    "url": "https://www.mat.unical.it/aspcomp2014",
+    "domain": "unical.it"
+  },
+  {
+    "id": 5,
+    "url": "https://aspenchallenge.org/2026/07",
+    "domain": "aspenchallenge.org"
+  },
+  {
+    "id": 6,
+    "url": "https://www.spec.org/gwpg/pastissues/Dec1_20/downloadindex.html",
+    "domain": "spec.org"
+  },
+  {
+    "id": 7,
+    "url": "https://scispace.com/pdf/the-sixth-answer-set-programming-competition-2tw3teuh74.pdf",
+    "domain": "scispace.com"
+  },
+  {
+    "id": 8,
+    "url": "https://test-comp.sosy-lab.org/2020/benchmarks.php",
+    "domain": "sosy-lab.org"
+  },
+  {
+    "id": 9,
+    "url": "https://www.codabench.org/competitions/10857",
+    "domain": "codabench.org"
+  },
+  {
+    "id": 10,
+    "url": "https://ceur-ws.org/Vol-2973/paper_285.pdf",
+    "domain": "ceur-ws.org"
+  },
+  {
+    "id": 11,
+    "url": "https://sites.google.com/view/aspcomp2019",
+    "domain": "google.com"
+  },
+  {
+    "id": 12,
+    "url": "https://github.com/potassco/asp-planning-benchmarks",
+    "domain": "github.com"
+  },
+  {
+    "id": 13,
+    "url": "https://sites.google.com/view/aspcomp2019/problem-domains",
+    "domain": "google.com"
+  },
+  {
+    "id": 14,
+    "url": "https://sites.google.com/view/aspcomp2019/information/for-participants",
+    "domain": "google.com"
+  },
+  {
+    "id": 15,
+    "url": "https://github.com/aspnet/benchmarks",
+    "domain": "github.com"
+  },
+  {
+    "id": 16,
+    "url": "https://github.com/windperson/DemoAspNetCoreMacroBenchmark",
+    "domain": "github.com"
+  },
+  {
+    "id": 17,
+    "url": "https://github.com/szeider/asp-bench/blob/main/README.md",
+    "domain": "github.com"
+  },
+  {
+    "id": 18,
+    "url": "http://45.136.13.115:8083/aspnet/Benchmarks",
+    "domain": ""
+  },
+  {
+    "id": 19,
+    "url": "https://asponline.com/events",
+    "domain": "asponline.com"
+  },
+  {
+    "id": 20,
+    "url": "https://asponline.com/asp-research-2",
+    "domain": "asponline.com"
+  },
+  {
+    "id": 21,
+    "url": "https://sites.google.com/view/aspcomp2019/information",
+    "domain": "google.com"
+  },
+  {
+    "id": 22,
+    "url": "https://www.w3schools.com/asp/met_urlencode.asp",
+    "domain": "w3schools.com"
+  },
+  {
+    "id": 23,
+    "url": "https://www.w3schools.com/tags/ref_urlencode.ASP",
+    "domain": "w3schools.com"
+  },
+  {
+    "id": 24,
+    "url": "https://www.binaryintellect.net/articles/440d70a2-4c78-4487-81cf-644aeb82efac.aspx",
+    "domain": "binaryintellect.net"
+  },
+  {
+    "id": 25,
+    "url": "https://www.cliffsnotes.com/study-notes/24015093",
+    "domain": "cliffsnotes.com"
+  },
+  {
+    "id": 26,
+    "url": "http://www.wikicfp.com/cfp/program?id=241",
+    "domain": "wikicfp.com"
+  },
+  {
+    "id": 27,
+    "url": "https://dl.acm.org/conference/aspdac/proceedings",
+    "domain": "acm.org"
+  },
+  {
+    "id": 28,
+    "url": "https://www.aspdac.com/aspdac2026",
+    "domain": "aspdac.com"
+  },
+  {
+    "id": 29,
+    "url": "https://proceedings.kr.org/2024/30",
+    "domain": "kr.org"
+  },
+  {
+    "id": 30,
+    "url": "https://www.asp-architekten.de/en/office/competitions",
+    "domain": "asp-architekten.de"
+  },
+  {
+    "id": 31,
+    "url": "https://sites.google.com/view/aspcomp2019/wac-workshop/call-for-papers",
+    "domain": "google.com"
+  },
+  {
+    "id": 32,
+    "url": "https://asp-inc.com/archives-2/page/3?et_blog=",
+    "domain": "asp-inc.com"
+  },
+  {
+    "id": 33,
+    "url": "https://asp-inc.com/archives-2",
+    "domain": "asp-inc.com"
+  },
+  {
+    "id": 34,
+    "url": "https://asp-inc.com/category/press-releases",
+    "domain": "asp-inc.com"
+  }
+]

@@ -1,0 +1,832 @@
+[
+  {
+    "id": 1,
+    "subject": "ASPCOMP 2013",
+    "value": "offers encodings, samples, and checkers as a tar.gz file of approx. 256\u202fMB via a download link on the page",
+    "evidence_snippet": "* ASPCOMP 2013: encodings, samples, checkers (.tar.gz file, approx. 256MB)",
+    "rationale": "Provides a direct download for the ASP Competition 2013 benchmark suite encodings, samples, and checkers, satisfying the request for download locations for 2013.",
+    "theme": "download-location",
+    "citation_id": 1,
+    "metadata": null
+  },
+  {
+    "id": 2,
+    "subject": "ASPCOMP 2013",
+    "value": "provides a web page listing the instances, referenced in the Instance Set Section",
+    "evidence_snippet": "* ASPCOMP 2013: instances (web page) - link is reported also in the Instance Set Section of this page",
+    "rationale": "Identifies where the ASP Competition 2013 instance set can be accessed, addressing the query for instance download URLs for 2013.",
+    "theme": "download-location",
+    "citation_id": 1,
+    "metadata": null
+  },
+  {
+    "id": 3,
+    "subject": "Alternative encodings compatible with Gringo\u202f3",
+    "value": "are available for download",
+    "evidence_snippet": "* Alternative encodings compatible with Gringo 3: download",
+    "rationale": "Shows that alternative encodings compatible with Gringo\u202f3 are available for download, expanding the set of possible sources for 2013 encodings.",
+    "theme": "download-location",
+    "citation_id": 1,
+    "metadata": null
+  },
+  {
+    "id": 4,
+    "subject": "Alternative encodings compatible with WASP",
+    "value": "are available for download",
+    "evidence_snippet": "* Alternative encodings compatible with WASP: download",
+    "rationale": "Shows that alternative encodings compatible with WASP are available for download, providing additional repository options for 2013 benchmarks.",
+    "theme": "download-location",
+    "citation_id": 1,
+    "metadata": null
+  },
+  {
+    "id": 5,
+    "subject": "full instance set",
+    "value": "was made available on August\u202f7th,\u202f2013",
+    "evidence_snippet": "* Aug 7th, 2013. The full instance set is now available",
+    "rationale": "Establishes the release date of the full instance set for ASP Competition 2013, useful for locating the correct archive version.",
+    "theme": "availability-date",
+    "citation_id": 2,
+    "metadata": null
+  },
+  {
+    "id": 6,
+    "subject": "ASPCOMP 2014 benchmark suite",
+    "value": "includes domains such as Labyrinth and Stable Marriage with updated ASP\u2011Core\u20112 encodings",
+    "evidence_snippet": "## Benchmark Suite\n| **Domain** | **P** | **2013 Encoding** - ( **Track** ) | **2014 Encoding** - ( **Track** ) |\n| Labyrinth | D | basic, non-tight (1) | basic, non-tight (1) |\n| Stable Marriage | D | basic (1) | basic (1) |",
+    "rationale": "Describes the content of the ASP Competition 2014 benchmark suite, indicating that encodings for that year exist and are compliant with ASP\u2011Core\u20112.",
+    "theme": "benchmark-content",
+    "citation_id": 5,
+    "metadata": null
+  },
+  {
+    "id": 7,
+    "subject": "problem instances collection",
+    "value": "can be downloaded as a tar.gzip file of about 45\u202fMB",
+    "evidence_snippet": "Problem instances can be downloaded now, as a tar.gzip file: Problem instances(45 Mb) Encodings of",
+    "rationale": "Indicates that a collection of problem instances for the ASP Competition can be downloaded as a tar.gz file, providing a generic download point for benchmark data.",
+    "theme": "download-location",
+    "citation_id": 6,
+    "metadata": null
+  },
+  {
+    "id": 8,
+    "subject": "ASP Competition 2013 website",
+    "value": "is located at http://aspcomp2013.mat.unical.it/",
+    "evidence_snippet": "http://aspcomp2013.mat.unical.it/",
+    "rationale": "Provides a concrete URL for the official ASP Competition 2013 website, fulfilling the request for concrete download locations.",
+    "theme": "official-website",
+    "citation_id": 9,
+    "metadata": null
+  },
+  {
+    "id": 9,
+    "subject": "The Fifth ASP Competition",
+    "value": "reused benchmark domains from the 2013 edition",
+    "evidence_snippet": "The Fifth ASP Competition, held in 2014, featured 26 benchmark domains that had been submitted to earlier editions already, mainly in 2013",
+    "rationale": "Confirms that the Fifth ASP Competition (2014) reused benchmark domains from the 2013 edition, indicating the existence of benchmark suites for those years.",
+    "theme": "competition-details",
+    "citation_id": 13,
+    "metadata": null
+  },
+  {
+    "id": 10,
+    "subject": "Zenodo record 10.5281/zenodo.8179111",
+    "value": "offers a zip file of ASP benchmarks at the persistent URL https://doi.org/10.5281/zenodo.8179111",
+    "evidence_snippet": "Target URL\n\n```\nhttps://doi.org/10.5281/zenodo.8179111\n```",
+    "rationale": "Provides a Zenodo DOI that hosts a zip archive of ASP benchmarks, which can be used to download benchmark instances and encodings.",
+    "theme": "zenodo-datasets",
+    "citation_id": 15,
+    "metadata": null
+  },
+  {
+    "id": 11,
+    "subject": "Zenodo record 10.5281/zenodo.18062939",
+    "value": "contains the ASP\u2011Bench dataset at the persistent URL https://doi.org/10.5281/zenodo.18062939",
+    "evidence_snippet": "The ASP\u2011Bench benchmark set ... are available at Zenodo 17 .",
+    "rationale": "Identifies another Zenodo DOI that contains the ASP\u2011Bench benchmark suite, providing additional download location for ASP competition related benchmarks.",
+    "theme": "zenodo-datasets",
+    "citation_id": 16,
+    "metadata": null
+  },
+  {
+    "id": 12,
+    "subject": "Answer Set Programming Modeling Competition",
+    "value": "provides a zip file containing the tasksheet, instances, and sample solutions",
+    "evidence_snippet": "* Tasksheet, instances, and sample solutions for the modeling competition available here (.zip file)",
+    "rationale": "The user asked for concrete URLs or download locations for ASP Competition benchmark suites. This fact provides a concrete download resource for the 2014 modeling competition, directly answering the query for 2014 benchmark instances and encodings.",
+    "theme": "download-location",
+    "citation_id": 5,
+    "metadata": null
+  },
+  {
+    "id": 13,
+    "subject": "ASP Planning Benchmarks repository",
+    "value": "hosts the original ASP competition encodings in a file named `encoding_old.asp`",
+    "evidence_snippet": "* A file `encoding_old.asp' with the original encoding of the ASP competition.",
+    "rationale": "The query requests GitHub mirrors of ASP Competition benchmark suites. This fact identifies a GitHub repository that hosts the original ASP competition encodings, satisfying the request for a GitHub mirror source.",
+    "theme": "github-mirrors",
+    "citation_id": 27,
+    "metadata": null
+  },
+  {
+    "id": 14,
+    "subject": "ASP-Comp (2015)",
+    "value": "is hosted at http://aspcomp2015.dibris.unige.it",
+    "evidence_snippet": "ASP-Comp (2015). _The Sixth Answer Set Programming Competition_ . http://aspcomp2015. dibris.unige.it.",
+    "rationale": "Gives the official website URL for the ASP Competition 2015 benchmark suite, satisfying the need for a concrete download location for the 2015 benchmarks.",
+    "theme": "download-location-2015",
+    "citation_id": 28,
+    "metadata": null
+  },
+  {
+    "id": 15,
+    "subject": "10.6084/m9.figshare.19448408",
+    "value": "offers a downloadable dataset of size 2.21\u202fGB via the Figshare DOI https://doi.org/10.6084/m9.figshare.19448408",
+    "evidence_snippet": "# download data\nExpand\n* https://doi.org/10.6084/m9.figshare.19448408\nCopy identifier URL to clipboard Identifier Info\nCite Download (2.21 GB) Share Embed\ndataset",
+    "rationale": "Provides a concrete Figshare archive URL containing ASP Competition benchmark instances and encodings, directly answering the request for Figshare repositories.",
+    "theme": "figshare-archives",
+    "citation_id": 37,
+    "metadata": null
+  },
+  {
+    "id": 16,
+    "subject": "potassco/asp-planning-benchmarks",
+    "value": "hosts benchmark families from the 2015 and 2017 ASP competitions, providing instances and encodings",
+    "evidence_snippet": "The families are those of the 2015 ASP competition (except for track 4) and those of the 2017 ASP competition. Only decision and optimization problems were",
+    "rationale": "Provides a concrete GitHub mirror that hosts the benchmark families for the ASP Competition 2015 and 2017, directly answering the request for repository URLs containing instances and encodings.",
+    "theme": "github-mirrors",
+    "citation_id": 27,
+    "metadata": null
+  },
+  {
+    "id": 17,
+    "subject": "potassco/asp-planning-benchmarks",
+    "value": "contains the original ASP competition encodings in files named `encoding_old.asp` for each benchmark class",
+    "evidence_snippet": "* A file `encoding_old.asp' with the original encoding of the ASP competition. Example call:",
+    "rationale": "Shows that the same GitHub repository provides the original competition encodings, satisfying the need for official encoding files for the ASP Competition benchmarks.",
+    "theme": "original-encodings",
+    "citation_id": 27,
+    "metadata": null
+  },
+  {
+    "id": 18,
+    "subject": "instance-selector.zip",
+    "value": "provides a zip file containing the benchmark instances and encodings for ASP Competition 2014",
+    "evidence_snippet": "here(https://www.mat.unical.it/aspcomp2014/FrontPage?action=AttachFile&do=upload_form&ticket=006a542b56.66ccd21e65b4c1f57ce59f3576460cda31599481&target=instance-selector.zip \"Upload new attachment \"instance-selector.zip\"\")",
+    "rationale": "Provides a concrete download URL for the ASP Competition 2014 benchmark instances and encodings, fulfilling the objective to locate an official download link for the 2014 suite.",
+    "theme": "download-location-2014",
+    "citation_id": 5,
+    "metadata": null
+  },
+  {
+    "id": 19,
+    "subject": "ASP Competition benchmark material",
+    "value": "is published under a limited usage license upon request of competitors",
+    "evidence_snippet": "On request of competitors, material will be published under an explicit 'limited usage license' (e.g. usage of binaries for academic purposes only), and can be properly watermarked (e.g. scripts and systems' banners can include explicit mention of the Fourth ASP Competition).",
+    "rationale": "Shows the licensing conditions for accessing benchmark instances and encodings, relevant for determining if the resources can be freely downloaded in 2025/2026",
+    "theme": "license",
+    "citation_id": 10,
+    "metadata": null
+  },
+  {
+    "id": 20,
+    "subject": "Sixth ASP Competition",
+    "value": "included a benchmark selection stage that classified instances according to empirical hardness",
+    "evidence_snippet": "it featured also some novelties, like a benchmark selection stage classifying instances according to their empirical hardness",
+    "rationale": "Indicates that the benchmark suite for the Sixth competition (covering 2015 and later) was curated based on instance hardness, which affects the relevance of provided benchmark URLs",
+    "theme": "benchmark-selection",
+    "citation_id": 32,
+    "metadata": null
+  },
+  {
+    "id": 21,
+    "subject": "ASP Competition 2013 instance archive",
+    "value": "the archive is password protected and credentials are disclosed after the competition",
+    "evidence_snippet": "Note, the archive is password protected, credentials to be disclosed after the competition.",
+    "rationale": "The ASP Competition 2013 instance archive requires a password, which may affect the ability to download the benchmark instances in 2025/2026.",
+    "theme": "access-restriction",
+    "citation_id": 1,
+    "metadata": null
+  },
+  {
+    "id": 22,
+    "subject": "ASP Competition edition",
+    "value": "includes new benchmarks from six application-oriented domains",
+    "evidence_snippet": "We introduce new benchmarks submitted to this ASP Competition edition, stemming from six application-oriented domains, and report about the encodings provided",
+    "rationale": "Identifies that the latest ASP Competition edition added new benchmarks from six application\u2011oriented domains, showing that additional benchmark material exists beyond previously listed years.",
+    "theme": "new-benchmarks",
+    "citation_id": 13,
+    "metadata": null
+  },
+  {
+    "id": 23,
+    "subject": "incmode.lp",
+    "value": "provides an incremental mode encoding for ASP planning problems using clingo",
+    "evidence_snippet": "`incmode.lp` includes the clingo incremental mode.",
+    "rationale": "Shows that the GitHub repository provides an incremental mode encoding file, giving a concrete location for incremental ASP encodings requested by the query.",
+    "theme": "github-incmode",
+    "citation_id": 27,
+    "metadata": null
+  },
+  {
+    "id": 24,
+    "subject": "encoding_single.asp",
+    "value": "provides a normal (non\u2011incremental) encoding for ASP planning problems using clingo",
+    "evidence_snippet": "`encoding_single.asp` with a normal encoding to be used in clingo normal mode.",
+    "rationale": "Indicates the repository also contains a normal\u2011mode encoding file, covering the non\u2011incremental encoding asked for in the query.",
+    "theme": "github-normal-encoding",
+    "citation_id": 27,
+    "metadata": null
+  },
+  {
+    "id": 25,
+    "subject": "benchmark class folder",
+    "value": "contains a set of instances and associated encoding files for each benchmark class",
+    "evidence_snippet": "Each folder contains files of one benchmark class:\n* A bunch of instances\n* A file `encoding.asp' with an incremental encoding to be used in clingo incmode.\n* A file `encoding_single.asp' with a normal encoding to be used in clingo normal mode.\n* A file `encoding_old.asp' with the original encoding of the ASP competition.",
+    "rationale": "Describes the structure of each benchmark class folder, confirming that instances and their encodings are bundled together, which helps locate the needed benchmark files.",
+    "theme": "github-folder-contents",
+    "citation_id": 27,
+    "metadata": null
+  },
+  {
+    "id": 26,
+    "subject": "Problem instances collection",
+    "value": "includes encodings of the benchmarks",
+    "evidence_snippet": "Problem instances can be downloaded now, as a tar.gzip file: Problem instances(45 Mb) Encodings of",
+    "rationale": "Shows that the downloadable tar.gz archive for ASP Competition problem instances also contains the benchmark encodings, providing both instances and encodings in a single package.",
+    "theme": "download-location",
+    "citation_id": 6,
+    "metadata": null
+  },
+  {
+    "id": 27,
+    "subject": "benchmark class folder",
+    "value": "contains an incremental encoding file named `encoding.asp` for use with clingo incmode",
+    "evidence_snippet": "Each folder contains files of one benchmark class: A bunch of instances ; A file `encoding.asp` with an incremental encoding to be used in clingo incmode.",
+    "rationale": "Identifies that each GitHub benchmark folder provides an incremental ASP encoding file, enabling users to obtain encodings directly from the repository.",
+    "theme": "encoding-location",
+    "citation_id": 66,
+    "metadata": null
+  },
+  {
+    "id": 28,
+    "subject": "Zenodo record 10.5281/zenodo.15300472",
+    "value": "has a newer version (v2) published on April 29, 2025",
+    "evidence_snippet": "There is a **newer version** of the record available. Published April 29, 2025 | Version v2",
+    "rationale": "Identifies a newer version of a Zenodo record for ASP Competition benchmarks, confirming its availability as of April 29, 2025, which is relevant for the 2025/2026 query.",
+    "theme": "zenodo-datasets",
+    "citation_id": 11,
+    "metadata": null
+  },
+  {
+    "id": 29,
+    "subject": "Zenodo record 10.5281/zenodo.14863085",
+    "value": "hosts a dataset for translating natural language problem descriptions into answer set programs",
+    "evidence_snippet": "DOI\n10.5281/zenodo.14863085",
+    "rationale": "Provides a concrete Zenodo DOI for an ASP Competition benchmark dataset, enabling the user to download the instances and encodings in 2025/2026.",
+    "theme": "zenodo-datasets",
+    "citation_id": 71,
+    "metadata": null
+  },
+  {
+    "id": 30,
+    "subject": "2015 ASP competition benchmark families",
+    "value": "exclude track 4",
+    "evidence_snippet": "The families are those of the 2015 ASP competition (except for track 4) and those of the 2017 ASP competition. Only decision and optimization problems were",
+    "rationale": "Specifying that the 2015 ASP competition benchmark families omit track 4 informs the user which parts of the competition are unavailable in the GitHub mirror, aiding accurate retrieval of desired benchmarks.",
+    "theme": "benchmark-content",
+    "citation_id": 30,
+    "metadata": null
+  },
+  {
+    "id": 31,
+    "subject": "2015 and 2017 ASP competition benchmark families",
+    "value": "contain only decision and optimization problems",
+    "evidence_snippet": "The families are those of the 2015 ASP competition (except for track 4) and those of the 2017 ASP competition. Only decision and optimization problems were",
+    "rationale": "Clarifying that the benchmark families for the 2015 and 2017 ASP competitions contain only decision and optimization problems helps the user understand the problem types available for download, satisfying the query about benchmark contents.",
+    "theme": "benchmark-content",
+    "citation_id": 30,
+    "metadata": null
+  },
+  {
+    "id": 32,
+    "subject": "asptools/benchmarks",
+    "value": "includes non\u2011tight decision benchmarks from ASP competitions",
+    "evidence_snippet": "_non-tight-decision-benchmarks_ - Some non\u2011tight benchmarks from ASP competitions",
+    "rationale": "Provides an additional public repository that hosts non\u2011tight decision benchmark instances from ASP competitions, expanding the set of sources for downloading ASP Competition benchmarks.",
+    "theme": "non-tight-benchmarks",
+    "citation_id": 77,
+    "metadata": null
+  },
+  {
+    "id": 33,
+    "subject": "asptools/benchmarks",
+    "value": "includes non\u2011tight optimization benchmarks from ASP competitions",
+    "evidence_snippet": "_non-tight-optimization-benchmarks_ - A collection of optimization benchmarks; see (Rankooh and Janhunen, 2024)",
+    "rationale": "Adds another public repository that contains non\u2011tight optimization benchmark instances from ASP competitions, offering further download options for ASP Competition benchmark suites.",
+    "theme": "non-tight-benchmarks",
+    "citation_id": 77,
+    "metadata": null
+  },
+  {
+    "id": 34,
+    "subject": "ASP-Bench",
+    "value": "is available as a Zenodo dataset with DOI 10.5281/zenodo.18062940",
+    "evidence_snippet": "ASP-Bench: problems, ground truths, and solutions ... DOI 10.5281/zenodo.18062940",
+    "rationale": "Provides a Zenodo dataset containing ASP benchmark problems, ground truths, and solutions, offering an additional source of ASP instances and encodings relevant to the user's request for download locations.",
+    "theme": "zenodo-datasets",
+    "citation_id": 85,
+    "metadata": null
+  },
+  {
+    "id": 35,
+    "subject": "MinHit-ASP",
+    "value": "is hosted on Zenodo with DOI 10.5281/zenodo.15104697",
+    "evidence_snippet": "Code and Benchmark of MinHit-ASP. Research data ... doi: 10.5281/zenodo.15104697",
+    "rationale": "Identifies a Zenodo research dataset for the MinHit-ASP benchmark, giving a concrete DOI that can be used to download the benchmark instances and encodings.",
+    "theme": "zenodo-datasets",
+    "citation_id": 86,
+    "metadata": null
+  },
+  {
+    "id": 36,
+    "subject": "Benchmark submission procedure (ASP Competition 2013)",
+    "value": "is available at http://www.mat.unical.it/aspcomp2013/BenchmarkSubmission",
+    "evidence_snippet": "The detailed benchmark problems submission procedure is available at: http://www.mat.unical.it/aspcomp2013/BenchmarkSubmission",
+    "rationale": "Provides a direct URL for the ASP Competition 2013 benchmark submission procedure, addressing the query for concrete download locations and submission information for the 2013 benchmark suite.",
+    "theme": "download-location",
+    "citation_id": 69,
+    "metadata": null
+  },
+  {
+    "id": 37,
+    "subject": "potassco/asp-planning-benchmarks",
+    "value": "is hosted at https://github.com/potassco/asp-planning-benchmarks",
+    "evidence_snippet": "# potassco/asp-planning-benchmarks\n- Page: GitHub repository\n- URL: https://github.com/potassco/asp-planning-benchmarks",
+    "rationale": "Provides a concrete GitHub repository URL that hosts the original ASP Competition benchmark instances and encodings, directly answering the request for a GitHub mirror of the benchmark suites.",
+    "theme": "github-mirrors",
+    "citation_id": 27,
+    "metadata": null
+  },
+  {
+    "id": 38,
+    "subject": "Permutation-Pattern-Matching encoding",
+    "value": "is available at https://www.mat.unical.it/aspcomp2013/files/links/benchmarks/encodings/aspcore-2/01-Permutation-Pattern-Matching/encoding.asp",
+    "evidence_snippet": "Problem(https://www.mat.unical.it/aspcomp2013/files/links/benchmarks/encodings/aspcore-2/01-Permutation-Pattern-Matching/encoding.asp)",
+    "rationale": "Provides a concrete URL for an ASP Competition 2013 benchmark encoding, directly answering the request for download locations of the 2013 suite in the 2025/2026 timeframe.",
+    "theme": "download-location",
+    "citation_id": 1,
+    "metadata": null
+  },
+  {
+    "id": 39,
+    "subject": "Figshare item (42.9\u202fMB)",
+    "value": "is shared privately and not publicly accessible",
+    "evidence_snippet": "Download all (42.9 MB) This item is shared privately",
+    "rationale": "Identifying that a specific Figshare item is marked as private alerts the user that this particular benchmark archive may not be reachable without proper credentials, addressing the query's concern about accessibility in 2025/2026.",
+    "theme": "figshare-privacy",
+    "citation_id": 90,
+    "metadata": null
+  },
+  {
+    "id": 40,
+    "subject": "Figshare item (42.9\u202fMB)",
+    "value": "is licensed under CC BY 4.0",
+    "evidence_snippet": "## Licence\nCC BY 4.0 CC BY 4.0",
+    "rationale": "The licensing information clarifies the reuse conditions for the Figshare benchmark archive, relevant for users who wish to download and repurpose the dataset in 2025/2026.",
+    "theme": "figshare-license",
+    "citation_id": 90,
+    "metadata": null
+  },
+  {
+    "id": 41,
+    "subject": "Figshare",
+    "value": "allows anyone to download publicly published content without requiring login",
+    "evidence_snippet": "All publicly published content hosted on Figshare can be downloaded by anyone, with no need to log in. The content can be bulk- downloaded or mined using the Figshare API, depending on the licenses the author published the content under.",
+    "rationale": "Knowing that Figshare content can be downloaded without a login confirms that the Figshare URLs listed for ASP Competition benchmarks are directly accessible to users in 2025/2026.",
+    "theme": "figshare-accessibility",
+    "citation_id": 107,
+    "metadata": null
+  },
+  {
+    "id": 42,
+    "subject": "Figshare",
+    "value": "supports bulk downloading or mining through its API, subject to the author's licenses",
+    "evidence_snippet": "All publicly published content hosted on Figshare can be downloaded by anyone, with no need to log in. The content can be bulk- downloaded or mined using the Figshare API, depending on the licenses the author published the content under.",
+    "rationale": "The ability to bulk\u2011download or mine data via the Figshare API indicates that large benchmark archives (e.g., the ASP Competition datasets) can be programmatically retrieved, which is useful for automated retrieval in 2025/2026.",
+    "theme": "figshare-api",
+    "citation_id": 107,
+    "metadata": null
+  },
+  {
+    "id": 43,
+    "subject": "Figshare",
+    "value": "allows creators to add embargoes that can restrict access to files or metadata",
+    "evidence_snippet": "Embargoes and restricted access publishing\n* Embargoes and restricted access publishing\n* Add an embargo\u2026 Choose whether the embargo is on the files only or on the entire content (files and metadata).",
+    "rationale": "Understanding that Figshare permits embargoes and restricted\u2011access publishing helps assess whether any of the listed benchmark archives might be subject to temporary access limits in the 2025/2026 timeframe.",
+    "theme": "figshare-embargo",
+    "citation_id": 109,
+    "metadata": null
+  },
+  {
+    "id": 44,
+    "subject": "Full participant packages",
+    "value": "were made available on September 6th, 2013",
+    "evidence_snippet": "* September 6th, 2013 - Full participant packages, featuring binaries, scripts and settings, are available. Check it out at Participants page.",
+    "rationale": "Identifies the date when the full participant packages (including binaries, scripts, and settings) for the 2013 ASP Competition became available, which helps assess the timeliness and potential accessibility of the benchmark archives in 2025/2026.",
+    "theme": "availability-date",
+    "citation_id": 1,
+    "metadata": null
+  },
+  {
+    "id": 45,
+    "subject": "Asparagus System",
+    "value": "is maintained at the University of Potsdam",
+    "evidence_snippet": "The result is the Asparagus System, maintained at the University of Potsdam.",
+    "rationale": "Identifies the host institution for the Asparagus benchmarking system, helping the user locate the official source for ASP Competition benchmark data.",
+    "theme": "system-location",
+    "citation_id": 118,
+    "metadata": null
+  },
+  {
+    "id": 46,
+    "subject": "Asparagus System",
+    "value": "hosts benchmark solutions at http://asparagus.cs.uni-potsdam.de",
+    "evidence_snippet": "Eight teams used the grounder gringo and the benchmark solutions available at the Asparagus system 23. http://asparagus.cs.uni-potsdam.de",
+    "rationale": "Provides the concrete URL where benchmark solutions for the ASP Competition can be accessed, addressing the request for download locations.",
+    "theme": "download-location",
+    "citation_id": 119,
+    "metadata": null
+  },
+  {
+    "id": 47,
+    "subject": "ASP Competition 2013 OfficialProblemSuite page",
+    "value": "was last edited on 2020-10-05 at 10:54:33",
+    "evidence_snippet": "ASP Competition 2013: OfficialProblemSuite (last edited 2020-10-05 10:54:33 by FrancescoCalimeri )",
+    "rationale": "The official ASP Competition 2013 problem suite page shows a recent edit timestamp, indicating the page was maintained at least until 2020, which helps assess the current availability of the 2013 benchmark resources in 2025/2026.",
+    "theme": "last-edited",
+    "citation_id": 1,
+    "metadata": null
+  },
+  {
+    "id": 48,
+    "subject": "shwarcu issue on GitHub",
+    "value": "requires a GITHUB_TOKEN even for public repositories",
+    "evidence_snippet": "\u00b7 shwarcu opened on Jan 27, 2026\n* Action requires GITHUB_TOKEN even for public repositories\n Status: Open.",
+    "rationale": "A GitHub issue opened in early 2026 notes that accessing the repository requires a GITHUB_TOKEN even for public repositories, signaling a potential access restriction that users must consider when attempting to download benchmark files in 2025/2026.",
+    "theme": "access-restriction",
+    "citation_id": 124,
+    "metadata": null
+  },
+  {
+    "id": 49,
+    "subject": "Encodings of Benchmarks",
+    "value": "are available for download together with the problem instances as a tar.gzip file of about 45\u202fMB",
+    "evidence_snippet": "Encodings of Benchmarks ASP Competition. Problem instances. The collection of all problem instances can be downloaded now, as a tar.gzip file: Problem instances(45 Mb). Encodings",
+    "rationale": "Provides a concrete download location for ASP Competition benchmark encodings, answering the query for where encodings can be obtained in 2025/2026.",
+    "theme": "download-location",
+    "citation_id": 6,
+    "metadata": null
+  },
+  {
+    "id": 50,
+    "subject": "/ASPI/2025 directory",
+    "value": "exists on the server as of July\u202f2026, suggesting availability of ASP Competition resources for 2025",
+    "evidence_snippet": "<2025/> 17-Jul-2026 10:20 -",
+    "rationale": "Shows that a public server hosts a directory for the year 2025, indicating that benchmark resources for ASP Competition may be reachable there in 2025/2026.",
+    "theme": "server-directory",
+    "citation_id": 52,
+    "metadata": null
+  },
+  {
+    "id": 51,
+    "subject": "wulfdewolf/lp2pb_benchmarks",
+    "value": "hosts benchmark families of the 2015 ASP competition and the 2017 ASP competition",
+    "evidence_snippet": "wulfdewolf/lp2pb_benchmarks: The benchmarks that were ... The benchmarks that were used in the evaluation of the lp2pb tool. The families are those of the 2015 ASP competition those of the 2017 ASP competition. Only",
+    "rationale": "Identifies an additional GitHub repository that provides benchmark families for the 2015 and 2017 ASP competitions, expanding the set of concrete download sources for those years.",
+    "theme": "github-mirrors",
+    "citation_id": 30,
+    "metadata": null
+  },
+  {
+    "id": 52,
+    "subject": "Valves-Location-Problem",
+    "value": "has an encoding available at https://www.mat.unical.it/aspcomp2013/files/links/benchmarks/encodings/aspcore-2/02-Valves-Location-Problem/encoding.asp",
+    "evidence_snippet": "Problem(https://www.mat.unical.it/aspcomp2013/files/links/benchmarks/encodings/aspcore-2/02-Valves-Location-Problem/encoding.asp)",
+    "rationale": "Provides a direct download URL for the ASP Competition 2013 Valves\u2011Location\u2011Problem encoding, satisfying the request for concrete URLs to obtain encodings in 2025/2026.",
+    "theme": "download-location",
+    "citation_id": 1,
+    "metadata": null
+  },
+  {
+    "id": 53,
+    "subject": "Ricochet-Robot",
+    "value": "has an encoding available at https://www.mat.unical.it/aspcomp2013/files/links/benchmarks/encodings/aspcore-2/09-Ricochet-Robot/encoding.asp",
+    "evidence_snippet": "Robot(https://www.mat.unical.it/aspcomp2013/files/links/benchmarks/encodings/aspcore-2/09-Ricochet-Robot/encoding.asp)",
+    "rationale": "Provides a direct download URL for the ASP Competition 2013 Ricochet\u2011Robot encoding, fulfilling the query for concrete URLs to retrieve benchmark encodings.",
+    "theme": "download-location",
+    "citation_id": 1,
+    "metadata": null
+  },
+  {
+    "id": 54,
+    "subject": "Weighted-Sequence-Problem",
+    "value": "has an encoding available at https://www.mat.unical.it/aspcomp2013/files/links/benchmarks/encodings/aspcore-2/14-Weighted-Sequence-Problem/encoding.asp",
+    "evidence_snippet": "Problem(https://www.mat.unical.it/aspcomp2013/files/links/benchmarks/encodings/aspcore-2/14-Weighted-Sequence-Problem/encoding.asp)",
+    "rationale": "Provides a direct download URL for the ASP Competition 2013 Weighted\u2011Sequence\u2011Problem encoding, addressing the request for concrete URLs for benchmark encodings.",
+    "theme": "download-location",
+    "citation_id": 1,
+    "metadata": null
+  },
+  {
+    "id": 55,
+    "subject": "ASP Competition 2014 benchmark suite",
+    "value": "is compliant with ASP\u2011Core\u20112",
+    "evidence_snippet": "The competition features _two distinct tracks_ :\n+ Model & Solve Competition\n+ System Competition\n\n... it is compliant with ASP\u2011Core\u20112;",
+    "rationale": "Confirms that the ASP Competition 2014 benchmark suite adheres to the ASP-Core-2 standard, ensuring that the downloaded encodings are compatible with current ASP solvers and directly answering the query about usable encodings.",
+    "theme": "compliance",
+    "citation_id": 5,
+    "metadata": null
+  },
+  {
+    "id": 56,
+    "subject": "ASP Planning Benchmarks repository",
+    "value": "contains benchmark instances and encodings from all ASP Competitions",
+    "evidence_snippet": "# Repository of ASP Planning Benchmarks\nThis repository contains ASP Planning problems.\nSo far, all of them are from ASP Competitions.",
+    "rationale": "Identifies a central GitHub repository that hosts benchmark instances and encodings from all ASP Competitions, providing a concrete source for downloading the requested benchmark suites.",
+    "theme": "github-mirrors",
+    "citation_id": 27,
+    "metadata": null
+  },
+  {
+    "id": 57,
+    "subject": "figshare.com",
+    "value": "was up with response code 200 as of June 26, 2026",
+    "evidence_snippet": "Figshare.com status check request map as of August 14, 2026 figshare.com request, June 26, 2026",
+    "rationale": "Confirms that Figshare.com was reachable with a 200 response code as of June 2026, indicating that Figshare-hosted ASP Competition benchmark archives are likely accessible in 2025/2026.",
+    "theme": "figshare-status",
+    "citation_id": 152,
+    "metadata": null
+  },
+  {
+    "id": 58,
+    "subject": "Zenodo benchmark record",
+    "value": "offers a benchmark.zip file of 6.9\u202fMB and a code.zip file of 11.9\u202fMB",
+    "evidence_snippet": "benchmark.zip |6.9 MB |Preview Download |\ncode.zip |11.9 MB |Preview Download |",
+    "rationale": "Provides concrete information about the content and size of files available in the Zenodo benchmark record, helping the user locate and assess the download payload for ASP Competition benchmarks.",
+    "theme": "download-location",
+    "citation_id": 11,
+    "metadata": null
+  },
+  {
+    "id": 59,
+    "subject": "ASP\u2011Bench Zenodo record",
+    "value": "the zip file is encrypted to prevent training\u2011set contamination",
+    "evidence_snippet": "This benchmark is designed for the task of translating natural language problem descriptions into answer set programs. To prevent training set contamination, the zip file is encrypted.",
+    "rationale": "Indicates that the ASP\u2011Bench archive on Zenodo is encrypted to avoid training\u2011set contamination, informing the user about access restrictions for the benchmark.",
+    "theme": "access-restriction",
+    "citation_id": 17,
+    "metadata": null
+  },
+  {
+    "id": 60,
+    "subject": "Zenodo DATA.zip record",
+    "value": "contains a DATA.zip file of 572.8\u202fkB",
+    "evidence_snippet": "DATA.zip | | |\n... Files (572.8 kB)",
+    "rationale": "Shows the existence and size of the DATA.zip file in another Zenodo record, giving the user an additional download option for ASP\u2011related benchmarks.",
+    "theme": "download-location",
+    "citation_id": 85,
+    "metadata": null
+  },
+  {
+    "id": 61,
+    "subject": "Zenodo",
+    "value": "records are either fully Open Access or Restricted/Closed, with no intermediate access levels",
+    "evidence_snippet": "Zenodo does not offer differing levels of access to its records and deposits based on authentication. Records are either fully Open Access, Restricted/Closed,",
+    "rationale": "Clarifies Zenodo\u2019s access model, which is relevant for assessing whether the benchmark archives will be freely downloadable in 2025/2026.",
+    "theme": "access-policy",
+    "citation_id": 159,
+    "metadata": null
+  },
+  {
+    "id": 62,
+    "subject": "Zenodo",
+    "value": "was launched in 2013 by CERN (The European Organization for Nuclear Research)",
+    "evidence_snippet": "It was launched in 2013 by CERN, which is The European Organization for Nuclear Research...",
+    "rationale": "Provides historical context about the Zenodo platform, useful for understanding its reliability and longevity as a repository for the requested benchmark data.",
+    "theme": "platform-history",
+    "citation_id": 160,
+    "metadata": null
+  },
+  {
+    "id": 63,
+    "subject": "4th ASP Competition",
+    "value": "will be held on an extension of ASP-Core called ASP-Core-2",
+    "evidence_snippet": "The 4th ASP Competition will be held on an extension of ASP-Core called ASP-Core-2 .",
+    "rationale": "Identifies the encoding standard used in the 2013 competition, indicating that benchmark encodings are based on ASP-Core-2, which is needed to locate the correct files for download in 2025/2026.",
+    "theme": "competition-encoding",
+    "citation_id": 2,
+    "metadata": null
+  },
+  {
+    "id": 64,
+    "subject": "Open ASP Competition",
+    "value": "has two tracks: the Model & Solve Track and the System Track",
+    "evidence_snippet": "The Open ASP Competition has two tracks: the Model & Solve Track and the System Track .",
+    "rationale": "Describes the two competition tracks, clarifying that benchmark instances and encodings may be organized according to the Model & Solve Track and the System Track, which guides the search for appropriate resources.",
+    "theme": "competition-tracks",
+    "citation_id": 2,
+    "metadata": null
+  },
+  {
+    "id": 65,
+    "subject": "Fourth (Open) Answer Set Programming Competition - 2013",
+    "value": "features two distinct tracks: Model & Solve Competition and System Competition",
+    "evidence_snippet": "+ The competition features _two distinct tracks_ :\n+ Model & Solve Competition\n+ System Competition",
+    "rationale": "The user asks for concrete information about where benchmark instances and encodings can be obtained. Knowing the competition\u2019s structure helps locate the relevant tracks that host the benchmark suites.",
+    "theme": "competition-structure",
+    "citation_id": 1,
+    "metadata": null
+  },
+  {
+    "id": 66,
+    "subject": "Fourth Answer Set Programming Competition",
+    "value": "is an open event allowing any system based on a declarative problem solving language to participate",
+    "evidence_snippet": "Oct 8, 2013 \u2014 The Fourth Answer Set Programming Competition is an open event: any system based on a declarative problem solving language can participate.",
+    "rationale": "Understanding the openness of the competition clarifies that the benchmark material is intended to be publicly accessible, which is relevant for the query about download locations in 2025/2026.",
+    "theme": "competition-openness",
+    "citation_id": 68,
+    "metadata": null
+  },
+  {
+    "id": 67,
+    "subject": "Benchmark problems",
+    "value": "are classified according to the language fragment used in the proposed or available encodings",
+    "evidence_snippet": "* For problems accepted in the System Track benchmark problems are classified according to the language fragment used in the proposed/available encodings. A detailed specification of the language fragments is forthcoming.",
+    "rationale": "Identifies how benchmark problems are organized, helping the user locate appropriate encodings for each problem domain.",
+    "theme": "benchmark-classification",
+    "citation_id": 187,
+    "metadata": null
+  },
+  {
+    "id": 68,
+    "subject": "Benchmark Problem Classification page",
+    "value": "was last edited on 2012-05-10 at 16:57:06 by GiovambattistaIanni",
+    "evidence_snippet": "ASP Competition 2013: BenchmarkProblems (last edited 2012-05-10 16:57:06 by GiovambattistaIanni )",
+    "rationale": "Provides the timestamp and editor of the benchmark classification page, useful for assessing the currency of the classification information.",
+    "theme": "page-edit-history",
+    "citation_id": 187,
+    "metadata": null
+  },
+  {
+    "id": 69,
+    "subject": "Zenodo record 10.5281/zenodo.4692552",
+    "value": "provides an online appendix at DOI 10.5281/zenodo.4692552 for a benchmark assessment paper",
+    "evidence_snippet": "Online appendix for the paper \"On the Assessment of Benchmark Suites for Algorithm Comparison\". DOI 10.5281/zenodo.4692552",
+    "rationale": "Adds a Zenodo DOI that hosts an online appendix for a benchmark assessment paper, expanding the set of Zenodo resources useful for obtaining ASP Competition benchmark data in 2025/2026.",
+    "theme": "zenodo-datasets",
+    "citation_id": 12,
+    "metadata": null
+  },
+  {
+    "id": 70,
+    "subject": "wulfdewolf/lp2pb_benchmarks",
+    "value": "is hosted at https://github.com/wulfdewolf/lp2pb_benchmarks",
+    "evidence_snippet": "wulfdewolf/lp2pb_benchmarks: The benchmarks that were used in the evaluation of the lp2pb tool. The families are those of the 2015 ASP competition those of the 2017 ASP competition.",
+    "rationale": "Provides a concrete GitHub URL for the repository that hosts benchmark families of the 2015 and 2017 ASP competitions, satisfying the request for GitHub mirrors.",
+    "theme": "github-mirrors",
+    "citation_id": 30,
+    "metadata": null
+  },
+  {
+    "id": 71,
+    "subject": "answer-set-programming",
+    "value": "is hosted at https://github.com/answer-set-programming",
+    "evidence_snippet": "github.com\n\nanswer-set-programming\nComparison and testing of multiple concept generation method using ASP benchmark formal\u2011concept\u2011analysis answer\u2011set\u2011programming",
+    "rationale": "Identifies the GitHub repository name that provides ASP benchmark comparisons, contributing a concrete URL source for the user's request.",
+    "theme": "github-mirrors",
+    "citation_id": 38,
+    "metadata": null
+  },
+  {
+    "id": 72,
+    "subject": "asptools/benchmarks",
+    "value": "is hosted at https://github.com/asptools/benchmarks",
+    "evidence_snippet": "# asptools/benchmarks\n- Page: GitHub repository\n- URL: https://github.com/asptools/benchmarks\n- Description: Metarepository for benchmark problems related to ASPTOOLS",
+    "rationale": "Offers a concrete GitHub URL for the asptools benchmark repository that includes non\u2011tight decision and optimization benchmarks from ASP competitions, addressing the request for additional GitHub mirrors.",
+    "theme": "github-mirrors",
+    "citation_id": 77,
+    "metadata": null
+  },
+  {
+    "id": 73,
+    "subject": "potassco-asp-course/encoding",
+    "value": "is hosted at https://github.com/potassco-asp-course/encoding",
+    "evidence_snippet": "# potassco-asp-course/encoding\n- Page: GitHub repository\n- URL: https://github.com/potassco-asp-course/encoding",
+    "rationale": "Provides the exact GitHub URL for the potassco\u2011asp\u2011course encoding repository, giving a concrete location for ASP benchmark encodings as requested.",
+    "theme": "github-mirrors",
+    "citation_id": 81,
+    "metadata": null
+  },
+  {
+    "id": 74,
+    "subject": "ASP Competition 2026 website",
+    "value": "is located at https://satcompetition.github.io/2026/",
+    "evidence_snippet": "More details are available on the competition website: https://satcompetition.github.io/2026/",
+    "rationale": "Provides the official website URL for the 2026 Answer Set Programming Competition, which may host the latest benchmark instances and encodings, addressing the query for up\u2011to\u2011date download locations.",
+    "theme": "official-website",
+    "citation_id": 209,
+    "metadata": null
+  },
+  {
+    "id": 75,
+    "subject": "ASP Competition 2014 instance selection",
+    "value": "used randomization seed $13152024460108$ for selecting benchmark instances",
+    "evidence_snippet": "The seed used for randomization is **13152024460108** , as the concatenation of the winning numbers of the Euromillion lottery of Tuesday, 22nd April 2014 (see Euromillion Lottery website ).",
+    "rationale": "Provides the randomization seed used for selecting instances in the 2014 ASP Competition, which is useful for reproducing the benchmark set and locating the correct instance archive.",
+    "theme": "instance-selection",
+    "citation_id": 5,
+    "metadata": null
+  },
+  {
+    "id": 76,
+    "subject": "www.mat.unical.it",
+    "value": "announced the ASP Competition 2013 benchmark suite on July 20, 2014 and referenced a download link",
+    "evidence_snippet": "Jul 20, 2014 \u2014 Competition Format and Benchmark suite unveiled. ASPCOMP 2013 suite : the piece of software used for this task is available here.",
+    "rationale": "Shows the announcement date and source for the ASP Competition 2013 benchmark suite, confirming the availability of a download link referenced on that page.",
+    "theme": "announcement",
+    "citation_id": 68,
+    "metadata": null
+  },
+  {
+    "id": 77,
+    "subject": "archive.org",
+    "value": "hosts an \"old_benchmarks\" directory listing files for prior ASP Competition benchmarks",
+    "evidence_snippet": "old_benchmarks directory listing - Archive.org",
+    "rationale": "Identifies an archival source that lists files for previous ASP Competition benchmark suites, providing an alternative location for downloading older benchmarks.",
+    "theme": "archive-mirror",
+    "citation_id": 217,
+    "metadata": null
+  },
+  {
+    "id": 78,
+    "subject": "Crossing\u2011Minimization encoding",
+    "value": "is available at https://www.mat.unical.it/aspcomp2013/files/links/benchmarks/encodings/aspcore-2/10-Crossing-Minimization/encoding.asp",
+    "evidence_snippet": "Minimization(https://www.mat.unical.it/aspcomp2013/files/links/benchmarks/encodings/aspcore-2/10-Crossing-Minimization/encoding.asp)",
+    "rationale": "Provides a concrete URL for the ASP Competition 2013 Crossing\u2011Minimization benchmark encoding, directly answering the request for download locations of encodings in the 2025/2026 timeframe.",
+    "theme": "download-location",
+    "citation_id": 1,
+    "metadata": null
+  },
+  {
+    "id": 79,
+    "subject": "potassco/asp-planning-benchmarks",
+    "value": "was created on 2018-05-29",
+    "evidence_snippet": "Created: 2018-05-29T10:19:22.000Z",
+    "rationale": "Provides the creation date of the GitHub mirror repository, confirming its long\u2011standing availability for downloading ASP Competition benchmark instances and encodings in 2025/2026.",
+    "theme": "repository-metadata",
+    "citation_id": 27,
+    "metadata": null
+  },
+  {
+    "id": 80,
+    "subject": "Zenodo record 10.5281/zenodo.16887742",
+    "value": "offers a benchmark archive at the persistent URL https://doi.org/10.5281/zenodo.16887742",
+    "evidence_snippet": "Version v1 10.5281/zenodo.16887742\n...\nTarget URL\n\n```\nhttps://doi.org/10.5281/zenodo.16887742\n```",
+    "rationale": "Provides a Zenodo DOI that hosts a benchmark archive, offering a persistent download link relevant to locating ASP Competition benchmark suites in 2025/2026.",
+    "theme": "zenodo-datasets",
+    "citation_id": 130,
+    "metadata": null
+  },
+  {
+    "id": 81,
+    "subject": "Zenodo DOI 10.5281/zenodo.16887741",
+    "value": "represents all versions and always resolves to the latest one",
+    "evidence_snippet": "You can cite all versions by using the DOI 10.5281/zenodo.16887741 . This DOI represents all versions, and will always resolve to the latest one.",
+    "rationale": "Indicates the Zenodo DOI that resolves to all versions of the benchmark record, ensuring users can always access the latest version of the archive.",
+    "theme": "zenodo-datasets",
+    "citation_id": 130,
+    "metadata": null
+  },
+  {
+    "id": 82,
+    "subject": "10.6084/m9.figshare.25567482",
+    "value": "offers a benchmark.tar.gz file of 667.41\u202fMB containing ASP Competition instances and encodings",
+    "evidence_snippet": "https://doi.org/10.6084/m9.figshare.25567482",
+    "rationale": "Provides a concrete Figshare DOI hosting the ASP Competition benchmark archive, directly answering the request for a download location usable in 2025/2026.",
+    "theme": "figshare-archives",
+    "citation_id": 163,
+    "metadata": null
+  },
+  {
+    "id": 83,
+    "subject": "10.6084/m9.figshare.25567482",
+    "value": "has been viewed 1,055 times and downloaded 109 times",
+    "evidence_snippet": "**1,055** views **109** downloads",
+    "rationale": "Shows the usage metrics of the Figshare benchmark archive, indicating its visibility and relevance for users seeking the ASP Competition resources in 2025/2026.",
+    "theme": "figshare-metrics",
+    "citation_id": 163,
+    "metadata": null
+  }
+]
