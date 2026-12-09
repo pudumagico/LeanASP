@@ -1,0 +1,344 @@
+% LeanASP — arXiv preprint source.
+% Compile: pdflatex leanasp && pdflatex leanasp
+% Needs only a standard TeX Live (article, amsmath, amssymb, booktabs, hyperref,
+% microtype, listings). No LNCS class, so it is portable.
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[htt]{hyphenat}   % lets long \texttt identifiers break in prose
+\usepackage{graphicx}       % \resizebox for the wide tables
+\usepackage[hidelinks]{hyperref}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,frame=none,xleftmargin=1em}
+\emergencystretch=3em
+
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+
+\title{LeanASP: An Executable and Cross-Checked \\
+Formalisation of the Stable-Model Semantics in Lean~4}
+\author{Nelson Higuera Ruiz}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present \textsc{LeanASP}, a self-contained formalisation of the propositional
+stable-model semantics of Answer Set Programming in Lean~4, using only the
+standard library and containing no \lean{sorry}. Every definition in the
+development is executable, and every semantics in the chain
+\[
+  \text{reduct} \;\to\; \text{completion} \;\to\; \text{loop formulas}
+  \;\to\; \text{here-and-there} \;\to\; \text{extensions}
+\]
+is proved to agree with the others: Gelfond--Lifschitz in minimality form,
+Fages' tightness theorem, Lin--Zhao in its proper loop form, Pearce's
+equilibrium characterisation, strong equivalence as here-and-there equivalence
+(Lifschitz--Pearce--Valverde), and the Lifschitz--Turner splitting theorem.
+Because the definitions compute, the development doubles as an ASP solver: it
+enumerates answer sets, exports to \lean{clingo} syntax, propagates through the
+well-founded window, and its output is cross-checked element-by-element against
+\lean{clingo} on a suite of worked examples and puzzles.
+\end{abstract}
+
+\section{Motivation}
+
+Answer Set Programming rests on a small number of classical results: the
+Gelfond--Lifschitz reduct~\cite{GL88}, Fages' tightness theorem~\cite{Fag94},
+Lin and Zhao's loop formulas~\cite{LZ04}, Pearce's equilibrium
+characterisation~\cite{Pea97}, the Lifschitz--Pearce--Valverde theorem on
+strong equivalence~\cite{LPV01}, and the Lifschitz--Turner splitting
+theorem~\cite{LT94}.
+These are individually well understood, but their mutual consistency is usually
+taken on faith: a bug in the reduct, a subtly wrong notion of loop, or a
+mismatched clause in the completion is invisible until a solver behaves oddly.
+
+A formalisation makes that consistency checkable. It also imposes a discipline
+that prose proofs do not: a mechanised statement cannot quietly rely on
+finiteness, on the absence of nested negation, or on a particular syntactic
+normal form.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item A Lean~4 development of the propositional stable-model semantics in
+        which every definition is executable, containing no \lean{sorry}, and
+        using no dependency beyond the Lean standard library.
+  \item Machine-checked proofs of the classical characterisations listed in
+        the abstract --- over Clark's completion~\cite{Cla78} --- including all
+        three forms of the Lin--Zhao result (unfounded sets, loops as strongly
+        connected sets, and loops in the strict sense), and both directions of
+        the strong-equivalence characterisation.
+  \item An executable core: because the semantics compute, the development
+        enumerates answer sets, emits \lean{clingo} syntax, and is validated
+        against \lean{clingo} by an element-by-element comparison on a fixed
+        example suite.
+  \item Coverage beyond the textbook core: disjunctive programs, choice rules,
+        cardinality and weight constraints, arbitrary aggregates, a many-sorted
+        grounder with safety, derivation certificates, and renaming invariance.
+\end{enumerate}
+
+\section{The development}
+
+The development is 19 modules, about 6{,}000 lines, and builds on
+\lean{leanprover/lean4:v4.14.0} with no external libraries.
+
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ll@{}}
+\toprule
+Module & Content \\
+\midrule
+\lean{Core} & rules, programs, interpretations, reduct, immediate consequence, stable models \\
+\lean{Theorems} & soundness and completeness of the enumerator, support, minimality, antichain \\
+\lean{Completion} & supported models, tightness, Fages' theorem \\
+\lean{Formula} & propositional syntax, the Clark completion as formulas \\
+\lean{LoopFormulas} & Lin--Zhao in unfounded-set form \\
+\lean{Dependency} & dependency graph, loops, Lin--Zhao over loops only \\
+\lean{HT} & here-and-there logic, equilibrium models, a solver for arbitrary formula sets \\
+\lean{StrongEquivalence} & strong equivalence $=$ here-and-there equivalence \\
+\lean{Modularity} & positive programs, constraints, the splitting theorem \\
+\lean{Alternating} & alternating fixpoint, well-founded approximation, pruned search \\
+\lean{Disjunctive} & disjunctive heads, minimal-model semantics \\
+\lean{Extensions} & choice rules, cardinality and weight bounds, aggregates \\
+\lean{FirstOrder} & variables, many-sorted grounder, safety \\
+\lean{Certificate} & derivation certificates and the \lean{asp\_check} tactic \\
+\lean{Interner} & renaming invariance, atoms interned as \lean{Nat} \\
+\lean{Notation} & surface syntax for rules \\
+\lean{Clingo} & export to \lean{clingo} syntax \\
+\lean{Examples}, \lean{Puzzles} & 12 worked examples; 4-queens, Hamiltonian path, blocks world \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\paragraph{Executability.} The definitions are computable, not merely
+specified: \lean{Program.stableModelsFast} enumerates answer sets, and
+\begin{lstlisting}
+def P : Program String :=
+  [ "p" <-- [] | not ["q"]
+  , "q" <-- [] | not ["p"] ]
+#eval P.stableModelsFast          -- [["q"], ["p"]]
+example : IsStableModel P ["p"] := by asp_check
+#eval IO.println P.toClingo       -- p :- not q.
+\end{lstlisting}
+
+Three performance refinements are proved sound rather than assumed: the
+immediate-consequence operator drops heads it already has; the least-model
+computation exits at the fixpoint (\lean{leastModelFast\_equiv}); and the
+enumerator fixes facts and chooses only among open heads
+(\lean{stableModelsFast\_correct}).
+
+\paragraph{Cross-checking.} \lean{scripts/crosscheck.sh} emits each example in
+\lean{clingo}~\cite{Geb11} syntax and compares the answer sets element by
+element; for programs whose open-head search is too large it compares counts. This is a
+test, not a proof, and we present it as such: it catches transcription errors
+between the Lean definitions and the language practitioners actually use.
+
+\section{What is proved}
+
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Layer & Theorem & Classical result \\
+\midrule
+Core & \lean{stableModels\_correct} & enumerator $=$ stable models \\
+ & \lean{stable\_iff\_minimal\_reduct} & Gelfond--Lifschitz, minimality form \\
+ & \lean{stable\_supported\_strong} & supportedness \\
+ & \lean{stable\_antichain} & incomparability \\
+Completion & \lean{stable\_of\_supportedModel\_tight} & Fages \\
+ & \lean{stable\_iff\_sat\_completion\_of\_tight} & Fages, in terms of $\mathit{comp}(P)$ \\
+Loops & \lean{stable\_iff\_sat\_completion\_loopFormulas} & Lin--Zhao, unfounded-set form \\
+ & \lean{stable\_iff\_models\_and\_loops'} & Lin--Zhao, SCC loops \\
+ & \lean{exists\_loop\_closed} & terminal SCC is a loop \\
+ & \lean{stable\_iff\_sat\_completion\_strictLoops} & Lin--Zhao, strict loops \\
+HT & \lean{equilibrium\_iff\_stable} & Pearce \\
+ & \lean{equilibriumModels\_correct} & solver for arbitrary formula sets \\
+Equivalence & \lean{stronglyEquiv\_iff\_htEquiv} & Lifschitz--Pearce--Valverde \\
+ & \lean{not\_stronglyEquiv\_of\_ht} & separating context, constructed \\
+ & \lean{stronglyEquiv\_of\_seEquivOn} & decides strong equivalence over a universe \\
+Propagation & \lean{gamma\_antitone} & $\Gamma$ is antitone \\
+ & \lean{stable\_subset\_wfUpperC} & stable models lie in the well-founded window \\
+ & \lean{stableModelsWF\_correct} & searching the window is complete \\
+Modularity & \lean{splitting\_theorem} & Lifschitz--Turner \\
+Constraints & \lean{stable\_constraints\_iff} & constraints only remove answer sets \\
+Disjunctive & \lean{dstable\_iff\_stable} & conservative extension \\
+Grounding & \lean{mem\_ground\_iff}, \lean{ground\_complete} & grounding is exact \\
+ & \lean{safe\_head\_args} & safety \\
+Certificates & \lean{stable\_of\_derivation} & a passing certificate plus modelhood \\
+ & \lean{not\_stable\_of\_not\_enumerated} & exhaustiveness by evaluation \\
+Renaming & \lean{stable\_mapAtoms} & invariance under injective renaming \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\paragraph{Two points that are proved rather than stipulated.} The
+monotone/antimonotone split that makes cardinality bounds encodable in
+here-and-there logic is derived (\lean{htEval\_atLeastW},
+\lean{htEval\_atMostW}), rather than imposed as a definitional choice; and
+Ferraris' encoding of an \emph{arbitrary} aggregate --- including parity,
+\lean{\#count = k}, and negative weights --- is shown to be evaluated in both
+worlds (\lean{eval\_aggFormula}, \lean{htEval\_aggFormula});
+the encoding is Ferraris'~\cite{Fer05}.
+
+\paragraph{The window really closes.} On a stratified or positive program the
+well-founded window~\cite{VdG91} collapses and no search is performed: candidate
+counts go from 8 to 1 and from 4 to 1 on the two standard examples in the suite.
+On a genuine choice the window stays open, as it must.
+
+\section{Prior work and the scope of the claim}
+
+\paragraph{We do not claim the first mechanisation of the stable-model
+semantics.} Two unpublished artefacts cover the here-and-there and equilibrium
+layer, and both predate this development.
+
+\begin{itemize}
+  \item \emph{here-and-there-agda} (J.~Heuer, Agda, 2021--2025)
+        \url{https://github.com/janheuer/here-and-there-agda}. Formulas,
+        classical and here-and-there interpretations, equilibrium models,
+        strong equivalence, and the Ferraris reduct on arbitrary propositional
+        formulas. Its strong-equivalence file proves that here-and-there
+        equivalence implies strong equivalence and stops; the converse is left
+        as a commented-out sketch described as incomplete.
+  \item \emph{ht\_asp\_lean} (R.~Proeckl, Lean~4, 2026)
+        \url{https://github.com/RoProe/ht_asp_lean}. Accompanies a bachelor's
+        thesis. Its main theorem relates stable and equilibrium models for
+        normal, non-disjunctive programs over an arbitrary atom type, over
+        Mathlib. This is the same statement as our \lean{equilibrium\_iff\_stable},
+        in the same prover, four months earlier.
+\end{itemize}
+
+Both are accompanied, as far as we can determine, by no publication; neither
+covers the completion, loop formulas, modularity, disjunctive programs,
+extensions, grounding, certificates, or executable solving, and neither proves
+the strong-equivalence direction that the Agda development leaves open.
+
+\paragraph{The claim.} To our knowledge this is the first \emph{published}
+mechanisation of the stable-model semantics that covers the full chain and is
+executable and cross-checked against a solver. The defensible deltas are:
+(i) the layers above here-and-there/equilibrium;
+(ii) both directions of strong equivalence;
+(iii) executability with a solver cross-check;
+(iv) the two derived --- rather than stipulated --- points in
+Section~3.
+
+\paragraph{Related mechanised work, different in kind.} Verification
+\emph{of} ASP programs (e.g.\ Hansen's tools and methodologies for verifying
+answer set programs~\cite{Han22}) reasons about properties of programs within a
+proof assistant, but does not mechanise the semantics itself. Schubert and
+Urzyczyn's constructive proof search for first-order ASP~\cite{SU18} is proof
+theoretic rather than mechanised. Proof-logging and certification work targets
+the certifier rather than the semantics; our \lean{Certificate} module touches
+that space only in the small.
+
+\section{Availability}
+
+The development is available at \url{https://github.com/pudumagico/LeanASP}
+under the Apache License 2.0. Reproduction:
+\begin{lstlisting}
+lake build                # builds and runs the test suite (#guard/example)
+./scripts/crosscheck.sh   # compares answer sets with clingo
+\end{lstlisting}
+\lean{lake build} doubles as the test suite: every \lean{\#guard} and
+\lean{example} must elaborate, and no proof may use \lean{sorry}.
+\lean{elan} and Lean~4 are the only requirements; \lean{clingo} is optional
+and used solely by the cross-check.
+
+\section{Conclusion}
+
+\textsc{LeanASP} is a small, self-contained artefact rather than a new
+result: the stable-model semantics and its standard characterisations,
+mechanised, executable, and cross-checked against \lean{clingo}. It is meant
+to be used --- as a reference for the definitions, as a testbed for encodings,
+or as a starting point for further formalisation in answer set programming.
+
+The development, its test suite and the cross-check script are at
+\url{https://github.com/pudumagico/LeanASP} under the Apache License 2.0.
+Comments and corrections are welcome.
+
+\begin{thebibliography}{99}
+
+\bibitem{Cla78}
+K.~L. Clark.
+\newblock Negation as failure.
+\newblock In H.~Gallaire and J.~Minker, editors, \emph{Logic and Data Bases},
+pages 293--322. Plenum Press, 1978.
+\newblock \doi{10.1007/978-1-4684-3384-5\_11}
+
+\bibitem{Fag94}
+F.~Fages.
+\newblock Consistency of Clark's completion and existence of stable models.
+\newblock \emph{Journal of Methods of Logic in Computer Science}, 1(1):51--60,
+1994.
+
+\bibitem{Fer05}
+P.~Ferraris.
+\newblock Answer sets for propositional theories.
+\newblock In \emph{Logic Programming and Nonmonotonic Reasoning (LPNMR 2005)},
+LNCS 3662, pages 119--131. Springer, 2005.
+\newblock \doi{10.1007/11546207\_10}
+
+\bibitem{Geb11}
+M.~Gebser, B.~Kaufmann, R.~Kaminski, M.~Ostrowski, T.~Schaub, and M.~Schneider.
+\newblock Potassco: The Potsdam answer set solving collection.
+\newblock \emph{AI Communications}, 24(2):107--124, 2011.
+\newblock \doi{10.3233/AIC-2011-0491}
+
+\bibitem{GL88}
+M.~Gelfond and V.~Lifschitz.
+\newblock The stable model semantics for logic programming.
+\newblock In \emph{Logic Programming: Proceedings of the Fifth International
+Conference and Symposium (ICLP/SLP 1988)}, pages 1070--1080. MIT Press, 1988.
+
+\bibitem{Han22}
+Z.~Hansen.
+\newblock Tools and methodologies for verifying answer set programs.
+\newblock \emph{Electronic Proceedings in Theoretical Computer Science},
+364:459--472, 2022.
+\newblock \doi{10.4204/EPTCS.364.36}
+
+\bibitem{LPV01}
+V.~Lifschitz, D.~Pearce, and A.~Valverde.
+\newblock Strongly equivalent logic programs.
+\newblock \emph{ACM Transactions on Computational Logic}, 2(4):526--541, 2001.
+\newblock \doi{10.1145/383779.383783}
+
+\bibitem{LT94}
+V.~Lifschitz and H.~Turner.
+\newblock Splitting a logic program.
+\newblock In \emph{Logic Programming: Proceedings of the Eleventh International
+Conference (ICLP 1994)}, pages 23--37. MIT Press, 1994.
+\newblock \doi{10.7551/mitpress/4316.003.0014}
+
+\bibitem{LZ04}
+F.~Lin and Y.~Zhao.
+\newblock ASSAT: Computing answer sets of a logic program by SAT solvers.
+\newblock \emph{Artificial Intelligence}, 157(1--2):115--137, 2004.
+\newblock \doi{10.1016/j.artint.2004.04.004}
+
+\bibitem{Pea97}
+D.~Pearce.
+\newblock A new logical characterisation of stable models and answer sets.
+\newblock In \emph{Non-Monotonic Extensions of Logic Programming (NMELP 1996)},
+LNCS 1216, pages 57--70. Springer, 1997.
+\newblock \doi{10.1007/BFb0023801}
+
+\bibitem{SU18}
+A.~Schubert and P.~Urzyczyn.
+\newblock First-order answer set programming as constructive proof search.
+\newblock \emph{Theory and Practice of Logic Programming}, 18(3--4):650--665,
+2018.
+\newblock \doi{10.1017/S147106841800008X}
+
+\bibitem{VdG91}
+A.~{Van Gelder}, K.~A. Ross, and J.~S. Schlipf.
+\newblock The well-founded semantics for general logic programs.
+\newblock \emph{Journal of the ACM}, 38(3):620--650, 1991.
+\newblock \doi{10.1145/116825.116838}
+
+\end{thebibliography}
+
+\end{document}
